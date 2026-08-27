@@ -1,7 +1,8 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/battlefield_25d.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/player_25d.gd" id="2_player_script"]
+[ext_resource type="Script" path="res://scripts/targeting_controller_3d.gd" id="3_targeting_script"]
 
 [sub_resource type="StandardMaterial3D" id="GroundMaterial"]
 albedo_color = Color(0.16, 0.22, 0.20, 1)
@@ -52,6 +53,20 @@ material = SubResource("MarkerMaterial")
 top_radius = 0.35
 bottom_radius = 0.35
 height = 0.06
+
+[sub_resource type="StandardMaterial3D" id="RangeIndicatorMaterial"]
+shading_mode = 0
+albedo_color = Color(0.25, 0.78, 1, 1)
+emission_enabled = true
+emission = Color(0.1, 0.5, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="DirectionIndicatorMaterial"]
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.05, 1)
+emission_energy_multiplier = 2.0
 
 [node name="Battlefield25D" type="Node3D"]
 script = ExtResource("1_script")
@@ -111,3 +126,18 @@ shape = SubResource("EnemyShape")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TargetMarker3D"]
 mesh = SubResource("MarkerMesh")
+
+[node name="TargetingController3D" type="Node3D" parent="."]
+script = ExtResource("3_targeting_script")
+camera_path = NodePath("../CameraRig/Camera3D")
+caster_path = NodePath("../Player3D")
+debug_enemy_path = NodePath("../Enemy3D")
+target_marker_path = NodePath("../TargetMarker3D")
+
+[node name="RangeIndicator3D" type="MeshInstance3D" parent="TargetingController3D"]
+cast_shadow = 0
+material_override = SubResource("RangeIndicatorMaterial")
+
+[node name="DirectionIndicator3D" type="MeshInstance3D" parent="TargetingController3D"]
+cast_shadow = 0
+material_override = SubResource("DirectionIndicatorMaterial")
