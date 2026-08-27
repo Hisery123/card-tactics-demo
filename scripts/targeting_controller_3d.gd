@@ -3,6 +3,7 @@ extends Node3D
 
 
 signal aim_state_changed(state: Dictionary)
+signal targeting_cancelled
 
 const BASIC_MOVE: CardData = preload("res://cards/basic_move.tres")
 const BASIC_ATTACK: CardData = preload("res://cards/basic_attack.tres")
@@ -17,6 +18,7 @@ const DIRECTION_EPSILON: float = 0.001
 @export var ray_length: float = 1000.0
 @export_flags_3d_physics var ground_collision_mask: int = 1
 @export_flags_3d_physics var unit_collision_mask: int = 4
+@export var debug_targeting_hotkeys: bool = false
 
 # DEBUG ONLY: 旧CardData仍以2D像素记录距离，灰盒测试时换算为3D世界单位。
 @export var card_distance_to_world_scale: float = 0.02
@@ -65,8 +67,16 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# DEBUG ONLY: 后续由HandManager/CardView选择卡牌并调用begin_targeting。
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE:
+			cancel_targeting()
+			get_viewport().set_input_as_handled()
+			return
+
+		if not debug_targeting_hotkeys:
+			return
+
+		# DEBUG ONLY: 正式流程由HandManager/CardView调用begin_targeting。
 		match event.keycode:
 			KEY_1:
 				begin_targeting(BASIC_MOVE, debug_caster)
@@ -76,9 +86,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 			KEY_3:
 				begin_targeting(EZ_Q, debug_caster)
-				get_viewport().set_input_as_handled()
-			KEY_ESCAPE:
-				cancel_targeting()
 				get_viewport().set_input_as_handled()
 
 func begin_targeting(
@@ -111,6 +118,7 @@ func begin_targeting(
 
 
 func cancel_targeting() -> void:
+	var was_targeting := is_targeting()
 	current_card = null
 	caster = null
 	target_unit = null
@@ -123,6 +131,8 @@ func cancel_targeting() -> void:
 	target_marker.visible = false
 	_marker_hidden_after_cancel = true
 	_set_aim_state({"active": false})
+	if was_targeting:
+		targeting_cancelled.emit()
 
 
 func is_targeting() -> bool:

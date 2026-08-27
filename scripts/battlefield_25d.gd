@@ -3,7 +3,7 @@ extends Node3D
 
 
 @onready var player: CharacterBody3D = $Player3D
-@onready var targeting_controller: Node3D = $TargetingController3D
+@onready var targeting_controller: TargetingController3D = $TargetingController3D
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -12,6 +12,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		and event.button_index == MOUSE_BUTTON_RIGHT
 		and event.pressed
 	):
+		# 本阶段卡牌瞄准只做预览，不用右键确认或驱动Player3D。
+		if targeting_controller.is_targeting():
+			return
+
 		var ground_position: Variant = targeting_controller.call(
 			&"get_ground_position",
 			event.position
