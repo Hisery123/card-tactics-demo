@@ -1,0 +1,25 @@
+﻿# Godot 4 generated files
+.godot/
+
+# C# / Mono if used later
+.mono/
+
+# Export/build directories
+build/
+builds/
+export/
+exports/
+
+# IDE
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary/log files
+*.log
+*.tmp
+*.temp

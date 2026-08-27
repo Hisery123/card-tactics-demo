@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bswfhwhknm3bd"]
+
+[ext_resource type="Script" uid="uid://ccrmhg3yovy2x" path="res://scripts/ez_q_projectile.gd" id="1_86ehe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eb8tp"]
+size = Vector2(44, 14)
+
+[node name="EzQProjectile" type="Area2D" unique_id=469624013]
+script = ExtResource("1_86ehe")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1611000719]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193807708]
+shape = SubResource("RectangleShape2D_eb8tp")

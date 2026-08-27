@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://4pe1pomps3ry"]
+
+[ext_resource type="PackedScene" uid="uid://bswfhwhknm3bd" path="res://scenes/ez_q_projectile.tscn" id="1_1hi14"]
+[ext_resource type="Script" uid="uid://ctf8k44xg1h5p" path="res://resources/card_data.gd" id="1_m88dx"]
+
+[resource]
+script = ExtResource("1_m88dx")
+card_id = "ez_q"
+display_name = "秘术射击"
+description = "向指定方向发射一枚直线弹体。命中第一个敌人后造成伤害。"
+targeting_type = 3
+effect_type = 2
+damage = 5
+range_distance = 900.0
+projectile_scene = ExtResource("1_1hi14")
+projectile_speed = 700.0
+projectile_width = 14.0
+metadata/_custom_type_script = "uid://ctf8k44xg1h5p"

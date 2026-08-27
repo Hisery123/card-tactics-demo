@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://ji8qi86jprpc"]
+
+[ext_resource type="Texture2D" uid="uid://b2g3ia5377psb" path="res://icon.svg" id="1_5rve1"]
+[ext_resource type="Script" uid="uid://nubnjuhu5av4" path="res://scripts/player.gd" id="1_d5hba"]
+[ext_resource type="Script" uid="uid://bmwemrgqcbrse" path="res://scripts/battle_ui.gd" id="3_j68fe"]
+[ext_resource type="Script" uid="uid://bjtvodiuky86b" path="res://scripts/hand_manager.gd" id="4_3xjfw"]
+[ext_resource type="Script" uid="uid://dpg1vtoo4j11c" path="res://scripts/enemy.gd" id="4_21s54"]
+[ext_resource type="Script" uid="uid://sofj70cnswtc" path="res://scripts/battle_manager.gd" id="5_jsyt3"]
+[ext_resource type="PackedScene" uid="uid://o08m1tb53kcy" path="res://scenes/ui/card_view.tscn" id="5_udire"]
+[ext_resource type="Script" uid="uid://ctf8k44xg1h5p" path="res://resources/card_data.gd" id="6_bje3b"]
+[ext_resource type="Resource" uid="uid://byjce44rkua5k" path="res://cards/basic_move.tres" id="7_3fwhu"]
+[ext_resource type="Resource" uid="uid://bkgima7riuie8" path="res://cards/basic_attack.tres" id="8_3w3tb"]
+[ext_resource type="Resource" uid="uid://4pe1pomps3ry" path="res://cards/ez_q.tres" id="9_htrwf"]
+[ext_resource type="Script" uid="uid://dal6q5bnjagyl" path="res://scripts/action_slots_manager.gd" id="10_udire"]
+[ext_resource type="Script" uid="uid://dnwvb0xbus2sw" path="res://scripts/card_effect_resolver.gd" id="13_bje3b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eb8tp"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ugbp"]
+radius = 24.0
+
+[node name="Battlefield" type="Node2D" unique_id=1014204388]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1509369210]
+position = Vector2(300, 300)
+script = ExtResource("1_d5hba")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=571171216]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_5rve1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1025694079]
+shape = SubResource("CircleShape2D_eb8tp")
+
+[node name="MoveRange" type="Polygon2D" parent="Player" unique_id=1480334627]
+
+[node name="AttackRange" type="Polygon2D" parent="Player" unique_id=290388566]
+
+[node name="HealthLabel" type="Label" parent="Player" unique_id=875160242]
+offset_left = -55.0
+offset_top = -75.0
+offset_right = 71.0
+offset_bottom = -52.0
+text = "玩家 HP：20 / 20"
+horizontal_alignment = 1
+
+[node name="TargetMarker1" type="Polygon2D" parent="." unique_id=86796631]
+
+[node name="TargetMarker2" type="Polygon2D" parent="." unique_id=1955660488]
+
+[node name="PlanLine" type="Line2D" parent="." unique_id=468641904]
+
+[node name="BattleUI" type="CanvasLayer" parent="." unique_id=811445756]
+script = ExtResource("3_j68fe")
+
+[node name="UIRoot" type="Control" parent="BattleUI" unique_id=1005552489]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomBar" type="PanelContainer" parent="BattleUI/UIRoot" unique_id=296963427]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -110.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MainVBox" type="VBoxContainer" parent="BattleUI/UIRoot/BottomBar" unique_id=2039757568]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActionRow" type="HBoxContainer" parent="BattleUI/UIRoot/BottomBar/MainVBox" unique_id=1449817902]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="PhaseLabel" type="Label" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=1258660802]
+layout_mode = 2
+text = "阶段：规划"
+
+[node name="Slot1Label" type="Label" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=947959258]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "行动槽1：空"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot2Label" type="Label" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=1085745601]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "行动槽2：空"
+
+[node name="MoveCardButton" type="Button" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=1650949139]
+visible = false
+layout_mode = 2
+text = "移动牌"
+
+[node name="AttackCardButton" type="Button" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=1633606390]
+visible = false
+layout_mode = 2
+text = "攻击牌"
+
+[node name="EzQCardButton" type="Button" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=1550954745]
+visible = false
+layout_mode = 2
+text = "秘术射击"
+
+[node name="ExecuteButton" type="Button" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=234267932]
+layout_mode = 2
+text = "开始结算"
+
+[node name="UndoButton" type="Button" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=34942348]
+layout_mode = 2
+text = "撤销"
+
+[node name="ClearButton" type="Button" parent="BattleUI/UIRoot/BottomBar/MainVBox/ActionRow" unique_id=818367971]
+layout_mode = 2
+text = "清空"
+
+[node name="TopRow" type="HBoxContainer" parent="BattleUI/UIRoot/BottomBar/MainVBox" unique_id=1044094822]
+layout_mode = 2
+
+[node name="ActionSlotsArea" type="HBoxContainer" parent="BattleUI/UIRoot/BottomBar/MainVBox/TopRow" unique_id=28567268]
+custom_minimum_size = Vector2(0, 165)
+layout_mode = 2
+script = ExtResource("10_udire")
+
+[node name="HandContainer" type="HBoxContainer" parent="BattleUI/UIRoot/BottomBar/MainVBox/TopRow" unique_id=215417225]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 4
+script = ExtResource("4_3xjfw")
+card_scene = ExtResource("5_udire")
+starting_cards = Array[ExtResource("6_bje3b")]([ExtResource("7_3fwhu"), ExtResource("8_3w3tb"), ExtResource("9_htrwf")])
+
+[node name="Enemy" type="Area2D" parent="." unique_id=1153302606]
+position = Vector2(750, 300)
+script = ExtResource("4_21s54")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=1548751367]
+modulate = Color(0.99939543, 0, 0.12138549, 1)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_5rve1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=2051237309]
+shape = SubResource("CircleShape2D_4ugbp")
+
+[node name="HealthLabel" type="Label" parent="Enemy" unique_id=1051576273]
+custom_minimum_size = Vector2(100, 30)
+offset_left = -50.0
+offset_top = -65.0
+offset_right = 43.0
+offset_bottom = -42.0
+text = "敌人 HP：20"
+horizontal_alignment = 1
+
+[node name="SkillAimLine" type="Line2D" parent="." unique_id=256176671]
+
+[node name="BattleManager" type="Node" parent="." unique_id=292582163]
+script = ExtResource("5_jsyt3")
+
+[node name="CardEffectResolver" type="Node2D" parent="." unique_id=778832984]
+script = ExtResource("13_bje3b")
