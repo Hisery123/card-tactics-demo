@@ -1,0 +1,111 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/battlefield_25d.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_color = Color(0.16, 0.22, 0.20, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+material = SubResource("GroundMaterial")
+size = Vector3(18, 0.2, 12)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(18, 0.2, 12)
+
+[sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
+albedo_color = Color(0.16, 0.55, 0.95, 1)
+roughness = 0.65
+
+[sub_resource type="CapsuleMesh" id="PlayerMesh"]
+material = SubResource("PlayerMaterial")
+radius = 0.55
+height = 2.2
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+radius = 0.55
+height = 2.2
+
+[sub_resource type="StandardMaterial3D" id="EnemyMaterial"]
+albedo_color = Color(0.92, 0.24, 0.20, 1)
+roughness = 0.65
+
+[sub_resource type="CapsuleMesh" id="EnemyMesh"]
+material = SubResource("EnemyMaterial")
+radius = 0.55
+height = 2.2
+
+[sub_resource type="CapsuleShape3D" id="EnemyShape"]
+radius = 0.55
+height = 2.2
+
+[sub_resource type="StandardMaterial3D" id="MarkerMaterial"]
+transparency = 1
+albedo_color = Color(0.25, 1, 0.55, 0.82)
+emission_enabled = true
+emission = Color(0.12, 0.8, 0.32, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="MarkerMesh"]
+material = SubResource("MarkerMaterial")
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.06
+
+[node name="Battlefield25D" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -35, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D"]
+shape = SubResource("GroundShape")
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(0.707107, -0.454519, 0.541675, 0, 0.766044, 0.642788, -0.707107, -0.454519, 0.541675, 10, 12, 10)
+current = true
+projection = 0
+fov = 48.0
+near = 0.1
+far = 100.0
+
+[node name="Player3D" type="CharacterBody3D" parent="."]
+position = Vector3(-3, 1.1, 1.5)
+collision_layer = 2
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D"]
+mesh = SubResource("PlayerMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D"]
+shape = SubResource("PlayerShape")
+
+[node name="Enemy3D" type="CharacterBody3D" parent="."]
+position = Vector3(3, 1.1, -1.5)
+collision_layer = 4
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enemy3D"]
+mesh = SubResource("EnemyMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy3D"]
+shape = SubResource("EnemyShape")
+
+[node name="TargetMarker3D" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TargetMarker3D"]
+mesh = SubResource("MarkerMesh")
