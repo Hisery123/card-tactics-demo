@@ -11,24 +11,38 @@ enum CommandState {
 }
 
 
+enum SpatialMode {
+	NONE,
+	SPACE_2D,
+	SPACE_3D
+}
+
+
 # 原始卡牌数据。
 var card_data: CardData
 
 # 谁打出了这张牌。
-var caster: Node2D
+var caster: Node
 
 # 当前属于第几个行动拍。
 var slot_index: int = -1
 
 # 单位锁定牌使用。
-var target_unit: Node2D
+var target_unit: Node
+
+# 命令当前使用的世界空间类型。
+var spatial_mode: SpatialMode = SpatialMode.NONE
 
 # 地面位置 / 位移终点 / AOE中心等使用。
+# Vector2字段保留给现有2D流程直接读取。
 var target_position: Vector2 = Vector2.ZERO
+var target_position_3d: Vector3 = Vector3.ZERO
 var has_target_position: bool = false
 
 # 方向型技能使用。
+# Vector2字段保留给现有2D流程直接读取。
 var direction: Vector2 = Vector2.RIGHT
+var direction_3d: Vector3 = Vector3.FORWARD
 var has_direction: bool = false
 
 # 玩家确认命令那一刻的卡牌仪表盘快照。
@@ -45,7 +59,7 @@ var state: CommandState = CommandState.PLANNED
 
 static func create(
 	source_card: CardData,
-	source_caster: Node2D,
+	source_caster: Node,
 	command_slot_index: int
 ) -> CardCommand:
 	var command := CardCommand.new()
@@ -59,7 +73,7 @@ static func create(
 
 
 func set_unit_target(
-	unit: Node2D
+	unit: Node
 ) -> CardCommand:
 	target_unit = unit
 	return self
@@ -68,19 +82,81 @@ func set_unit_target(
 func set_position_target(
 	position_value: Vector2
 ) -> CardCommand:
+	return set_position_target_2d(position_value)
+
+
+func set_position_target_2d(
+	position_value: Vector2
+) -> CardCommand:
 	target_position = position_value
 	has_target_position = true
+	spatial_mode = SpatialMode.SPACE_2D
+	return self
+
+
+func set_position_target_3d(
+	position_value: Vector3
+) -> CardCommand:
+	target_position_3d = position_value
+	has_target_position = true
+	spatial_mode = SpatialMode.SPACE_3D
 	return self
 
 
 func set_direction_target(
 	direction_value: Vector2
 ) -> CardCommand:
+	return set_direction_target_2d(direction_value)
+
+
+func set_direction_target_2d(
+	direction_value: Vector2
+) -> CardCommand:
 	if direction_value.length() > 0.001:
 		direction = direction_value.normalized()
 		has_direction = true
+		spatial_mode = SpatialMode.SPACE_2D
 
 	return self
+
+
+func set_direction_target_3d(
+	direction_value: Vector3
+) -> CardCommand:
+	if direction_value.length() > 0.001:
+		direction_3d = direction_value.normalized()
+		has_direction = true
+		spatial_mode = SpatialMode.SPACE_3D
+
+	return self
+
+
+func get_target_position_2d() -> Vector2:
+	return target_position
+
+
+func get_target_position_3d() -> Vector3:
+	return target_position_3d
+
+
+func get_direction_2d() -> Vector2:
+	return direction
+
+
+func get_direction_3d() -> Vector3:
+	return direction_3d
+
+
+func get_flat_direction_3d() -> Vector3:
+	var flat_direction := Vector3(
+		direction_3d.x,
+		0.0,
+		direction_3d.z
+	)
+	if flat_direction.length() <= 0.001:
+		return Vector3.ZERO
+
+	return flat_direction.normalized()
 
 
 func set_frozen_aim(
