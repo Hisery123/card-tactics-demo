@@ -1,9 +1,10 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/battlefield_25d.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/player_25d.gd" id="2_player_script"]
 [ext_resource type="Script" path="res://scripts/targeting_controller_3d.gd" id="3_targeting_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/battle_ui_25d.tscn" id="4_ui_scene"]
+[ext_resource type="Script" path="res://scripts/planning_controller_3d.gd" id="5_planning_script"]
 
 [sub_resource type="StandardMaterial3D" id="GroundMaterial"]
 albedo_color = Color(0.16, 0.22, 0.20, 1)
@@ -142,5 +143,8 @@ material_override = SubResource("RangeIndicatorMaterial")
 [node name="DirectionIndicator3D" type="MeshInstance3D" parent="TargetingController3D"]
 cast_shadow = 0
 material_override = SubResource("DirectionIndicatorMaterial")
+
+[node name="PlanningController3D" type="Node" parent="."]
+script = ExtResource("5_planning_script")
 
 [node name="BattleUI25D" parent="." instance=ExtResource("4_ui_scene")]

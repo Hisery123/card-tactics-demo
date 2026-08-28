@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle_ui_25d.gd" id="1_ui_script"]
 [ext_resource type="Script" path="res://scripts/hand_manager.gd" id="2_hand_script"]
@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://cards/basic_move.tres" id="5_move"]
 [ext_resource type="Resource" path="res://cards/basic_attack.tres" id="6_attack"]
 [ext_resource type="Resource" path="res://cards/ez_q.tres" id="7_ez_q"]
+[ext_resource type="Script" path="res://scripts/action_slots_manager.gd" id="8_slots_script"]
 
 [node name="BattleUI25D" type="CanvasLayer"]
 script = ExtResource("1_ui_script")
@@ -42,7 +43,18 @@ layout_mode = 2
 text = "点击卡牌开始 3D 瞄准"
 horizontal_alignment = 1
 
-[node name="HandContainer" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox"]
+[node name="PlanningRow" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="ActionSlotsArea" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
+custom_minimum_size = Vector2(320, 240)
+layout_mode = 2
+alignment = 1
+script = ExtResource("8_slots_script")
+
+[node name="HandContainer" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
 custom_minimum_size = Vector2(0, 240)
 layout_mode = 2
 alignment = 1

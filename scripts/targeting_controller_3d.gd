@@ -32,6 +32,8 @@ var direction_3d: Vector3 = Vector3.FORWARD
 var distance: float = 0.0
 var range_distance: float = 0.0
 var in_range: bool = false
+var target_position_3d: Vector3 = Vector3.ZERO
+var has_valid_target_position_3d: bool = false
 var aim_state: Dictionary = {
 	"active": false
 }
@@ -102,6 +104,7 @@ func begin_targeting(
 	direction_3d = Vector3.FORWARD
 	distance = 0.0
 	in_range = false
+	has_valid_target_position_3d = false
 	_marker_hidden_after_cancel = false
 	range_distance = _get_world_range(card_data)
 
@@ -126,6 +129,8 @@ func cancel_targeting() -> void:
 	distance = 0.0
 	range_distance = 0.0
 	in_range = false
+	target_position_3d = Vector3.ZERO
+	has_valid_target_position_3d = false
 	range_indicator.visible = false
 	direction_indicator.visible = false
 	target_marker.visible = false
@@ -141,6 +146,20 @@ func is_targeting() -> bool:
 
 func get_aim_state() -> Dictionary:
 	return aim_state.duplicate(true)
+
+
+func refresh_targeting(screen_position: Vector2) -> void:
+	_update_world_mouse(screen_position)
+	if is_targeting():
+		_update_targeting_state()
+
+
+func has_target_position_3d() -> bool:
+	return has_valid_target_position_3d
+
+
+func get_target_position_3d() -> Vector3:
+	return target_position_3d
 
 
 func get_ground_hit(screen_position: Vector2) -> Dictionary:
@@ -217,6 +236,8 @@ func _update_position_targeting() -> void:
 		)
 
 	_set_marker_position(effective_position)
+	target_position_3d = effective_position
+	has_valid_target_position_3d = true
 	var normalized_offset := _normalized_preview_offset(
 		_flat_offset(caster.global_position, effective_position)
 	)
