@@ -101,6 +101,9 @@ enum TimingType {
 # 弹体类卡牌生成的场景。
 @export var projectile_scene: PackedScene
 
+# 2.5D/3D专用弹体；保留projectile_scene供稳定的旧2D流程使用。
+@export var projectile_scene_3d: PackedScene
+
 # 弹体飞行速度。
 @export_range(0.0, 5000.0, 1.0) var projectile_speed: float = 0.0
 
