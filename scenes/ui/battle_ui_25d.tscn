@@ -28,37 +28,66 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
-offset_top = -290.0
+offset_top = -260.0
 offset_right = -20.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="MainVBox" type="VBoxContainer" parent="UIRoot/BottomBar"]
 layout_mode = 2
 theme_override_constants/separation = 8
+mouse_filter = 2
 
-[node name="StatusLabel" type="Label" parent="UIRoot/BottomBar/MainVBox"]
+[node name="InfoRow" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
 layout_mode = 2
 text = "点击卡牌开始 3D 瞄准"
 horizontal_alignment = 1
+
+[node name="EnemyHealthLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+layout_mode = 2
+text = "敌人 HP: 20 / 20"
+horizontal_alignment = 1
+
+[node name="EnemyPlanLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+layout_mode = 2
+text = "Enemy计划｜未规划"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+layout_mode = 2
+text = "开始结算"
+disabled = true
 
 [node name="PlanningRow" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox"]
 layout_mode = 2
 alignment = 1
 theme_override_constants/separation = 18
+mouse_filter = 2
 
 [node name="ActionSlotsArea" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
-custom_minimum_size = Vector2(320, 240)
+custom_minimum_size = Vector2(300, 190)
 layout_mode = 2
 alignment = 1
 script = ExtResource("8_slots_script")
+mouse_filter = 2
 
 [node name="HandContainer" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
-custom_minimum_size = Vector2(0, 240)
+custom_minimum_size = Vector2(0, 190)
 layout_mode = 2
 alignment = 1
 theme_override_constants/separation = 8
 script = ExtResource("2_hand_script")
+mouse_filter = 2
 card_scene = ExtResource("3_card_scene")
 starting_cards = Array[ExtResource("4_card_data")]([ExtResource("5_move"), ExtResource("6_attack"), ExtResource("7_ez_q")])
+card_slot_size = Vector2(145, 190)
+card_base_offset = Vector2(4, 5)
+card_display_scale = 0.78

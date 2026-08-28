@@ -20,11 +20,9 @@ const DIRECTION_EPSILON: float = 0.001
 @export_flags_3d_physics var unit_collision_mask: int = 4
 @export var debug_targeting_hotkeys: bool = false
 
-# DEBUG ONLY: 旧CardData仍以2D像素记录距离，灰盒测试时换算为3D世界单位。
-@export var card_distance_to_world_scale: float = 0.02
-
 var current_card: CardData
 var caster: Node3D
+var planning_origin_3d: Vector3 = Vector3.ZERO
 var world_mouse_position: Vector3 = Vector3.ZERO
 var has_world_mouse_position: bool = false
 var target_unit: Node3D
@@ -37,6 +35,7 @@ var has_valid_target_position_3d: bool = false
 var aim_state: Dictionary = {
 	"active": false
 }
+var targeting_enabled: bool = true
 
 @onready var camera: Camera3D = get_node(camera_path)
 @onready var debug_caster: Node3D = get_node(caster_path)
@@ -92,14 +91,23 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func begin_targeting(
 	card_data: CardData,
-	caster_node: Node3D
+	caster_node: Node3D,
+	planning_origin: Variant = null
 ) -> void:
+	if not targeting_enabled:
+		return
+
 	if card_data == null or caster_node == null:
 		cancel_targeting()
 		return
 
 	current_card = card_data
 	caster = caster_node
+	planning_origin_3d = (
+		caster_node.global_position
+		if planning_origin == null
+		else planning_origin as Vector3
+	)
 	target_unit = null
 	direction_3d = Vector3.FORWARD
 	distance = 0.0
@@ -124,6 +132,7 @@ func cancel_targeting() -> void:
 	var was_targeting := is_targeting()
 	current_card = null
 	caster = null
+	planning_origin_3d = Vector3.ZERO
 	target_unit = null
 	has_world_mouse_position = false
 	distance = 0.0
@@ -146,6 +155,12 @@ func is_targeting() -> bool:
 
 func get_aim_state() -> Dictionary:
 	return aim_state.duplicate(true)
+
+
+func set_targeting_enabled(enabled: bool) -> void:
+	targeting_enabled = enabled
+	if not targeting_enabled:
+		cancel_targeting()
 
 
 func refresh_targeting(screen_position: Vector2) -> void:
@@ -222,7 +237,7 @@ func _update_targeting_state() -> void:
 
 
 func _update_position_targeting() -> void:
-	var offset := _flat_offset(caster.global_position, world_mouse_position)
+	var offset := _flat_offset(planning_origin_3d, world_mouse_position)
 	distance = offset.length()
 	in_range = distance <= range_distance
 	var effective_position := world_mouse_position
@@ -230,16 +245,16 @@ func _update_position_targeting() -> void:
 	if range_distance > 0.0 and not in_range and distance > DIRECTION_EPSILON:
 		var clamped_offset := offset.normalized() * range_distance
 		effective_position = Vector3(
-			caster.global_position.x + clamped_offset.x,
+			planning_origin_3d.x + clamped_offset.x,
 			world_mouse_position.y,
-			caster.global_position.z + clamped_offset.z
+			planning_origin_3d.z + clamped_offset.z
 		)
 
 	_set_marker_position(effective_position)
 	target_position_3d = effective_position
 	has_valid_target_position_3d = true
 	var normalized_offset := _normalized_preview_offset(
-		_flat_offset(caster.global_position, effective_position)
+		_flat_offset(planning_origin_3d, effective_position)
 	)
 	_set_active_aim_state(normalized_offset, normalized_offset.normalized())
 
@@ -250,7 +265,7 @@ func _update_unit_targeting() -> void:
 	if is_instance_valid(target_unit):
 		aim_position = target_unit.global_position
 
-	var offset := _flat_offset(caster.global_position, aim_position)
+	var offset := _flat_offset(planning_origin_3d, aim_position)
 	distance = offset.length()
 	in_range = distance <= range_distance
 	var normalized_offset := _normalized_preview_offset(offset)
@@ -259,7 +274,7 @@ func _update_unit_targeting() -> void:
 
 
 func _update_direction_targeting() -> void:
-	var offset := _flat_offset(caster.global_position, world_mouse_position)
+	var offset := _flat_offset(planning_origin_3d, world_mouse_position)
 	distance = offset.length()
 	in_range = distance <= range_distance
 
@@ -342,15 +357,15 @@ func _get_world_range(card_data: CardData) -> float:
 	var card_range := card_data.range_distance
 	if card_data.targeting_type == CardData.TargetingType.POSITION:
 		card_range = card_data.move_distance
-	return maxf(card_range * card_distance_to_world_scale, 0.0)
+	return CardSpatial3D.card_distance_to_world(card_range)
 
 
 func _update_indicator_origin() -> void:
 	var ground_y := world_mouse_position.y + 0.05
 	range_indicator.global_position = Vector3(
-		caster.global_position.x,
+		planning_origin_3d.x,
 		ground_y,
-		caster.global_position.z
+		planning_origin_3d.z
 	)
 	direction_indicator.global_position = range_indicator.global_position
 

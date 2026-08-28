@@ -1,10 +1,17 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/battlefield_25d.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/player_25d.gd" id="2_player_script"]
 [ext_resource type="Script" path="res://scripts/targeting_controller_3d.gd" id="3_targeting_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/battle_ui_25d.tscn" id="4_ui_scene"]
 [ext_resource type="Script" path="res://scripts/planning_controller_3d.gd" id="5_planning_script"]
+[ext_resource type="Script" path="res://scripts/card_effect_resolver_3d.gd" id="6_resolver_script"]
+[ext_resource type="Script" path="res://scripts/battle_manager_25d.gd" id="7_manager_script"]
+[ext_resource type="Script" path="res://scripts/enemy_25d.gd" id="8_enemy_script"]
+[ext_resource type="Script" path="res://scripts/enemy_ai_controller_3d.gd" id="9_enemy_ai_script"]
+[ext_resource type="Resource" path="res://cards/basic_move.tres" id="10_move_card"]
+[ext_resource type="Resource" path="res://cards/basic_attack.tres" id="11_attack_card"]
+[ext_resource type="Resource" path="res://cards/ez_q.tres" id="12_projectile_card"]
 
 [sub_resource type="StandardMaterial3D" id="GroundMaterial"]
 albedo_color = Color(0.16, 0.22, 0.20, 1)
@@ -113,10 +120,11 @@ mesh = SubResource("PlayerMesh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D"]
 shape = SubResource("PlayerShape")
 
-[node name="Enemy3D" type="CharacterBody3D" parent="."]
+[node name="Enemy3D" type="CharacterBody3D" parent="." groups=["enemy_3d"]]
 position = Vector3(3, 1.1, -1.5)
 collision_layer = 4
 collision_mask = 1
+script = ExtResource("8_enemy_script")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enemy3D"]
 mesh = SubResource("EnemyMesh")
@@ -146,5 +154,17 @@ material_override = SubResource("DirectionIndicatorMaterial")
 
 [node name="PlanningController3D" type="Node" parent="."]
 script = ExtResource("5_planning_script")
+
+[node name="CardEffectResolver3D" type="Node" parent="."]
+script = ExtResource("6_resolver_script")
+
+[node name="BattleManager25D" type="Node" parent="."]
+script = ExtResource("7_manager_script")
+
+[node name="EnemyAIController3D" type="Node" parent="."]
+script = ExtResource("9_enemy_ai_script")
+move_card = ExtResource("10_move_card")
+attack_card = ExtResource("11_attack_card")
+projectile_card = ExtResource("12_projectile_card")
 
 [node name="BattleUI25D" parent="." instance=ExtResource("4_ui_scene")]

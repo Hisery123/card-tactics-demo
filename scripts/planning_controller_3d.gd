@@ -10,6 +10,7 @@ signal internal_order_changed(beat_index: int)
 const BEAT_COUNT: int = 2
 
 var beat_plans: Array[ActionBeatPlan] = []
+var planning_locked: bool = false
 
 
 func _ready() -> void:
@@ -28,6 +29,7 @@ func confirm_targeting(
 		or caster == null
 		or targeting_controller == null
 		or not targeting_controller.is_targeting()
+		or planning_locked
 	):
 		return null
 
@@ -103,7 +105,37 @@ func has_available_basic_beat() -> bool:
 	return get_next_available_basic_beat_index() >= 0
 
 
+func get_predicted_origin_before_beat(
+	beat_index: int,
+	caster: Node3D
+) -> Vector3:
+	if not is_instance_valid(caster):
+		return Vector3.ZERO
+
+	var predicted_origin: Vector3 = caster.global_position
+	var last_beat := mini(beat_index, beat_plans.size())
+	for index in range(last_beat):
+		for command in beat_plans[index].get_commands():
+			if (
+				command == null
+				or command.card_data == null
+				or command.caster != caster
+			):
+				continue
+			if (
+				command.card_data.effect_type == CardData.EffectType.MOVE
+				and command.has_target_position
+				and command.spatial_mode == CardCommand.SpatialMode.SPACE_3D
+			):
+				predicted_origin = command.get_target_position_3d()
+
+	return predicted_origin
+
+
 func pop_command(beat_index: int) -> CardCommand:
+	if planning_locked:
+		return null
+
 	var plan := get_beat_plan(beat_index)
 	if plan == null:
 		return null
@@ -118,15 +150,30 @@ func pop_command(beat_index: int) -> CardCommand:
 
 
 func clear_planning() -> void:
+	if planning_locked:
+		return
+
+	_clear_all_plans(true)
+
+
+func clear_resolved_planning() -> void:
+	_clear_all_plans(false)
+
+
+func _clear_all_plans(cancel_commands: bool) -> void:
 	for plan in beat_plans:
-		for command in plan.get_commands():
-			command.cancel()
+		if cancel_commands:
+			for command in plan.get_commands():
+				command.cancel()
 		plan.clear()
 
 	planning_cleared.emit()
 
 
 func rotate_internal_order(beat_index: int) -> void:
+	if planning_locked:
+		return
+
 	var plan := get_beat_plan(beat_index)
 	if plan == null or plan.get_command_count() < 2:
 		return
@@ -140,6 +187,14 @@ func get_planned_command_count() -> int:
 	for plan in beat_plans:
 		count += plan.get_command_count()
 	return count
+
+
+func set_planning_locked(locked: bool) -> void:
+	planning_locked = locked
+
+
+func get_is_planning_locked() -> bool:
+	return planning_locked
 
 
 func get_beat_plan(beat_index: int) -> ActionBeatPlan:

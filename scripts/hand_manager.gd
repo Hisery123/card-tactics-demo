@@ -11,6 +11,7 @@ signal card_selected(card_data: CardData)
 
 @export var card_slot_size: Vector2 = Vector2(180.0, 240.0)
 @export var card_base_offset: Vector2 = Vector2(5.0, 10.0)
+@export var card_display_scale: float = 1.0
 
 
 var card_views: Array[CardView] = []
@@ -61,6 +62,7 @@ func add_card(card_data: CardData) -> void:
 		new_card.size = Vector2(170.0, 230.0)
 
 	new_card.position = card_base_offset
+	new_card.scale = Vector2.ONE * card_display_scale
 	new_card.setup(card_data)
 	new_card.configure_hand_pose(card_base_offset)
 
