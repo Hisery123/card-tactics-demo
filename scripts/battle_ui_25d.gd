@@ -30,11 +30,14 @@ extends CanvasLayer
 @onready var enemy_health_label: Label = (
 	$UIRoot/BottomBar/MainVBox/InfoRow/EnemyHealthLabel
 )
+@onready var player_health_label: Label = (
+	$UIRoot/BottomBar/MainVBox/InfoRow/PlayerHealthLabel
+)
 @onready var enemy_plan_label: Label = (
 	$UIRoot/BottomBar/MainVBox/InfoRow/EnemyPlanLabel
 )
 @onready var bottom_bar: Control = $UIRoot/BottomBar
-@onready var player_3d: Node3D = get_node(player_path)
+@onready var player_3d: Player25D = get_node(player_path)
 @onready var enemy_3d: Enemy25D = get_node(enemy_path)
 @onready var targeting_controller: TargetingController3D = get_node(
 	targeting_controller_path
@@ -51,6 +54,7 @@ extends CanvasLayer
 
 
 func _ready() -> void:
+	player_3d.health_changed.connect(_on_player_health_changed)
 	enemy_3d.health_changed.connect(_on_enemy_health_changed)
 	enemy_ai_controller.plans_changed.connect(_on_enemy_plans_changed)
 	hand_manager.card_selected.connect(_on_card_selected)
@@ -76,6 +80,10 @@ func _ready() -> void:
 	_on_enemy_health_changed(
 		enemy_3d.get_current_health(),
 		enemy_3d.max_health
+	)
+	_on_player_health_changed(
+		player_3d.get_current_health(),
+		player_3d.max_health
 	)
 
 
@@ -207,11 +215,18 @@ func _on_start_button_pressed() -> void:
 
 func _on_battle_state_changed() -> void:
 	var resolving := battle_manager.get_is_resolving()
-	targeting_controller.set_targeting_enabled(not resolving)
-	hand_manager.set_cards_enabled(
-		not resolving and planning_controller.has_available_basic_beat()
+	var battle_ended := battle_manager.get_is_battle_ended()
+	targeting_controller.set_targeting_enabled(
+		not resolving and not battle_ended
 	)
-	action_slots_manager.set_interaction_enabled(not resolving)
+	hand_manager.set_cards_enabled(
+		not resolving
+		and not battle_ended
+		and planning_controller.has_available_basic_beat()
+	)
+	action_slots_manager.set_interaction_enabled(
+		not resolving and not battle_ended
+	)
 	_update_start_button()
 	status_label.text = battle_manager.get_phase_text()
 
@@ -225,6 +240,10 @@ func _on_enemy_health_changed(current: int, maximum: int) -> void:
 	enemy_health_label.text = "敌人 HP: %d / %d" % [current, maximum]
 
 
+func _on_player_health_changed(current: int, maximum: int) -> void:
+	player_health_label.text = "玩家 HP: %d / %d" % [current, maximum]
+
+
 func _on_enemy_plans_changed() -> void:
 	enemy_plan_label.text = enemy_ai_controller.get_plan_summary()
 
@@ -232,6 +251,7 @@ func _on_enemy_plans_changed() -> void:
 func _update_cards_enabled() -> void:
 	hand_manager.set_cards_enabled(
 		not battle_manager.get_is_resolving()
+		and not battle_manager.get_is_battle_ended()
 		and planning_controller.has_available_basic_beat()
 	)
 
@@ -239,6 +259,7 @@ func _update_cards_enabled() -> void:
 func _update_start_button() -> void:
 	start_button.disabled = (
 		battle_manager.get_is_resolving()
+		or battle_manager.get_is_battle_ended()
 		or planning_controller.get_planned_command_count() == 0
 	)
 

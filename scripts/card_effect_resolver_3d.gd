@@ -130,6 +130,12 @@ func _execute_projectile(command: CardCommand) -> void:
 		command.card_data.projectile_width
 	)
 	projectile.source = command.caster
+	if command.caster.is_in_group("enemy_3d"):
+		projectile.target_group = &"player_3d"
+		projectile.collision_mask = 2
+	else:
+		projectile.target_group = &"enemy_3d"
+		projectile.collision_mask = 4
 	command.caster.get_parent().add_child(projectile)
 	projectile.hit.connect(
 		_on_projectile_hit.bind(command),

@@ -56,6 +56,11 @@ layout_mode = 2
 text = "敌人 HP: 20 / 20"
 horizontal_alignment = 1
 
+[node name="PlayerHealthLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+layout_mode = 2
+text = "玩家 HP: 20 / 20"
+horizontal_alignment = 1
+
 [node name="EnemyPlanLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
 layout_mode = 2
 text = "Enemy计划｜未规划"

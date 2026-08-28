@@ -3,17 +3,26 @@ extends CharacterBody3D
 
 
 signal action_finished
+signal health_changed(current: int, maximum: int)
+signal died
 
 @export var move_speed: float = 5.0
 @export var stopping_distance: float = 0.1
+@export var max_health: int = 20
 
 var target_position: Vector3 = Vector3.ZERO
 var is_moving: bool = false
 var movement_generation: int = 0
+var current_health: int = 20
 
 var _gravity: float = float(
 	ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 )
+
+
+func _ready() -> void:
+	current_health = max_health
+	health_changed.emit(current_health, max_health)
 
 
 func move_to_world_position(world_position: Vector3) -> bool:
@@ -132,3 +141,25 @@ func _finish_movement() -> void:
 		str(global_position)
 	])
 	action_finished.emit()
+
+
+func take_damage(amount: int) -> void:
+	if amount <= 0 or is_defeated():
+		return
+	current_health = maxi(current_health - amount, 0)
+	health_changed.emit(current_health, max_health)
+	if is_defeated():
+		is_moving = false
+		velocity = Vector3.ZERO
+		collision_layer = 0
+		collision_mask = 0
+		visible = false
+		died.emit()
+
+
+func get_current_health() -> int:
+	return current_health
+
+
+func is_defeated() -> bool:
+	return current_health <= 0

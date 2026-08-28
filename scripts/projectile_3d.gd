@@ -12,6 +12,7 @@ signal finished
 
 var direction: Vector3 = Vector3.FORWARD
 var source: Node3D
+var target_group: StringName = &"enemy_3d"
 var start_position: Vector3 = Vector3.ZERO
 var has_launched: bool = false
 var has_finished: bool = false
@@ -52,7 +53,7 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if has_finished or body == source:
 		return
-	if not body.is_in_group("enemy_3d"):
+	if not body.is_in_group(target_group):
 		return
 	hit.emit(body)
 	_finish()
