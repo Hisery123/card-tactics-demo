@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle_ui_25d.gd" id="1_ui_script"]
 [ext_resource type="Script" path="res://scripts/hand_manager.gd" id="2_hand_script"]
@@ -8,6 +8,10 @@
 [ext_resource type="Resource" path="res://cards/basic_attack.tres" id="6_attack"]
 [ext_resource type="Resource" path="res://cards/ez_q.tres" id="7_ez_q"]
 [ext_resource type="Script" path="res://scripts/action_slots_manager.gd" id="8_slots_script"]
+[ext_resource type="Resource" path="res://cards/flash.tres" id="9_flash"]
+[ext_resource type="Script" path="res://scripts/quick_slot.gd" id="10_quick_slot"]
+[ext_resource type="Resource" path="res://cards/volley.tres" id="11_volley"]
+[ext_resource type="Resource" path="res://cards/cocoon.tres" id="12_cocoon"]
 
 [node name="BattleUI25D" type="CanvasLayer"]
 script = ExtResource("1_ui_script")
@@ -51,6 +55,16 @@ layout_mode = 2
 text = "点击卡牌开始 3D 瞄准"
 horizontal_alignment = 1
 
+[node name="Hero1Button" type="Button" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+visible = false
+layout_mode = 2
+text = "Hero 1"
+
+[node name="Hero2Button" type="Button" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+visible = false
+layout_mode = 2
+text = "Hero 2"
+
 [node name="EnemyHealthLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
 layout_mode = 2
 text = "敌人 HP: 20 / 20"
@@ -78,11 +92,22 @@ theme_override_constants/separation = 18
 mouse_filter = 2
 
 [node name="ActionSlotsArea" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
-custom_minimum_size = Vector2(300, 190)
+custom_minimum_size = Vector2(320, 175)
 layout_mode = 2
 alignment = 1
 script = ExtResource("8_slots_script")
 mouse_filter = 2
+slot_count = 1
+manager_minimum_size = Vector2(320, 165)
+managed_slot_minimum_size = Vector2(320, 165)
+use_order_cells = true
+
+[node name="QuickSlot" type="Control" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
+visible = false
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("10_quick_slot")
 
 [node name="HandContainer" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
 custom_minimum_size = Vector2(0, 190)
@@ -92,7 +117,7 @@ theme_override_constants/separation = 8
 script = ExtResource("2_hand_script")
 mouse_filter = 2
 card_scene = ExtResource("3_card_scene")
-starting_cards = Array[ExtResource("4_card_data")]([ExtResource("5_move"), ExtResource("6_attack"), ExtResource("7_ez_q")])
+starting_cards = Array[ExtResource("4_card_data")]([ExtResource("5_move"), ExtResource("6_attack"), ExtResource("7_ez_q"), ExtResource("9_flash"), ExtResource("11_volley"), ExtResource("12_cocoon")])
 card_slot_size = Vector2(145, 190)
 card_base_offset = Vector2(4, 5)
 card_display_scale = 0.78

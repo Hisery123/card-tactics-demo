@@ -29,7 +29,8 @@ enum EffectType {
 	PROJECTILE,
 	SHIELD,
 	HEAL,
-	CUSTOM
+	CUSTOM,
+	TELEPORT
 }
 
 
@@ -37,6 +38,29 @@ enum EffectType {
 enum TimingType {
 	NORMAL,
 	QUICK
+}
+
+
+# PRIMARY/INSTANT属于规划阶段；QUICK只属于未来Resolution ResponseWindow。
+enum ActionTiming {
+	PRIMARY,
+	INSTANT,
+	QUICK
+}
+
+
+# 3D执行阶段如何解释规划时冻结的目标意图。
+enum CastTargetPolicy {
+	UNIT_LOCK,
+	DIRECTION,
+	POSITION_CLAMPED,
+	ABSOLUTE_WORLD_POINT
+}
+
+
+enum ControlEffect {
+	NONE,
+	SKIP_NEXT_COMMAND
 }
 
 
@@ -69,6 +93,14 @@ enum TimingType {
 
 # 普通牌或速攻牌。
 @export var timing_type: TimingType = TimingType.NORMAL
+
+# 当前2.5D正式使用的时间语义。保留timing_type供旧2D兼容。
+@export var action_timing: ActionTiming = ActionTiming.PRIMARY
+
+# 仅为3D执行语义提供明确策略；旧2D流程继续使用原有targeting_type。
+@export var cast_target_policy: CastTargetPolicy = (
+	CastTargetPolicy.ABSOLUTE_WORLD_POINT
+)
 
 # 是否占用两张牌中的一个行动槽。
 @export var consumes_action_slot: bool = true
@@ -109,6 +141,18 @@ enum TimingType {
 
 # 弹体宽度，后面用于碰撞和瞄准提示。
 @export_range(0.0, 500.0, 1.0) var projectile_width: float = 0.0
+
+# 1表示普通单弹体；大于1时按总扩散角均匀生成。
+@export_range(1, 20, 1) var projectile_count: int = 1
+
+@export_range(0.0, 180.0, 0.5) var spread_angle_total: float = 0.0
+
+# 当前仅支持最小原型的“跳过下一个Command”，不是完整Status系统。
+@export var control_effect: ControlEffect = ControlEffect.NONE
+
+# 当前原型仅支持持续到本Action Beat结束的移动速度倍率。
+# 1.0表示不施加Slow；完整Status系统未来再接管该字段。
+@export_range(0.01, 1.0, 0.01) var slow_move_multiplier: float = 1.0
 
 
 @export_category("特殊效果")

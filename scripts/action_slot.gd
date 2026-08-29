@@ -3,12 +3,12 @@ extends Control
 
 
 signal right_clicked(slot: ActionSlot)
-signal internal_order_changed(slot: ActionSlot)
 
 
 @export var slot_minimum_size: Vector2 = Vector2(150.0, 165.0)
 @export var committed_card_scale: float = 0.58
 @export var stack_offset: Vector2 = Vector2(7.0, -4.0)
+@export var order_cells_enabled: bool = false
 
 
 var title_text: String = "行动拍"
@@ -18,6 +18,7 @@ var interaction_enabled: bool = true
 var title_label: Label
 var hint_label: Label
 var card_layer: Control
+var order_labels: Array[Label] = []
 
 
 func _ready() -> void:
@@ -48,6 +49,8 @@ func _build_internal_ui() -> void:
 	hint_label.size = Vector2(slot_minimum_size.x - 8.0, 18.0)
 	hint_label.modulate = Color(0.75, 0.75, 0.75, 0.85)
 	add_child(hint_label)
+	if order_cells_enabled:
+		_build_order_labels()
 
 	card_layer = Control.new()
 	card_layer.name = "CardLayer"
@@ -61,6 +64,21 @@ func _build_internal_ui() -> void:
 	add_child(card_layer)
 
 	set_title(title_text)
+
+
+func _build_order_labels() -> void:
+	var cell_width := slot_minimum_size.x * 0.5
+	for index in range(2):
+		var label := Label.new()
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.position = Vector2(cell_width * index, 27.0)
+		label.size = Vector2(cell_width, slot_minimum_size.y - 27.0)
+		label.text = "第一顺序" if index == 0 else "第二顺序"
+		label.modulate = Color(0.66, 0.72, 0.82, 0.55)
+		add_child(label)
+		order_labels.append(label)
 
 
 func set_title(new_title: String) -> void:
@@ -125,33 +143,26 @@ func _layout_cards() -> void:
 			card_view.size * committed_card_scale
 		)
 
-		var base_position := Vector2(
-			(card_layer.size.x - scaled_size.x) * 0.5,
-			maxf(0.0, (card_layer.size.y - scaled_size.y) * 0.5)
-		)
-
-		card_view.position = (
-			base_position
-			+ stack_offset * float(index)
-		)
+		if order_cells_enabled:
+			var cell_width := card_layer.size.x * 0.5
+			card_view.position = Vector2(
+				cell_width * index + (cell_width - scaled_size.x) * 0.5,
+				maxf(0.0, (card_layer.size.y - scaled_size.y) * 0.5)
+			)
+		else:
+			var base_position := Vector2(
+				(card_layer.size.x - scaled_size.x) * 0.5,
+				maxf(0.0, (card_layer.size.y - scaled_size.y) * 0.5)
+			)
+			card_view.position = (
+				base_position
+				+ stack_offset * float(index)
+			)
 
 		card_view.z_index = index + 1
 
-
-# 左键现在只处理“同一个行动拍内部”的牌序。
-# 只有该槽中至少有2张牌时才生效。
-# 两张牌时就是直接互换；
-# 3张及以上时每点一次，把最上面一张轮转到底部。
-func rotate_internal_order() -> void:
-	if entries.size() <= 1:
-		return
-
-	var top_entry: Dictionary = entries.pop_back()
-	entries.push_front(top_entry)
-
-	_layout_cards()
-	update_hint_text()
-	internal_order_changed.emit(self)
+	for index in range(order_labels.size()):
+		order_labels[index].visible = index >= entries.size()
 
 
 func pop_top_card(
@@ -214,9 +225,9 @@ func update_hint_text() -> void:
 
 	if not interaction_enabled:
 		hint_label.text = ""
-	elif entries.size() > 1:
-		hint_label.text = "左键换序｜右键弹出"
-	elif entries.size() == 1:
+	elif order_cells_enabled:
+		hint_label.text = ""
+	elif entries.size() > 0:
 		hint_label.text = "右键弹出"
 	else:
 		hint_label.text = ""
@@ -232,15 +243,7 @@ func _gui_input(event: InputEvent) -> void:
 	if not event.pressed:
 		return
 
-	if event.button_index == MOUSE_BUTTON_LEFT:
-		# 关键修正：
-		# 不再交换行动拍1和行动拍2。
-		# 只有本槽内部有多张牌时才改变内部顺序。
-		if entries.size() > 1:
-			rotate_internal_order()
-			accept_event()
-
-	elif event.button_index == MOUSE_BUTTON_RIGHT:
+	if event.button_index == MOUSE_BUTTON_RIGHT:
 		if entries.size() > 0:
 			right_clicked.emit(self)
 			accept_event()
@@ -264,3 +267,17 @@ func _draw() -> void:
 		false,
 		2.0
 	)
+
+	if order_cells_enabled:
+		draw_line(
+			Vector2(0.0, 27.0),
+			Vector2(size.x, 27.0),
+			border_color.darkened(0.25),
+			1.0
+		)
+		draw_line(
+			Vector2(size.x * 0.5, 27.0),
+			Vector2(size.x * 0.5, size.y),
+			border_color.darkened(0.25),
+			1.0
+		)

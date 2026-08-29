@@ -10,6 +10,7 @@ description = "锁定一名敌人。在本行动拍内，只要目标进入攻�
 category = 1
 targeting_type = 2
 effect_type = 1
+cast_target_policy = 0
 damage = 6
 range_distance = 210.0
 metadata/_custom_type_script = "uid://ctf8k44xg1h5p"

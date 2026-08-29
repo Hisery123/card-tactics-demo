@@ -4,10 +4,6 @@ extends HBoxContainer
 
 signal pop_requested(slot_index: int)
 
-# 预留给未来瞬发/速攻牌系统。
-# 现在只有普通牌，所以这个信号不会被触发。
-signal internal_order_changed(slot_index: int)
-
 
 @export var card_scene: PackedScene = preload(
 	"res://scenes/ui/card_view.tscn"
@@ -15,6 +11,9 @@ signal internal_order_changed(slot_index: int)
 
 @export var slot_count: int = 2
 @export var slot_separation: int = 14
+@export var manager_minimum_size: Vector2 = Vector2(320.0, 165.0)
+@export var managed_slot_minimum_size: Vector2 = Vector2(150.0, 165.0)
+@export var use_order_cells: bool = false
 
 
 var slots: Array[ActionSlot] = []
@@ -26,7 +25,7 @@ func _ready() -> void:
 		slot_separation
 	)
 
-	custom_minimum_size = Vector2(320.0, 165.0)
+	custom_minimum_size = manager_minimum_size
 
 	if get_child_count() == 0:
 		_build_slots()
@@ -39,6 +38,8 @@ func _ready() -> void:
 func _build_slots() -> void:
 	for _index in range(slot_count):
 		var slot := ActionSlot.new()
+		slot.slot_minimum_size = managed_slot_minimum_size
+		slot.order_cells_enabled = use_order_cells
 		add_child(slot)
 		_register_slot(slot)
 
@@ -56,13 +57,10 @@ func _register_slot(slot: ActionSlot) -> void:
 		return
 
 	slots.append(slot)
+	slot.order_cells_enabled = use_order_cells
 
 	slot.right_clicked.connect(
 		_on_slot_right_clicked
-	)
-
-	slot.internal_order_changed.connect(
-		_on_slot_internal_order_changed
 	)
 
 
@@ -71,9 +69,10 @@ func refresh_slot_titles() -> void:
 		var slot = get_child(index)
 
 		if slot is ActionSlot:
-			slot.set_title(
-				"行动拍 %d" % (index + 1)
-			)
+			if slot_count == 1:
+				slot.set_title("行动槽")
+			else:
+				slot.set_title("行动拍 %d" % (index + 1))
 
 
 func commit_command(
@@ -147,11 +146,3 @@ func _on_slot_right_clicked(
 		return
 
 	pop_requested.emit(slot_index)
-
-
-func _on_slot_internal_order_changed(
-	slot: ActionSlot
-) -> void:
-	internal_order_changed.emit(
-		slot.get_index()
-	)

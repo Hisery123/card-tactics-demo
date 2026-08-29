@@ -16,8 +16,8 @@ func add_command(command: CardCommand) -> bool:
 	if command == null or commands.size() >= MAX_PLANNED_COMMANDS:
 		return false
 
-	# TODO: 同一个行动拍的第二个规划Command未来只用于Instant类型；
-	# 当前普通基础牌每拍最多1张。
+	# 当前正式规则：同拍最多2张，最多1张PRIMARY；允许2张INSTANT。
+	# 两个数组位置只代表真实盖牌/执行顺序。QUICK不进入此数组。
 	commands.append(command)
 	return true
 
@@ -34,20 +34,6 @@ func pop_last_command() -> CardCommand:
 		return null
 
 	return commands.pop_back()
-
-
-func move_command(from_index: int, to_index: int) -> void:
-	if (
-		from_index < 0
-		or from_index >= commands.size()
-		or to_index < 0
-		or to_index >= commands.size()
-		or from_index == to_index
-	):
-		return
-
-	var command: CardCommand = commands.pop_at(from_index)
-	commands.insert(to_index, command)
 
 
 func clear() -> void:

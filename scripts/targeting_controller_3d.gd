@@ -177,6 +177,22 @@ func get_target_position_3d() -> Vector3:
 	return target_position_3d
 
 
+func get_planning_origin_3d() -> Vector3:
+	return planning_origin_3d
+
+
+func get_raw_aim_world_position_3d() -> Vector3:
+	return world_mouse_position
+
+
+func get_aim_direction_3d() -> Vector3:
+	return direction_3d
+
+
+func get_aim_requested_distance() -> float:
+	return distance
+
+
 func get_ground_hit(screen_position: Vector2) -> Dictionary:
 	var ray_origin := camera.project_ray_origin(screen_position)
 	var ray_end := (
@@ -240,9 +256,17 @@ func _update_position_targeting() -> void:
 	var offset := _flat_offset(planning_origin_3d, world_mouse_position)
 	distance = offset.length()
 	in_range = distance <= range_distance
+	if distance > DIRECTION_EPSILON:
+		direction_3d = offset.normalized()
 	var effective_position := world_mouse_position
 
-	if range_distance > 0.0 and not in_range and distance > DIRECTION_EPSILON:
+	if (
+		current_card.cast_target_policy
+		== CardData.CastTargetPolicy.POSITION_CLAMPED
+		and range_distance > 0.0
+		and not in_range
+		and distance > DIRECTION_EPSILON
+	):
 		var clamped_offset := offset.normalized() * range_distance
 		effective_position = Vector3(
 			planning_origin_3d.x + clamped_offset.x,
@@ -307,10 +331,18 @@ func _get_hovered_unit(screen_position: Vector2) -> Node3D:
 		return null
 
 	var collider := hit.get("collider") as Node3D
-	if collider == debug_enemy:
-		return debug_enemy
-
-	return null
+	if not is_instance_valid(collider) or not is_instance_valid(caster):
+		return null
+	if (
+		not collider.has_method("get_team_id")
+		or not caster.has_method("get_team_id")
+	):
+		return null
+	if int(collider.call("get_team_id")) == int(caster.call("get_team_id")):
+		return null
+	if collider.has_method("is_alive") and not bool(collider.call("is_alive")):
+		return null
+	return collider
 
 
 func _flat_offset(from_position: Vector3, to_position: Vector3) -> Vector3:
@@ -341,7 +373,13 @@ func _set_active_aim_state(
 		"normalized_offset": normalized_offset,
 		"direction": preview_direction,
 		"in_range": in_range,
-		"range_distance": range_distance
+		"range_distance": range_distance,
+		"planning_origin_3d": planning_origin_3d,
+		"raw_aim_world_position_3d": world_mouse_position,
+		"aim_direction_3d": direction_3d,
+		"aim_requested_distance": distance,
+		"effective_target_position_3d": target_position_3d,
+		"target_unit": target_unit,
 	})
 
 
@@ -355,7 +393,10 @@ func _set_aim_state(new_state: Dictionary) -> void:
 
 func _get_world_range(card_data: CardData) -> float:
 	var card_range := card_data.range_distance
-	if card_data.targeting_type == CardData.TargetingType.POSITION:
+	if (
+		card_data.targeting_type == CardData.TargetingType.POSITION
+		and card_data.move_distance > 0.0
+	):
 		card_range = card_data.move_distance
 	return CardSpatial3D.card_distance_to_world(card_range)
 

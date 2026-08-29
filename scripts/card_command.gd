@@ -7,7 +7,8 @@ enum CommandState {
 	COMMITTED,
 	RESOLVING,
 	RESOLVED,
-	CANCELLED
+	CANCELLED,
+	SKIPPED
 }
 
 
@@ -44,6 +45,13 @@ var has_target_position: bool = false
 var direction: Vector2 = Vector2.RIGHT
 var direction_3d: Vector3 = Vector3.FORWARD
 var has_direction: bool = false
+
+# 3D规划时冻结的施法意图。执行时必须从caster的真实位置重新应用。
+var planned_origin_3d: Vector3 = Vector3.ZERO
+var raw_aim_world_position_3d: Vector3 = Vector3.ZERO
+var aim_direction_3d: Vector3 = Vector3.ZERO
+var aim_requested_distance: float = 0.0
+var has_aim_intent_3d: bool = false
 
 # 玩家确认命令那一刻的卡牌仪表盘快照。
 # UI进入盖牌槽后直接显示这一份数据，不再跟随鼠标。
@@ -131,6 +139,27 @@ func set_direction_target_3d(
 	return self
 
 
+func set_aim_intent_3d(
+	planned_origin: Vector3,
+	raw_aim_world_position: Vector3
+) -> CardCommand:
+	planned_origin_3d = planned_origin
+	raw_aim_world_position_3d = raw_aim_world_position
+	var flat_offset := Vector3(
+		raw_aim_world_position.x - planned_origin.x,
+		0.0,
+		raw_aim_world_position.z - planned_origin.z
+	)
+	aim_requested_distance = flat_offset.length()
+	aim_direction_3d = (
+		Vector3.ZERO
+		if aim_requested_distance <= 0.001
+		else flat_offset / aim_requested_distance
+	)
+	has_aim_intent_3d = true
+	return self
+
+
 func get_target_position_2d() -> Vector2:
 	return target_position
 
@@ -159,6 +188,10 @@ func get_flat_direction_3d() -> Vector3:
 	return flat_direction.normalized()
 
 
+func get_aim_direction_3d() -> Vector3:
+	return aim_direction_3d
+
+
 func set_frozen_aim(
 	aim_state: Dictionary
 ) -> CardCommand:
@@ -180,6 +213,10 @@ func resolve() -> void:
 
 func cancel() -> void:
 	state = CommandState.CANCELLED
+
+
+func skip() -> void:
+	state = CommandState.SKIPPED
 
 
 func get_display_name() -> String:
@@ -206,5 +243,8 @@ func get_targeting_type() -> int:
 func is_target_valid() -> bool:
 	if target_unit == null:
 		return false
-
-	return is_instance_valid(target_unit)
+	if not is_instance_valid(target_unit):
+		return false
+	if target_unit.has_method("is_alive"):
+		return bool(target_unit.call("is_alive"))
+	return true

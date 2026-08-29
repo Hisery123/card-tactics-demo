@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/predicted_position_ghost_3d.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="GhostMaterial"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.25, 0.75, 1, 0.24)
+emission_enabled = true
+emission = Color(0.1, 0.55, 1, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="CapsuleMesh" id="GhostMesh"]
+material = SubResource("GhostMaterial")
+radius = 0.55
+height = 2.2
+
+[node name="PredictedPositionGhost3D" type="Node3D"]
+visible = false
+script = ExtResource("1_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("GhostMesh")
+
+[node name="OrderLabel3D" type="Label3D" parent="."]
+position = Vector3(0, 1.65, 0)
+billboard = 1
+no_depth_test = true
+text = "①"
+font_size = 48
+outline_size = 10
+modulate = Color(0.7, 0.9, 1, 0.9)

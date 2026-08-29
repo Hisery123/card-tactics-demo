@@ -1,10 +1,16 @@
 class_name CardEffectResolver3D
 extends Node
 
+const COMBATANT_TEAMS = preload("res://scripts/combatant_teams_3d.gd")
+
 
 signal damage_requested(target: Node, amount: int, command: CardCommand)
+signal active_blocking_effect_finished
 
 var active_locked_attacks: Array[Dictionary] = []
+var active_projectiles: Array[Projectile3D] = []
+var projectile_counts_by_command: Dictionary = {}
+var hit_targets_by_command: Dictionary = {}
 
 
 func _physics_process(_delta: float) -> void:
@@ -18,11 +24,15 @@ func supports_command(command: CardCommand) -> bool:
 		CardData.EffectType.MOVE,
 		CardData.EffectType.LOCKED_ATTACK,
 		CardData.EffectType.PROJECTILE,
+		CardData.EffectType.TELEPORT,
 	]
 
 
 func begin_beat() -> void:
 	active_locked_attacks.clear()
+	active_projectiles.clear()
+	projectile_counts_by_command.clear()
+	hit_targets_by_command.clear()
 
 
 func execute_command(command: CardCommand) -> void:
@@ -38,6 +48,8 @@ func execute_command(command: CardCommand) -> void:
 			_execute_locked_attack(command)
 		CardData.EffectType.PROJECTILE:
 			await _execute_projectile(command)
+		CardData.EffectType.TELEPORT:
+			_execute_teleport(command)
 
 
 func _execute_move(command: CardCommand) -> void:
@@ -51,8 +63,9 @@ func _execute_move(command: CardCommand) -> void:
 		return
 
 	command.begin_resolving()
+	var execution_target := _get_execution_position_target(command)
 	var completed: bool = await command.caster.execute_move_effect(
-		command.target_position_3d
+		execution_target
 	)
 	if completed:
 		command.resolve()
@@ -111,14 +124,62 @@ func _execute_projectile(command: CardCommand) -> void:
 		command.cancel()
 		return
 
-	var projectile = command.card_data.projectile_scene_3d.instantiate()
-	if not projectile is Projectile3D:
-		if projectile != null:
-			projectile.queue_free()
+	command.begin_resolving()
+	var launch_direction := (
+		command.get_aim_direction_3d()
+		if command.has_aim_intent_3d
+		else command.get_flat_direction_3d()
+	)
+	var projectile_count := maxi(command.card_data.projectile_count, 1)
+	projectile_counts_by_command[command] = 0
+	hit_targets_by_command[command] = []
+	for index in range(projectile_count):
+		var projectile = command.card_data.projectile_scene_3d.instantiate()
+		if not projectile is Projectile3D:
+			if projectile != null:
+				projectile.queue_free()
+			continue
+		_configure_projectile(projectile, command)
+		var spread_angle := _get_projectile_spread_angle(
+			index,
+			projectile_count,
+			command.card_data.spread_angle_total
+		)
+		var projectile_direction := launch_direction.rotated(
+			Vector3.UP,
+			deg_to_rad(spread_angle)
+		)
+		command.caster.get_parent().add_child(projectile)
+		active_projectiles.append(projectile)
+		projectile_counts_by_command[command] = (
+			int(projectile_counts_by_command[command]) + 1
+		)
+		projectile.hit.connect(
+			_on_projectile_hit.bind(command),
+			CONNECT_ONE_SHOT
+		)
+		projectile.finished.connect(
+			_on_projectile_finished.bind(projectile, command),
+			CONNECT_ONE_SHOT
+		)
+		projectile.launch(command.caster.global_position, projectile_direction)
+
+	if int(projectile_counts_by_command.get(command, 0)) == 0:
+		projectile_counts_by_command.erase(command)
+		hit_targets_by_command.erase(command)
 		command.cancel()
 		return
 
-	command.begin_resolving()
+	# 控制弹体完成前保持本方chain在当前Command；不打断对方已启动动作。
+	if command.card_data.control_effect != CardData.ControlEffect.NONE:
+		while projectile_counts_by_command.has(command):
+			await active_blocking_effect_finished
+
+
+func _configure_projectile(
+	projectile: Projectile3D,
+	command: CardCommand
+) -> void:
 	projectile.damage = command.card_data.damage
 	projectile.speed = CardSpatial3D.card_speed_to_world(
 		command.card_data.projectile_speed
@@ -130,27 +191,111 @@ func _execute_projectile(command: CardCommand) -> void:
 		command.card_data.projectile_width
 	)
 	projectile.source = command.caster
-	if command.caster.is_in_group("enemy_3d"):
-		projectile.target_group = &"player_3d"
+	projectile.source_team_id = int(command.caster.call("get_team_id"))
+	if projectile.source_team_id == COMBATANT_TEAMS.ENEMY:
 		projectile.collision_mask = 2
 	else:
-		projectile.target_group = &"enemy_3d"
 		projectile.collision_mask = 4
-	command.caster.get_parent().add_child(projectile)
-	projectile.hit.connect(
-		_on_projectile_hit.bind(command),
-		CONNECT_ONE_SHOT
+
+
+func _get_projectile_spread_angle(
+	index: int,
+	projectile_count: int,
+	total_angle: float
+) -> float:
+	if projectile_count <= 1:
+		return 0.0
+	return -total_angle * 0.5 + total_angle * float(index) / float(
+		projectile_count - 1
 	)
-	projectile.launch(
-		command.caster.global_position,
-		command.get_direction_3d()
-	)
-	await projectile.finished
-	command.resolve()
 
 
 func _on_projectile_hit(target: Node, command: CardCommand) -> void:
-	damage_requested.emit(target, command.card_data.damage, command)
+	var hit_targets: Array = hit_targets_by_command.get(command, [])
+	if hit_targets.has(target):
+		return
+	hit_targets.append(target)
+	hit_targets_by_command[command] = hit_targets
+	if command.card_data.damage > 0:
+		damage_requested.emit(target, command.card_data.damage, command)
+	if (
+		command.card_data.slow_move_multiplier < 1.0
+		and target.has_method("apply_beat_move_speed_multiplier")
+	):
+		target.call(
+			"apply_beat_move_speed_multiplier",
+			command.card_data.slow_move_multiplier
+		)
+	if (
+		command.card_data.control_effect
+		== CardData.ControlEffect.SKIP_NEXT_COMMAND
+		and target.has_method("add_skip_next_command")
+	):
+		target.call("add_skip_next_command", 1)
+
+
+func _on_projectile_finished(
+	projectile: Projectile3D,
+	command: CardCommand
+) -> void:
+	active_projectiles.erase(projectile)
+	var remaining := int(projectile_counts_by_command.get(command, 1)) - 1
+	if remaining <= 0:
+		projectile_counts_by_command.erase(command)
+		hit_targets_by_command.erase(command)
+		if command.state == CardCommand.CommandState.RESOLVING:
+			command.resolve()
+	else:
+		projectile_counts_by_command[command] = remaining
+	active_blocking_effect_finished.emit()
+
+
+func _execute_teleport(command: CardCommand) -> void:
+	if (
+		not command.has_target_position
+		or command.spatial_mode != CardCommand.SpatialMode.SPACE_3D
+		or not command.caster.has_method("teleport_to_world_position")
+	):
+		command.cancel()
+		return
+	command.begin_resolving()
+	command.caster.teleport_to_world_position(
+		_get_execution_position_target(command)
+	)
+	command.resolve()
+
+
+func _get_execution_position_target(command: CardCommand) -> Vector3:
+	if (
+		command.card_data.cast_target_policy
+		!= CardData.CastTargetPolicy.POSITION_CLAMPED
+		or not command.has_aim_intent_3d
+	):
+		return command.target_position_3d
+
+	var execution_origin: Vector3 = command.caster.global_position
+	var card_range := command.card_data.range_distance
+	if command.card_data.move_distance > 0.0:
+		card_range = command.card_data.move_distance
+	var current_range := CardSpatial3D.card_distance_to_world(
+		card_range
+	)
+	var execution_distance := minf(
+		command.aim_requested_distance,
+		current_range
+	)
+	return Vector3(
+		execution_origin.x
+			+ command.aim_direction_3d.x * execution_distance,
+		execution_origin.y,
+		execution_origin.z
+			+ command.aim_direction_3d.z * execution_distance
+	)
+
+
+func wait_for_active_blocking_effects() -> void:
+	while not active_projectiles.is_empty():
+		await active_blocking_effect_finished
 
 
 func end_beat() -> void:

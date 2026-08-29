@@ -5,9 +5,10 @@ extends Node
 signal command_planned(beat_index: int, command: CardCommand)
 signal command_removed(beat_index: int, command: CardCommand)
 signal planning_cleared
-signal internal_order_changed(beat_index: int)
+signal plan_validity_changed(is_valid: bool, reason: String)
 
 const BEAT_COUNT: int = 2
+const ACTIVE_BEAT_COUNT: int = 1
 
 var beat_plans: Array[ActionBeatPlan] = []
 var planning_locked: bool = false
@@ -30,6 +31,7 @@ func confirm_targeting(
 		or targeting_controller == null
 		or not targeting_controller.is_targeting()
 		or planning_locked
+		or not can_plan_card(card_data)
 	):
 		return null
 
@@ -37,25 +39,20 @@ func confirm_targeting(
 	if not bool(aim_state.get("active", false)):
 		return null
 
-	var beat_index := get_next_available_basic_beat_index()
-	if beat_index < 0:
-		return null
-
-	var command := CardCommand.create(
-		card_data,
-		caster,
-		beat_index
+	var command := CardCommand.create(card_data, caster, 0)
+	command.set_aim_intent_3d(
+		targeting_controller.get_planning_origin_3d(),
+		targeting_controller.get_raw_aim_world_position_3d()
 	)
 	if not _apply_target(command, card_data, targeting_controller):
 		return null
-
 	command.set_frozen_aim(aim_state.duplicate(true))
 	command.commit()
-
-	if not beat_plans[beat_index].add_command(command):
+	if not beat_plans[0].add_command(command):
 		return null
 
-	command_planned.emit(beat_index, command)
+	command_planned.emit(0, command)
+	_emit_validity()
 	return command
 
 
@@ -72,88 +69,153 @@ func _apply_target(
 				targeting_controller.get_target_position_3d()
 			)
 			return true
-
 		CardData.TargetingType.UNIT:
 			var unit := targeting_controller.target_unit
 			if not is_instance_valid(unit):
 				return false
-			# UNIT锁定不以in_range拒绝；距离只冻结进AimState。
 			command.set_unit_target(unit)
 			command.spatial_mode = CardCommand.SpatialMode.SPACE_3D
 			return true
-
 		CardData.TargetingType.DIRECTION:
-			var direction := targeting_controller.direction_3d
+			var direction := command.get_aim_direction_3d()
 			if direction.length() <= 0.001:
 				return false
 			command.set_direction_target_3d(direction.normalized())
 			return true
-
 	return false
 
 
-func get_next_available_basic_beat_index() -> int:
-	for index in range(beat_plans.size()):
-		# 当前没有Instant：每个行动拍只允许一张基础牌。
-		if beat_plans[index].get_command_count() == 0:
-			return index
-
-	return -1
+func can_plan_card(card_data: CardData) -> bool:
+	return get_planning_rejection_reason(card_data).is_empty()
 
 
-func has_available_basic_beat() -> bool:
-	return get_next_available_basic_beat_index() >= 0
+func get_planning_rejection_reason(card_data: CardData) -> String:
+	if planning_locked or card_data == null:
+		return "当前不能规划。"
+	if card_data.action_timing == CardData.ActionTiming.QUICK:
+		return "速攻牌只能在未来响应窗口使用。"
+
+	var commands := beat_plans[0].get_commands()
+	var primary_count := _count_timing(
+		commands,
+		CardData.ActionTiming.PRIMARY
+	)
+	if card_data.action_timing == CardData.ActionTiming.PRIMARY:
+		if primary_count >= 1:
+			return "本行动拍已经包含一张主行动牌。"
+	if commands.size() >= ActionBeatPlan.MAX_PLANNED_COMMANDS:
+		return "本行动拍已经达到规划上限。"
+	return ""
+
+
+func get_predicted_origin_before_command(
+	beat_index: int,
+	command_index: int,
+	caster: Node3D
+) -> Vector3:
+	if not is_instance_valid(caster):
+		return Vector3.ZERO
+	var predicted_origin := caster.global_position
+	var last_beat := mini(beat_index, ACTIVE_BEAT_COUNT)
+	for index in range(last_beat):
+		predicted_origin = _apply_displacements(
+			predicted_origin,
+			beat_plans[index].get_commands(),
+			beat_plans[index].get_command_count(),
+			caster
+		)
+	if beat_index < ACTIVE_BEAT_COUNT:
+		predicted_origin = _apply_displacements(
+			predicted_origin,
+			beat_plans[beat_index].get_commands(),
+			command_index,
+			caster
+		)
+	return predicted_origin
+
+
+func _apply_displacements(
+	origin: Vector3,
+	commands: Array[CardCommand],
+	command_limit: int,
+	caster: Node3D
+) -> Vector3:
+	var predicted_origin := origin
+	for index in range(mini(command_limit, commands.size())):
+		var command := commands[index]
+		if (
+			command == null
+			or command.card_data == null
+			or command.caster != caster
+			or not command.has_target_position
+			or command.spatial_mode != CardCommand.SpatialMode.SPACE_3D
+		):
+			continue
+		if command.card_data.effect_type in [
+			CardData.EffectType.MOVE,
+			CardData.EffectType.TELEPORT,
+		]:
+			predicted_origin = command.get_target_position_3d()
+	return predicted_origin
 
 
 func get_predicted_origin_before_beat(
 	beat_index: int,
 	caster: Node3D
 ) -> Vector3:
-	if not is_instance_valid(caster):
-		return Vector3.ZERO
+	return get_predicted_origin_before_command(beat_index, 0, caster)
 
-	var predicted_origin: Vector3 = caster.global_position
-	var last_beat := mini(beat_index, beat_plans.size())
-	for index in range(last_beat):
-		for command in beat_plans[index].get_commands():
-			if (
-				command == null
-				or command.card_data == null
-				or command.caster != caster
-			):
-				continue
-			if (
-				command.card_data.effect_type == CardData.EffectType.MOVE
-				and command.has_target_position
-				and command.spatial_mode == CardCommand.SpatialMode.SPACE_3D
-			):
-				predicted_origin = command.get_target_position_3d()
 
-	return predicted_origin
+func is_active_plan_valid() -> bool:
+	return get_active_plan_invalid_reason().is_empty()
+
+
+func get_active_plan_invalid_reason() -> String:
+	var commands := beat_plans[0].get_commands()
+	if commands.is_empty():
+		return "请至少规划一张牌。"
+	if commands.size() > ActionBeatPlan.MAX_PLANNED_COMMANDS:
+		return "本行动拍已经达到规划上限。"
+	if _count_timing(commands, CardData.ActionTiming.PRIMARY) > 1:
+		return "本行动拍最多包含一张主行动牌。"
+	if _count_timing(commands, CardData.ActionTiming.INSTANT) > 2:
+		return "本行动拍最多包含两张瞬发牌。"
+
+	for command in commands:
+		if command == null or command.card_data == null:
+			return "行动计划包含无效Command。"
+		if command.card_data.action_timing == CardData.ActionTiming.QUICK:
+			return "Quick不能进入规划行动拍。"
+	return ""
+
+
+func _count_timing(
+	commands: Array[CardCommand],
+	timing: CardData.ActionTiming
+) -> int:
+	var count := 0
+	for command in commands:
+		if command != null and command.card_data != null:
+			if command.card_data.action_timing == timing:
+				count += 1
+	return count
 
 
 func pop_command(beat_index: int) -> CardCommand:
-	if planning_locked:
+	if planning_locked or beat_index != 0:
 		return null
-
-	var plan := get_beat_plan(beat_index)
-	if plan == null:
-		return null
-
-	var command := plan.pop_last_command()
+	var command := beat_plans[0].pop_last_command()
 	if command == null:
 		return null
-
 	command.cancel()
-	command_removed.emit(beat_index, command)
+	command_removed.emit(0, command)
+	_emit_validity()
 	return command
 
 
 func clear_planning() -> void:
-	if planning_locked:
-		return
-
-	_clear_all_plans(true)
+	if not planning_locked:
+		_clear_all_plans(true)
 
 
 func clear_resolved_planning() -> void:
@@ -166,27 +228,17 @@ func _clear_all_plans(cancel_commands: bool) -> void:
 			for command in plan.get_commands():
 				command.cancel()
 		plan.clear()
-
 	planning_cleared.emit()
+	_emit_validity()
 
 
-func rotate_internal_order(beat_index: int) -> void:
-	if planning_locked:
-		return
-
-	var plan := get_beat_plan(beat_index)
-	if plan == null or plan.get_command_count() < 2:
-		return
-
-	plan.move_command(plan.get_command_count() - 1, 0)
-	internal_order_changed.emit(beat_index)
+func _emit_validity() -> void:
+	var reason := get_active_plan_invalid_reason()
+	plan_validity_changed.emit(reason.is_empty(), reason)
 
 
 func get_planned_command_count() -> int:
-	var count: int = 0
-	for plan in beat_plans:
-		count += plan.get_command_count()
-	return count
+	return beat_plans[0].get_command_count()
 
 
 func set_planning_locked(locked: bool) -> void:
@@ -200,13 +252,9 @@ func get_is_planning_locked() -> bool:
 func get_beat_plan(beat_index: int) -> ActionBeatPlan:
 	if beat_index < 0 or beat_index >= beat_plans.size():
 		return null
-
 	return beat_plans[beat_index]
 
 
 func get_beat_commands(beat_index: int) -> Array[CardCommand]:
 	var plan := get_beat_plan(beat_index)
-	if plan == null:
-		return []
-
-	return plan.get_commands()
+	return [] if plan == null else plan.get_commands()
