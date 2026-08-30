@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/projectile_3d.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+card_id = "volley"
+display_name = "万箭齐发"
+description = "向指定方向呈扇形发射5支箭；同一目标最多受到一次伤害。"
+category = 2
+targeting_type = 3
+effect_type = 2
+action_timing = 1
+cast_target_policy = 1
+damage = 4
+range_distance = 650.0
+projectile_scene_3d = ExtResource("2_projectile")
+projectile_speed = 850.0
+projectile_width = 10.0
+projectile_count = 5
+spread_angle_total = 36.0
+slow_move_multiplier = 0.6
+designer_notes = "命中施加持续到本Action Beat结束的40%移动减速。"
+metadata/_custom_type_script = "res://resources/card_data.gd"

@@ -12,5 +12,6 @@ icon = ExtResource("1_yt3wo")
 category = 0
 targeting_type = 1
 effect_type = 0
+cast_target_policy = 2
 move_distance = 260.0
 metadata/_custom_type_script = "uid://ctf8k44xg1h5p"

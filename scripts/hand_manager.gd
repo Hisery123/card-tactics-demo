@@ -33,6 +33,11 @@ func build_starting_hand() -> void:
 		add_card(card_data)
 
 
+func set_starting_cards(cards: Array[CardData]) -> void:
+	starting_cards = cards.duplicate()
+	build_starting_hand()
+
+
 func add_card(card_data: CardData) -> void:
 	if card_data == null:
 		return
@@ -139,4 +144,10 @@ func get_selected_card_data() -> CardData:
 func set_cards_enabled(enabled: bool) -> void:
 	for card_view in card_views:
 		if is_instance_valid(card_view):
+			card_view.disabled = not enabled
+
+
+func set_card_enabled(card_data: CardData, enabled: bool) -> void:
+	for card_view in card_views:
+		if is_instance_valid(card_view) and card_view.card_data == card_data:
 			card_view.disabled = not enabled

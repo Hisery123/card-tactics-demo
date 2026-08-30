@@ -207,9 +207,7 @@ func _on_planned_action_committed(
 
 # ---------- 盖牌槽 ----------
 
-# 现在左键不再交换行动拍1与行动拍2。
-# 左键换序已经完全封装在ActionSlot内部，
-# 并且只有同一行动拍里至少有2张牌才会生效。
+# ActionSlot左键不执行操作；右键仍请求弹出对应槽顶牌。
 
 func _on_slot_pop_requested(
 	slot_index: int

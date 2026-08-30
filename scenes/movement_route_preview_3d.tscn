@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/movement_route_preview_3d.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="RouteMaterial"]
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.95)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.25
+
+[node name="MovementRoutePreview3D" type="Node3D"]
+visible = false
+script = ExtResource("1_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = SubResource("RouteMaterial")

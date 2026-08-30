@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/battlefield_25d.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/player_25d.gd" id="2_player_script"]
@@ -12,6 +12,14 @@
 [ext_resource type="Resource" path="res://cards/basic_move.tres" id="10_move_card"]
 [ext_resource type="Resource" path="res://cards/basic_attack.tres" id="11_attack_card"]
 [ext_resource type="Resource" path="res://cards/ez_q.tres" id="12_projectile_card"]
+[ext_resource type="Resource" path="res://cards/volley.tres" id="13_volley_card"]
+[ext_resource type="Resource" path="res://cards/cocoon.tres" id="14_cocoon_card"]
+[ext_resource type="Script" path="res://scripts/prediction_ghost_manager_3d.gd" id="15_ghost_manager"]
+[ext_resource type="PackedScene" path="res://scenes/predicted_position_ghost_3d.tscn" id="16_ghost_scene"]
+[ext_resource type="PackedScene" path="res://scenes/movement_route_preview_3d.tscn" id="18_route_scene"]
+[ext_resource type="PackedScene" path="res://scenes/unit_highlight_3d.tscn" id="19_highlight_scene"]
+[ext_resource type="Script" path="res://scripts/world_unit_interaction_3d.gd" id="20_world_interaction"]
+[ext_resource type="Script" path="res://scripts/world/battle_return_adapter_25d.gd" id="21_battle_return"]
 
 [sub_resource type="StandardMaterial3D" id="GroundMaterial"]
 albedo_color = Color(0.16, 0.22, 0.20, 1)
@@ -19,10 +27,10 @@ roughness = 0.9
 
 [sub_resource type="BoxMesh" id="GroundMesh"]
 material = SubResource("GroundMaterial")
-size = Vector3(18, 0.2, 12)
+size = Vector3(24, 0.2, 16)
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
-size = Vector3(18, 0.2, 12)
+size = Vector3(24, 0.2, 16)
 
 [sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
 albedo_color = Color(0.16, 0.55, 0.95, 1)
@@ -108,11 +116,12 @@ fov = 48.0
 near = 0.1
 far = 100.0
 
-[node name="Player3D" type="CharacterBody3D" parent="."]
-position = Vector3(-3, 1.1, 1.5)
+[node name="Player3D" type="CharacterBody3D" parent="." groups=["player_3d"]]
+position = Vector3(-5, 1.1, 2)
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("2_player_script")
+combatant_label = "Hero 1"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D"]
 mesh = SubResource("PlayerMesh")
@@ -120,17 +129,92 @@ mesh = SubResource("PlayerMesh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D"]
 shape = SubResource("PlayerShape")
 
+[node name="Label3D" type="Label3D" parent="Player3D"]
+position = Vector3(0, 1.6, 0)
+billboard = 1
+text = "Hero 1"
+
+[node name="UnitHighlight3D" parent="Player3D" instance=ExtResource("19_highlight_scene")]
+
+[node name="Player3D2" type="CharacterBody3D" parent="." groups=["player_3d"]]
+position = Vector3(-5, 1.1, -2)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("2_player_script")
+combatant_label = "Hero 2"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D2"]
+mesh = SubResource("PlayerMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D2"]
+shape = SubResource("PlayerShape")
+
+[node name="Label3D" type="Label3D" parent="Player3D2"]
+position = Vector3(0, 1.6, 0)
+billboard = 1
+text = "Hero 2"
+
+[node name="UnitHighlight3D" parent="Player3D2" instance=ExtResource("19_highlight_scene")]
+
 [node name="Enemy3D" type="CharacterBody3D" parent="." groups=["enemy_3d"]]
-position = Vector3(3, 1.1, -1.5)
+position = Vector3(4.5, 1.1, 0)
 collision_layer = 4
 collision_mask = 1
 script = ExtResource("8_enemy_script")
+combatant_label = "Enemy Melee"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enemy3D"]
 mesh = SubResource("EnemyMesh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy3D"]
 shape = SubResource("EnemyShape")
+
+[node name="Label3D" type="Label3D" parent="Enemy3D"]
+position = Vector3(0, 1.6, 0)
+billboard = 1
+text = "Melee"
+
+[node name="UnitHighlight3D" parent="Enemy3D" instance=ExtResource("19_highlight_scene")]
+
+[node name="EnemyRanged" type="CharacterBody3D" parent="." groups=["enemy_3d"]]
+position = Vector3(6, 1.1, 3)
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("8_enemy_script")
+combatant_label = "Enemy Ranged"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnemyRanged"]
+mesh = SubResource("EnemyMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyRanged"]
+shape = SubResource("EnemyShape")
+
+[node name="Label3D" type="Label3D" parent="EnemyRanged"]
+position = Vector3(0, 1.6, 0)
+billboard = 1
+text = "Ranged"
+
+[node name="UnitHighlight3D" parent="EnemyRanged" instance=ExtResource("19_highlight_scene")]
+
+[node name="EnemyController" type="CharacterBody3D" parent="." groups=["enemy_3d"]]
+position = Vector3(6, 1.1, -3)
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("8_enemy_script")
+combatant_label = "Enemy Controller"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnemyController"]
+mesh = SubResource("EnemyMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyController"]
+shape = SubResource("EnemyShape")
+
+[node name="Label3D" type="Label3D" parent="EnemyController"]
+position = Vector3(0, 1.6, 0)
+billboard = 1
+text = "Controller"
+
+[node name="UnitHighlight3D" parent="EnemyController" instance=ExtResource("19_highlight_scene")]
 
 [node name="TargetMarker3D" type="Node3D" parent="."]
 
@@ -155,16 +239,58 @@ material_override = SubResource("DirectionIndicatorMaterial")
 [node name="PlanningController3D" type="Node" parent="."]
 script = ExtResource("5_planning_script")
 
+[node name="PlanningControllerHero2" type="Node" parent="."]
+script = ExtResource("5_planning_script")
+
+[node name="PredictionGhostManager3D" type="Node3D" parent="."]
+script = ExtResource("15_ghost_manager")
+ghost_scene = ExtResource("16_ghost_scene")
+route_scene = ExtResource("18_route_scene")
+
 [node name="CardEffectResolver3D" type="Node" parent="."]
 script = ExtResource("6_resolver_script")
 
 [node name="BattleManager25D" type="Node" parent="."]
 script = ExtResource("7_manager_script")
+player_combatant_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3D2")])
+enemy_combatant_paths = Array[NodePath]([NodePath("../Enemy3D"), NodePath("../EnemyRanged"), NodePath("../EnemyController")])
+player_planning_controller_paths = Array[NodePath]([NodePath("../PlanningController3D"), NodePath("../PlanningControllerHero2")])
+enemy_ai_controller_paths = Array[NodePath]([NodePath("../EnemyAIController3D"), NodePath("../EnemyAIRanged"), NodePath("../EnemyAIController")])
 
 [node name="EnemyAIController3D" type="Node" parent="."]
 script = ExtResource("9_enemy_ai_script")
+enemy_path = NodePath("../Enemy3D")
+player_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3D2")])
 move_card = ExtResource("10_move_card")
 attack_card = ExtResource("11_attack_card")
-projectile_card = ExtResource("12_projectile_card")
+
+[node name="EnemyAIRanged" type="Node" parent="."]
+script = ExtResource("9_enemy_ai_script")
+enemy_path = NodePath("../EnemyRanged")
+player_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3D2")])
+profile = 1
+move_card = ExtResource("10_move_card")
+attack_card = ExtResource("11_attack_card")
+volley_card = ExtResource("13_volley_card")
+
+[node name="EnemyAIController" type="Node" parent="."]
+script = ExtResource("9_enemy_ai_script")
+enemy_path = NodePath("../EnemyController")
+player_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3D2")])
+profile = 2
+move_card = ExtResource("10_move_card")
+cocoon_card = ExtResource("14_cocoon_card")
 
 [node name="BattleUI25D" parent="." instance=ExtResource("4_ui_scene")]
+player_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3D2")])
+planning_controller_paths = Array[NodePath]([NodePath("../PlanningController3D"), NodePath("../PlanningControllerHero2")])
+
+[node name="WorldUnitInteraction3D" type="Node" parent="."]
+script = ExtResource("20_world_interaction")
+camera_path = NodePath("../CameraRig/Camera3D")
+targeting_controller_path = NodePath("../TargetingController3D")
+battle_ui_path = NodePath("../BattleUI25D")
+combatant_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3D2"), NodePath("../Enemy3D"), NodePath("../EnemyRanged"), NodePath("../EnemyController")])
+
+[node name="BattleReturnAdapter25D" type="Node" parent="."]
+script = ExtResource("21_battle_return")
