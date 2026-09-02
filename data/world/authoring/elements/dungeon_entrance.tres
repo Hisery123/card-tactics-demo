@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldElementData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/world/authoring/world_element_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/interactables/dungeon_entrance_3d.tscn" id="2"]
+[resource]
+script = ExtResource("1")
+id = &"dungeon_entrance"
+display_name = "Dungeon Entrance"
+category = 2
+scene = ExtResource("2")
+default_parent_group = &"Interactables"
+requires_stable_id = true
+allow_scale = false
+placement_spacing = 3.5

@@ -402,13 +402,27 @@ func _get_world_range(card_data: CardData) -> float:
 
 
 func _update_indicator_origin() -> void:
-	var ground_y := world_mouse_position.y + 0.05
+	var ground_y := _get_ground_y_below(planning_origin_3d) + 0.05
 	range_indicator.global_position = Vector3(
 		planning_origin_3d.x,
 		ground_y,
 		planning_origin_3d.z
 	)
 	direction_indicator.global_position = range_indicator.global_position
+
+
+func _get_ground_y_below(world_position: Vector3) -> float:
+	var ray_start := world_position + Vector3.UP * 10.0
+	var ray_end := world_position + Vector3.DOWN * 100.0
+	var query := PhysicsRayQueryParameters3D.create(
+		ray_start,
+		ray_end,
+		ground_collision_mask
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return world_position.y
+	return float((hit["position"] as Vector3).y)
 
 
 func _set_marker_position(marker_position: Vector3) -> void:

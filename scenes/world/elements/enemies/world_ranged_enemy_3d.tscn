@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_enemy_3d.gd" id="1"]
+[sub_resource type="StandardMaterial3D" id="Material"]
+albedo_color = Color(0.75, 0.13, 0.1, 1)
+[sub_resource type="CapsuleMesh" id="Mesh"]
+material = SubResource("Material")
+radius = 0.55
+height = 2.2
+
+[node name="WorldRangedEnemy3D" type="Node3D" groups=["world_enemy"]]
+script = ExtResource("1")
+archetype = 1
+combatant_node_name = &"EnemyRanged"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh")
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0, 1.6, 0)
+billboard = 1
+text = "Ranged"

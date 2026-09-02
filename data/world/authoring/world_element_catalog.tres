@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WorldElementCatalog" format=3 uid="uid://cqq2e5ka6ofhy"]
+
+[ext_resource type="Script" uid="uid://cqr5qqp2esnnq" path="res://scripts/world/authoring/world_element_catalog.gd" id="1"]
+[ext_resource type="Script" uid="uid://bxfabwx7bi51m" path="res://scripts/world/authoring/world_element_data.gd" id="1_sxwwb"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/tall_grass.tres" id="2"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/wind_zone.tres" id="3"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/rock.tres" id="4"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/tree.tres" id="5"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/chest.tres" id="6"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/ore.tres" id="7"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/shop.tres" id="8"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/waypoint.tres" id="9"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/dungeon_entrance.tres" id="10"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/encounter_area.tres" id="11"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/melee_enemy.tres" id="12"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/ranged_enemy.tres" id="13"]
+[ext_resource type="Resource" path="res://data/world/authoring/elements/controller_enemy.tres" id="14"]
+
+[resource]
+script = ExtResource("1")
+elements = Array[ExtResource("1_sxwwb")]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14")])

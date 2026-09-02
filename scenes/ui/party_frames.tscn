@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party_frames.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party_frame_entry.tscn" id="2"]
+
+[node name="PartyFrames" type="CanvasLayer"]
+layer = 4
+script = ExtResource("1")
+entry_scene = ExtResource("2")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 105.0
+offset_right = 242.0
+offset_bottom = 350.0
+
+[node name="Entries" type="VBoxContainer" parent="Root/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8

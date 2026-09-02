@@ -2,6 +2,7 @@ class_name Waypoint3D
 extends Interactable3D
 
 signal waypoint_menu_requested(waypoint: Waypoint3D)
+signal waypoint_activated(waypoint: Waypoint3D)
 
 @export var waypoint_id: StringName
 
@@ -15,6 +16,9 @@ func _ready() -> void:
 func interact(_actor: PartyAvatar3D) -> void:
 	if not WorldState.has_flag(WorldState.activated_waypoints, waypoint_id):
 		WorldState.mark_flag(WorldState.activated_waypoints, waypoint_id)
+		waypoint_activated.emit(self)
+		if WorldState.activated_waypoints.size() >= 2:
+			waypoint_menu_requested.emit(self)
 		return
 	if WorldState.activated_waypoints.size() >= 2:
 		waypoint_menu_requested.emit(self)

@@ -1,6 +1,8 @@
 class_name BattleUI25D
 extends CanvasLayer
 
+signal selected_combatant_changed(combatant: Node3D)
+
 const MOVE_CARD: CardData = preload("res://cards/basic_move.tres")
 const ATTACK_CARD: CardData = preload("res://cards/basic_attack.tres")
 const MYSTIC_SHOT_CARD: CardData = preload("res://cards/ez_q.tres")
@@ -98,6 +100,7 @@ func _select_hero(index: int) -> void:
 	status_label.text = "当前：%s" % player_3d.combatant_label
 	_update_cards_enabled()
 	_update_start_button()
+	selected_combatant_changed.emit(player_3d)
 
 
 func set_selected_human_combatant(combatant: Node3D) -> void:

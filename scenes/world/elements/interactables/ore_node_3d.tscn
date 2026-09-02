@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ore_node_3d.gd" id="1"]
+[sub_resource type="SphereMesh" id="Mesh"]
+radius = 0.7
+height = 1.4
+[sub_resource type="SphereShape3D" id="Shape"]
+radius = 0.7
+
+[node name="OreNode3D" type="StaticBody3D" groups=["world_interactable"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1")
+interaction_name = "矿石"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape")

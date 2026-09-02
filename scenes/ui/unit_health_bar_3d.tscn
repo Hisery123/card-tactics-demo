@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/unit_health_bar_3d.gd" id="1"]
+
+[node name="UnitHealthBar3D" type="Node3D"]
+position = Vector3(0, 2.45, 0)
+script = ExtResource("1")

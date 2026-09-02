@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="TrunkMaterial"]
+albedo_color = Color(0.22, 0.105, 0.045, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="TrunkMesh"]
+material = SubResource("TrunkMaterial")
+top_radius = 0.18
+bottom_radius = 0.28
+height = 2.2
+radial_segments = 7
+
+[sub_resource type="StandardMaterial3D" id="CrownMaterial"]
+albedo_color = Color(0.12, 0.3, 0.075, 1)
+roughness = 0.95
+
+[sub_resource type="ConeMesh" id="CrownMesh"]
+material = SubResource("CrownMaterial")
+bottom_radius = 1.05
+height = 2.8
+radial_segments = 9
+
+[node name="ForestTreePrototype" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.1, 0)
+mesh = SubResource("TrunkMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.85, 0)
+mesh = SubResource("CrownMesh")

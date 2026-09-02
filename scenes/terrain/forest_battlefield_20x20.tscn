@@ -1,0 +1,103 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battlefield_25d.tscn" id="1_battlefield"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_map_builder.gd" id="2_terrain_builder"]
+[ext_resource type="Resource" path="res://resources/terrain/maps/forest_battlefield_20x20.tres" id="3_map"]
+[ext_resource type="Resource" path="res://resources/terrain/terrain_kit_prototype.tres" id="4_tiles"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/terrain_material_set_prototype.tres" id="5_materials"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_edge_builder.gd" id="6_edge_builder"]
+[ext_resource type="Resource" path="res://resources/terrain/edges/forest_edge_profile_prototype.tres" id="7_edge_profile"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_builder.gd" id="8_prop_builder"]
+[ext_resource type="Resource" path="res://resources/terrain/props/forest_battlefield_props_20x20.tres" id="9_props"]
+[ext_resource type="Script" path="res://scripts/terrain/battlefield_spawn_point_3d.gd" id="10_spawn"]
+
+[sub_resource type="BoxShape3D" id="BattleAreaShape"]
+size = Vector3(30, 2, 24)
+
+[node name="ForestBattlefield20x20" instance=ExtResource("1_battlefield")]
+
+[node name="Ground" parent="." index="2"]
+visible = false
+
+[node name="CollisionShape3D" parent="Ground/StaticBody3D" index="0"]
+disabled = true
+
+[node name="CameraRig" parent="." index="3"]
+camera_min_x = -18.0
+camera_max_x = 18.0
+camera_min_z = -18.0
+camera_max_z = 18.0
+
+[node name="TerrainLayer" type="Node3D" parent="."]
+
+[node name="Surface" type="Node3D" parent="TerrainLayer"]
+script = ExtResource("2_terrain_builder")
+terrain_map = ExtResource("3_map")
+tile_set = ExtResource("4_tiles")
+material_set = ExtResource("5_materials")
+render_mode = 1
+blend_subdivisions_per_cell = 4
+build_on_ready = true
+generate_shared_collision = true
+
+[node name="Edges" type="Node3D" parent="TerrainLayer"]
+script = ExtResource("6_edge_builder")
+terrain_map = ExtResource("3_map")
+edge_profile = ExtResource("7_edge_profile")
+build_on_ready = true
+generate_collision = true
+
+[node name="DecorationLayer" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="DecorationLayer"]
+script = ExtResource("8_prop_builder")
+terrain_map = ExtResource("3_map")
+prop_map = ExtResource("9_props")
+build_on_ready = true
+
+[node name="GameplayLayer" type="Node3D" parent="."]
+
+[node name="BattleArea" type="Area3D" parent="GameplayLayer" groups=["battlefield_play_area"]]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GameplayLayer/BattleArea"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("BattleAreaShape")
+
+[node name="PlayerSpawn1" type="Marker3D" parent="GameplayLayer" groups=["player_spawn"]]
+position = Vector3(-5, 0, 2)
+script = ExtResource("10_spawn")
+spawn_id = &"player_1"
+team = 0
+formation_index = 0
+
+[node name="PlayerSpawn2" type="Marker3D" parent="GameplayLayer" groups=["player_spawn"]]
+position = Vector3(-5, 0, -2)
+script = ExtResource("10_spawn")
+spawn_id = &"player_2"
+team = 0
+formation_index = 1
+
+[node name="EnemySpawn1" type="Marker3D" parent="GameplayLayer" groups=["enemy_spawn"]]
+position = Vector3(5, 0, 0)
+script = ExtResource("10_spawn")
+spawn_id = &"enemy_melee"
+team = 1
+formation_index = 0
+
+[node name="EnemySpawn2" type="Marker3D" parent="GameplayLayer" groups=["enemy_spawn"]]
+position = Vector3(6.5, 0, -3)
+script = ExtResource("10_spawn")
+spawn_id = &"enemy_ranged"
+team = 1
+formation_index = 1
+
+[node name="EnemySpawn3" type="Marker3D" parent="GameplayLayer" groups=["enemy_spawn"]]
+position = Vector3(6.5, 0, 3)
+script = ExtResource("10_spawn")
+spawn_id = &"enemy_controller"
+team = 1
+formation_index = 2
