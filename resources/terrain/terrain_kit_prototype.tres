@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TerrainTileSet" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_tile_set.gd" id="1_script"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_base_grass_a.tres" id="2_grass"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_base_dirt_a.tres" id="3_dirt"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_transition_grass_dirt_straight_a.tres" id="4_transition_straight"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_transition_grass_dirt_corner_in_a.tres" id="5_transition_corner_in"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_transition_grass_dirt_corner_out_a.tres" id="6_transition_corner_out"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_path_straight_a.tres" id="7_path_straight"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_path_curve_a.tres" id="8_path_curve"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_path_cross_a.tres" id="9_path_cross"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_edge_outer_grass_a.tres" id="10_edge_grass"]
+[ext_resource type="Resource" path="res://resources/terrain/tiles/tile_edge_outer_dirt_a.tres" id="11_edge_dirt"]
+
+[resource]
+script = ExtResource("1_script")
+tiles = Array[Resource]([ExtResource("2_grass"), ExtResource("3_dirt"), ExtResource("4_transition_straight"), ExtResource("5_transition_corner_in"), ExtResource("6_transition_corner_out"), ExtResource("7_path_straight"), ExtResource("8_path_curve"), ExtResource("9_path_cross"), ExtResource("10_edge_grass"), ExtResource("11_edge_dirt")])

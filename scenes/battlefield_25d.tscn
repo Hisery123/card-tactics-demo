@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/battlefield_25d.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/player_25d.gd" id="2_player_script"]
@@ -20,10 +20,24 @@
 [ext_resource type="PackedScene" path="res://scenes/unit_highlight_3d.tscn" id="19_highlight_scene"]
 [ext_resource type="Script" path="res://scripts/world_unit_interaction_3d.gd" id="20_world_interaction"]
 [ext_resource type="Script" path="res://scripts/world/battle_return_adapter_25d.gd" id="21_battle_return"]
+[ext_resource type="PackedScene" path="res://scenes/ui/unit_health_bar_3d.tscn" id="22_health_bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party_frames.tscn" id="23_party_frames"]
+[ext_resource type="PackedScene" path="res://scenes/characters/bard_visual_3d.tscn" id="24_bard_visual"]
+[ext_resource type="Script" path="res://scripts/camera_controller_25d.gd" id="25_camera_controller"]
+[ext_resource type="Texture2D" path="res://art/environments/battlefield/forest_grass_albedo_v2.png" id="26_grass_albedo"]
+[ext_resource type="Texture2D" path="res://art/environments/battlefield/forest_dirt_albedo_v2.png" id="27_dirt_albedo"]
+[ext_resource type="Shader" path="res://shaders/battlefield_ground.gdshader" id="28_ground_shader"]
+[ext_resource type="PackedScene" path="res://scenes/environment/battlefield_tile_floor.tscn" id="30_tile_floor"]
 
-[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
-albedo_color = Color(0.16, 0.22, 0.20, 1)
-roughness = 0.9
+[sub_resource type="ShaderMaterial" id="GroundMaterial"]
+shader = ExtResource("28_ground_shader")
+shader_parameter/grass_albedo = ExtResource("26_grass_albedo")
+shader_parameter/dirt_albedo = ExtResource("27_dirt_albedo")
+shader_parameter/tile_scale = Vector2(4, 3)
+shader_parameter/clearing_inner = 0.48
+shader_parameter/clearing_outer = 0.88
+shader_parameter/transition_noise = 0.14
+shader_parameter/surface_roughness = 0.92
 
 [sub_resource type="BoxMesh" id="GroundMesh"]
 material = SubResource("GroundMaterial")
@@ -32,14 +46,15 @@ size = Vector3(24, 0.2, 16)
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(24, 0.2, 16)
 
-[sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
-albedo_color = Color(0.16, 0.55, 0.95, 1)
-roughness = 0.65
-
-[sub_resource type="CapsuleMesh" id="PlayerMesh"]
-material = SubResource("PlayerMaterial")
-radius = 0.55
-height = 2.2
+[sub_resource type="Environment" id="BattleEnvironment"]
+background_mode = 1
+background_color = Color(0.18, 0.20, 0.23, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.76, 0.82, 1)
+ambient_light_energy = 0.38
+tonemap_mode = 3
+tonemap_exposure = 0.78
+tonemap_white = 1.4
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
 radius = 0.55
@@ -88,16 +103,23 @@ emission_energy_multiplier = 2.0
 [node name="Battlefield25D" type="Node3D"]
 script = ExtResource("1_script")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("BattleEnvironment")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-55, -35, 0)
 light_color = Color(1, 0.95, 0.86, 1)
-light_energy = 1.15
+light_energy = 0.55
 shadow_enabled = true
+shadow_opacity = 0.68
 
 [node name="Ground" type="Node3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+visible = false
 mesh = SubResource("GroundMesh")
+
+[node name="BattlefieldTileFloor" parent="Ground" instance=ExtResource("30_tile_floor")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ground"]
 collision_layer = 1
@@ -107,6 +129,12 @@ collision_mask = 0
 shape = SubResource("GroundShape")
 
 [node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("25_camera_controller")
+focus_provider_path = NodePath("../BattleUI25D")
+camera_min_x = -12.0
+camera_max_x = 12.0
+camera_min_z = -8.0
+camera_max_z = 8.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig"]
 transform = Transform3D(0.707107, -0.454519, 0.541675, 0, 0.766044, 0.642788, -0.707107, -0.454519, 0.541675, 10, 12, 10)
@@ -123,16 +151,18 @@ collision_mask = 1
 script = ExtResource("2_player_script")
 combatant_label = "Hero 1"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D"]
-mesh = SubResource("PlayerMesh")
+[node name="BardVisual3D" parent="Player3D" instance=ExtResource("24_bard_visual")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D"]
 shape = SubResource("PlayerShape")
 
 [node name="Label3D" type="Label3D" parent="Player3D"]
+visible = false
 position = Vector3(0, 1.6, 0)
 billboard = 1
 text = "Hero 1"
+
+[node name="UnitHealthBar3D" parent="Player3D" instance=ExtResource("22_health_bar")]
 
 [node name="UnitHighlight3D" parent="Player3D" instance=ExtResource("19_highlight_scene")]
 
@@ -143,16 +173,18 @@ collision_mask = 1
 script = ExtResource("2_player_script")
 combatant_label = "Hero 2"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player3D2"]
-mesh = SubResource("PlayerMesh")
+[node name="BardVisual3D" parent="Player3D2" instance=ExtResource("24_bard_visual")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D2"]
 shape = SubResource("PlayerShape")
 
 [node name="Label3D" type="Label3D" parent="Player3D2"]
+visible = false
 position = Vector3(0, 1.6, 0)
 billboard = 1
 text = "Hero 2"
+
+[node name="UnitHealthBar3D" parent="Player3D2" instance=ExtResource("22_health_bar")]
 
 [node name="UnitHighlight3D" parent="Player3D2" instance=ExtResource("19_highlight_scene")]
 
@@ -170,9 +202,12 @@ mesh = SubResource("EnemyMesh")
 shape = SubResource("EnemyShape")
 
 [node name="Label3D" type="Label3D" parent="Enemy3D"]
+visible = false
 position = Vector3(0, 1.6, 0)
 billboard = 1
 text = "Melee"
+
+[node name="UnitHealthBar3D" parent="Enemy3D" instance=ExtResource("22_health_bar")]
 
 [node name="UnitHighlight3D" parent="Enemy3D" instance=ExtResource("19_highlight_scene")]
 
@@ -190,9 +225,12 @@ mesh = SubResource("EnemyMesh")
 shape = SubResource("EnemyShape")
 
 [node name="Label3D" type="Label3D" parent="EnemyRanged"]
+visible = false
 position = Vector3(0, 1.6, 0)
 billboard = 1
 text = "Ranged"
+
+[node name="UnitHealthBar3D" parent="EnemyRanged" instance=ExtResource("22_health_bar")]
 
 [node name="UnitHighlight3D" parent="EnemyRanged" instance=ExtResource("19_highlight_scene")]
 
@@ -210,9 +248,12 @@ mesh = SubResource("EnemyMesh")
 shape = SubResource("EnemyShape")
 
 [node name="Label3D" type="Label3D" parent="EnemyController"]
+visible = false
 position = Vector3(0, 1.6, 0)
 billboard = 1
 text = "Controller"
+
+[node name="UnitHealthBar3D" parent="EnemyController" instance=ExtResource("22_health_bar")]
 
 [node name="UnitHighlight3D" parent="EnemyController" instance=ExtResource("19_highlight_scene")]
 
@@ -294,3 +335,5 @@ combatant_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3
 
 [node name="BattleReturnAdapter25D" type="Node" parent="."]
 script = ExtResource("21_battle_return")
+
+[node name="PartyFrames" parent="." instance=ExtResource("23_party_frames")]

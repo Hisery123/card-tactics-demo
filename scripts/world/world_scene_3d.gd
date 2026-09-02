@@ -1,6 +1,10 @@
 class_name WorldScene3D
 extends Node3D
 
+signal game_mode_changed(mode: GameMode)
+
+enum GameMode { EXPLORATION, COMBAT }
+
 @export var zone_data: ZoneData
 @export var party_avatar_path: NodePath = NodePath("PartyAvatar3D")
 @export var camera_path: NodePath = NodePath("CameraRig/Camera3D")
@@ -29,6 +33,7 @@ var active_shop: Shop3D
 var active_waypoint: Waypoint3D
 var waypoints: Array[Waypoint3D] = []
 var camera_offset: Vector3
+var game_mode: GameMode = GameMode.EXPLORATION
 
 
 func _ready() -> void:
@@ -43,6 +48,7 @@ func _ready() -> void:
 			node.shop_requested.connect(_open_shop)
 		if node is Waypoint3D:
 			node.waypoint_menu_requested.connect(_open_waypoint_menu)
+			node.waypoint_activated.connect(_on_waypoint_activated)
 	WorldState.state_changed.connect(_update_hud)
 	$WorldHUD/ShopPanel/VBox/BuyButton.pressed.connect(_buy_shop_service)
 	$WorldHUD/ShopPanel/VBox/CloseButton.pressed.connect(_close_panels)
@@ -55,6 +61,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if game_mode != GameMode.EXPLORATION:
+		return
 	camera_rig.global_position = party_avatar.global_position + camera_offset
 	var hit := _raycast(get_viewport().get_mouse_position(), interactable_mask)
 	var next_hover := hit.get("collider") as Interactable3D
@@ -62,6 +70,8 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if game_mode != GameMode.EXPLORATION:
+		return
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed):
 		return
 	if shop_panel.visible or waypoint_panel.visible:
@@ -96,6 +106,21 @@ func _set_hovered(interactable: Interactable3D) -> void:
 		prompt_label.text = "%s｜右键互动" % hovered_interactable.get_interaction_prompt()
 	else:
 		prompt_label.text = "右键地面移动"
+
+
+func set_game_mode(mode: GameMode) -> void:
+	if game_mode == mode:
+		return
+	game_mode = mode
+	if mode == GameMode.COMBAT:
+		_set_hovered(null)
+		_close_panels()
+	$WorldHUD.visible = mode == GameMode.EXPLORATION
+	game_mode_changed.emit(game_mode)
+
+
+func is_exploration_active() -> bool:
+	return game_mode == GameMode.EXPLORATION
 
 
 func _spawn_party() -> void:
@@ -137,6 +162,10 @@ func _open_waypoint_menu(waypoint: Waypoint3D) -> void:
 		button.text = target.interaction_name
 		button.disabled = target == active_waypoint or not WorldState.has_flag(WorldState.activated_waypoints, target.waypoint_id)
 	waypoint_panel.visible = true
+
+
+func _on_waypoint_activated(waypoint: Waypoint3D) -> void:
+	message_label.text = "%s 已激活" % waypoint.interaction_name
 
 
 func _teleport_to_waypoint(index: int) -> void:

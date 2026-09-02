@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TerrainEdgeProfile" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_edge_profile.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="EdgeMaterial"]
+albedo_color = Color(0.18, 0.105, 0.055, 1)
+roughness = 0.96
+
+[resource]
+script = ExtResource("1")
+material = SubResource("EdgeMaterial")
+outer_floor_y = -1.4
+surface_overlap = 0.02
+generate_outer_boundary = true
+generate_height_cliffs = true
+minimum_cliff_height = 0.1

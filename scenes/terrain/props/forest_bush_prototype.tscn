@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="BushMaterial"]
+albedo_color = Color(0.22, 0.42, 0.1, 1)
+roughness = 0.98
+
+[sub_resource type="SphereMesh" id="BushMesh"]
+material = SubResource("BushMaterial")
+radius = 0.48
+height = 0.75
+radial_segments = 8
+rings = 5
+
+[node name="ForestBushPrototype" type="Node3D"]
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, 0.3, 0)
+mesh = SubResource("BushMesh")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.3, 0.27, 0.08)
+scale = Vector3(0.85, 0.8, 0.85)
+mesh = SubResource("BushMesh")

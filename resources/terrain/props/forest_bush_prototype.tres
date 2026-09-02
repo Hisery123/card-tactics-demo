@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/terrain/props/forest_bush_prototype.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+prop_id = &"forest_bush_prototype"
+scene = ExtResource("2")
+tags = PackedStringArray("forest", "bush", "decoration")
+blocks_movement = false
+editor_color = Color(0.28, 0.65, 0.18, 1)

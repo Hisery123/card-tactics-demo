@@ -66,11 +66,13 @@ layout_mode = 2
 text = "Hero 2"
 
 [node name="EnemyHealthLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+visible = false
 layout_mode = 2
 text = "敌人 HP: 20 / 20"
 horizontal_alignment = 1
 
 [node name="PlayerHealthLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+visible = false
 layout_mode = 2
 text = "玩家 HP: 20 / 20"
 horizontal_alignment = 1

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TerrainMapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_map_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+map_id = &"forest_battlefield_20x20"
+cell_size = 2.0
+rows = PackedStringArray("GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGDDDDPPDDDDGGGGG", "GGGGGDDDDPPDDDDGGGGG", "GGGGGDDDDPPDDDDGGGGG", "GGGGGDDDDPPDDDDGGGGG", "PPPPPPPPPPPPPPPPPPPP", "PPPPPPPPPPPPPPPPPPPP", "GGGGGDDDDPPDDDDGGGGG", "GGGGGDDDDPPDDDDGGGGG", "GGGGGDDDDPPDDDDGGGGG", "GGGGGDDDDPPDDDDGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG", "GGGGGGGGGPPGGGGGGGGG")
+height_rows = PackedStringArray("-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-0.6", "-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6,-0.6")
+seed = 2502

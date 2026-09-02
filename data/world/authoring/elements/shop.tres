@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WorldElementData" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/world/authoring/world_element_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/interactables/shop_3d.tscn" id="2"]
+[resource]
+script = ExtResource("1")
+id = &"shop"
+display_name = "Shop"
+category = 2
+scene = ExtResource("2")
+default_parent_group = &"Interactables"
+requires_stable_id = true
+placement_spacing = 2.0

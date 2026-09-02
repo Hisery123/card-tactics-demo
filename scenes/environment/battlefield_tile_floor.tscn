@@ -1,0 +1,488 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/battlefield/tiles/forest_tile_a_pbr.glb" id="1_tile_a"]
+[ext_resource type="PackedScene" path="res://art/environments/battlefield/tiles/forest_tile_b_pbr.glb" id="2_tile_b"]
+[ext_resource type="PackedScene" path="res://art/environments/battlefield/tiles/forest_tile_base_pbr.glb" id="3_tile_base"]
+
+[node name="BattlefieldTileFloor" type="Node3D"]
+
+[node name="Tile_00_00_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(-11, 0, -7)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_00_01_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-9, 0, -7)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_02_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-7, 0, -7)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_03_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-5, 0, -7)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_04_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-3, 0, -7)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_05_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(-1, 0, -7)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_00_06_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(1, 0, -7)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_07_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(3, 0, -7)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_00_08_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(5, 0, -7)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_09_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(7, 0, -7)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_10_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(9, 0, -7)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_00_11_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(11, 0, -7)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_00_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-11, 0, -5)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_01_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(-9, 0, -5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_01_02_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-7, 0, -5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_03_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(-5, 0, -5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_01_04_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-3, 0, -5)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_05_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-1, 0, -5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_06_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(1, 0, -5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_07_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(3, 0, -5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_08_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(5, 0, -5)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_01_09_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(7, 0, -5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_01_10_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(9, 0, -5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_01_11_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(11, 0, -5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_00_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-11, 0, -3)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_01_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-9, 0, -3)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_02_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-7, 0, -3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_03_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-5, 0, -3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_04_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(-3, 0, -3)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_02_05_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-1, 0, -3)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_06_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(1, 0, -3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_02_07_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(3, 0, -3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_08_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(5, 0, -3)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_09_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(7, 0, -3)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_10_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(9, 0, -3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_02_11_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(11, 0, -3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_03_00_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(-11, 0, -1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_03_01_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-9, 0, -1)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_03_02_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(-7, 0, -1)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_03_03_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-5, 0, -1)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_03_04_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-3, 0, -1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_03_05_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-1, 0, -1)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_03_06_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(1, 0, -1)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_03_07_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(3, 0, -1)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_03_08_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(5, 0, -1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_03_09_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(7, 0, -1)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_03_10_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(9, 0, -1)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_03_11_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(11, 0, -1)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_00_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-11, 0, 1)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_01_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-9, 0, 1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_02_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-7, 0, 1)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_03_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(-5, 0, 1)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_04_04_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-3, 0, 1)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_05_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(-1, 0, 1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_04_06_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(1, 0, 1)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_07_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(3, 0, 1)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_08_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(5, 0, 1)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_09_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(7, 0, 1)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_04_10_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(9, 0, 1)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_04_11_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(11, 0, 1)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_00_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-11, 0, 3)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_01_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(-9, 0, 3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_05_02_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-7, 0, 3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_03_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-5, 0, 3)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_04_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-3, 0, 3)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_05_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-1, 0, 3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_06_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(1, 0, 3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_05_07_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(3, 0, 3)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_08_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(5, 0, 3)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_05_09_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(7, 0, 3)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_10_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(9, 0, 3)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_05_11_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(11, 0, 3)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_00_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-11, 0, 5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_01_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-9, 0, 5)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_02_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(-7, 0, 5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_06_03_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-5, 0, 5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_04_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(-3, 0, 5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_06_05_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-1, 0, 5)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_06_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(1, 0, 5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_07_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(3, 0, 5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_08_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(5, 0, 5)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_09_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(7, 0, 5)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_06_10_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(9, 0, 5)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_06_11_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(11, 0, 5)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_07_00_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(-11, 0, 7)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_07_01_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-9, 0, 7)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_02_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-7, 0, 7)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_03_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-5, 0, 7)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_04_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(-3, 0, 7)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_05_B" parent="." instance=ExtResource("2_tile_b")]
+position = Vector3(-1, 0, 7)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0537, 1.0537, 1.0537)
+
+[node name="Tile_07_06_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(1, 0, 7)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_07_A" parent="." instance=ExtResource("1_tile_a")]
+position = Vector3(3, 0, 7)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0543, 1.0543, 1.0543)
+
+[node name="Tile_07_08_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(5, 0, 7)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_09_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(7, 0, 7)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_10_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(9, 0, 7)
+rotation_degrees = Vector3(0, 270, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+
+[node name="Tile_07_11_Base" parent="." instance=ExtResource("3_tile_base")]
+position = Vector3(11, 0, 7)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.0528, 1.0528, 1.0528)
+

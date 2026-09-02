@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_map_builder.gd" id="1_builder"]
+[ext_resource type="Resource" path="res://resources/terrain/terrain_kit_prototype.tres" id="2_tile_set"]
+[ext_resource type="Resource" path="res://resources/terrain/maps/terrain_demo_10x10.tres" id="3_map"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/terrain_material_set_prototype.tres" id="4_material_set"]
+
+[sub_resource type="Environment" id="DemoEnvironment"]
+background_mode = 1
+background_color = Color(0.24, 0.27, 0.31, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.76, 0.79, 0.84, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+tonemap_exposure = 0.9
+tonemap_white = 1.4
+
+[node name="TerrainKitDemo" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("DemoEnvironment")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -35, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.65
+shadow_enabled = true
+shadow_opacity = 0.65
+
+[node name="TerrainMapBuilder" type="Node3D" parent="."]
+script = ExtResource("1_builder")
+terrain_map = ExtResource("3_map")
+tile_set = ExtResource("2_tile_set")
+material_set = ExtResource("4_material_set")
+render_mode = 1
+blend_subdivisions_per_cell = 6
+build_on_ready = true
+generate_shared_collision = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.707107, -0.454519, 0.541675, 0, 0.766044, 0.642788, -0.707107, -0.454519, 0.541675, 10, 12, 10)
+current = true
+fov = 48.0
+near = 0.1
+far = 100.0

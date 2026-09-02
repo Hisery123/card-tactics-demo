@@ -10,9 +10,19 @@ signal movement_finished
 var target_position: Vector3
 var is_moving: bool = false
 var pending_interactable: Interactable3D
+var exploration_enabled: bool = true
+var saved_collision_layer: int
+var saved_collision_mask: int
+
+
+func _ready() -> void:
+	saved_collision_layer = collision_layer
+	saved_collision_mask = collision_mask
 
 
 func move_to(world_position: Vector3, interact_after_arrival: Interactable3D = null) -> void:
+	if not exploration_enabled:
+		return
 	target_position = Vector3(world_position.x, global_position.y, world_position.z)
 	pending_interactable = interact_after_arrival
 	is_moving = true
@@ -22,6 +32,15 @@ func stop_movement() -> void:
 	is_moving = false
 	velocity = Vector3.ZERO
 	pending_interactable = null
+
+
+func set_exploration_enabled(enabled: bool) -> void:
+	exploration_enabled = enabled
+	stop_movement()
+	visible = enabled
+	set_physics_process(enabled)
+	collision_layer = saved_collision_layer if enabled else 0
+	collision_mask = saved_collision_mask if enabled else 0
 
 
 func _physics_process(delta: float) -> void:

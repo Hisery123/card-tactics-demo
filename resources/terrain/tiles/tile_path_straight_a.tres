@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TerrainTileData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_tile_data.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://art/environments/terrain_kit/models/path/tile_path_straight_a.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_script")
+tile_id = &"tile_path_straight_a"
+scene = ExtResource("2_scene")
+category = 2
+surface = 2
+shape = 1
+tags = PackedStringArray("path", "grass_underlay")
