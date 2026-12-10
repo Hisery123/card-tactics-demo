@@ -17,6 +17,8 @@ var panel_style := StyleBoxFlat.new()
 var fill_style := StyleBoxFlat.new()
 var selected: bool = false
 var targeted: bool = false
+var health_tween: Tween
+var health_initialized: bool = false
 
 
 func _ready() -> void:
@@ -108,7 +110,15 @@ func _bind_combatant() -> void:
 
 func _on_health_changed(current: int, maximum: int) -> void:
 	health_bar.max_value = maxf(float(maximum), 1.0)
-	health_bar.value = clampf(float(current), 0.0, health_bar.max_value)
+	var next_value := clampf(float(current), 0.0, health_bar.max_value)
+	if health_tween != null:
+		health_tween.kill()
+	if health_initialized:
+		health_tween = create_tween()
+		health_tween.tween_property(health_bar, "value", next_value, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		health_bar.value = next_value
+		health_initialized = true
 	health_label.text = "%d / %d" % [maxi(current, 0), maximum]
 	visible = current > 0
 

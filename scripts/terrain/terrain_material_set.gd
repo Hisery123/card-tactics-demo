@@ -1,10 +1,14 @@
+@tool
 class_name TerrainMaterialSet
 extends Resource
 
 const MAX_LAYERS := 4
 
 @export var blend_shader: Shader
-@export var layers: Array[TerrainMaterialLayer] = []
+## Keep the serialized container Resource-typed. Godot can reload these .tres
+## files before custom script classes are registered; strict script TypedArrays
+## fail during that window even when every element is otherwise valid.
+@export var layers: Array[Resource] = []
 @export_range(0.25, 8.0, 0.05) var blend_sharpness: float = 1.15
 @export_range(0.0, 1.0, 0.01) var ao_light_affect: float = 0.35
 
@@ -17,7 +21,8 @@ func create_shader_material() -> ShaderMaterial:
 	material.shader = blend_shader
 	material.set_shader_parameter(&"blend_sharpness", blend_sharpness)
 	material.set_shader_parameter(&"terrain_ao_light_affect", ao_light_affect)
-	for layer in layers:
+	for layer_resource in layers:
+		var layer := layer_resource as TerrainMaterialLayer
 		if layer == null:
 			continue
 		if layer.blend_channel < 0 or layer.blend_channel >= MAX_LAYERS:
@@ -29,7 +34,8 @@ func create_shader_material() -> ShaderMaterial:
 
 func get_channel_for_token(token: String) -> int:
 	var normalized_token := token.to_upper()
-	for layer in layers:
+	for layer_resource in layers:
+		var layer := layer_resource as TerrainMaterialLayer
 		if layer != null and layer.terrain_token.to_upper() == normalized_token:
 			return layer.blend_channel
 	return -1
@@ -43,7 +49,8 @@ func validate() -> PackedStringArray:
 		errors.append("A single terrain pass supports at most %d layers." % MAX_LAYERS)
 	var used_channels: Array[int] = []
 	var used_tokens := PackedStringArray()
-	for layer in layers:
+	for layer_resource in layers:
+		var layer := layer_resource as TerrainMaterialLayer
 		if layer == null:
 			errors.append("Terrain material set contains a null layer.")
 			continue

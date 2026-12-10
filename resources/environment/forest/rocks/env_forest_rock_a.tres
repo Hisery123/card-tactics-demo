@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/environment/forest/rocks/env_forest_rock_a.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+prop_id = &"env_forest_rock_a"
+scene = ExtResource("2")
+asset_status = 1
+asset_version = &"v001"
+source_asset_path = "res://art/environments/forest/models/rocks/env_forest_rock_a_lod0.glb"
+tags = PackedStringArray("forest", "rock", "decoration")
+footprint_cells = Vector2i(2, 2)
+collision_policy = 0
+editor_color = Color(0.42, 0.45, 0.42, 1)

@@ -99,3 +99,5 @@ TerrainPropMapData
 5. 地图规模扩大后加入 chunk 与 MultiMesh。
 
 不要在当前验证通过前批量制作森林 Props，也不要把 Decoration 碰撞隐式混入 Terrain Builder。
+
+正式 Tree/Rock/Bush/Cliff 的交付规格参见 `ENVIRONMENT_ASSET_SPEC.md`。

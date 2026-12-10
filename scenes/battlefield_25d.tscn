@@ -29,6 +29,9 @@
 [ext_resource type="Shader" path="res://shaders/battlefield_ground.gdshader" id="28_ground_shader"]
 [ext_resource type="PackedScene" path="res://scenes/environment/battlefield_tile_floor.tscn" id="30_tile_floor"]
 
+[ext_resource type="Script" path="res://scripts/vfx/vfx_manager.gd" id="31_vfx"]
+[ext_resource type="PackedScene" path="res://scenes/characters/enemy_visual_3d.tscn" id="32_enemy_visual"]
+
 [sub_resource type="ShaderMaterial" id="GroundMaterial"]
 shader = ExtResource("28_ground_shader")
 shader_parameter/grass_albedo = ExtResource("26_grass_albedo")
@@ -57,15 +60,6 @@ tonemap_exposure = 0.78
 tonemap_white = 1.4
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
-radius = 0.55
-height = 2.2
-
-[sub_resource type="StandardMaterial3D" id="EnemyMaterial"]
-albedo_color = Color(0.92, 0.24, 0.20, 1)
-roughness = 0.65
-
-[sub_resource type="CapsuleMesh" id="EnemyMesh"]
-material = SubResource("EnemyMaterial")
 radius = 0.55
 height = 2.2
 
@@ -195,8 +189,7 @@ collision_mask = 1
 script = ExtResource("8_enemy_script")
 combatant_label = "Enemy Melee"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enemy3D"]
-mesh = SubResource("EnemyMesh")
+[node name="VisualRoot" parent="Enemy3D" instance=ExtResource("32_enemy_visual")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy3D"]
 shape = SubResource("EnemyShape")
@@ -218,8 +211,7 @@ collision_mask = 1
 script = ExtResource("8_enemy_script")
 combatant_label = "Enemy Ranged"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="EnemyRanged"]
-mesh = SubResource("EnemyMesh")
+[node name="VisualRoot" parent="EnemyRanged" instance=ExtResource("32_enemy_visual")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyRanged"]
 shape = SubResource("EnemyShape")
@@ -241,8 +233,7 @@ collision_mask = 1
 script = ExtResource("8_enemy_script")
 combatant_label = "Enemy Controller"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="EnemyController"]
-mesh = SubResource("EnemyMesh")
+[node name="VisualRoot" parent="EnemyController" instance=ExtResource("32_enemy_visual")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyController"]
 shape = SubResource("EnemyShape")
@@ -337,3 +328,6 @@ combatant_paths = Array[NodePath]([NodePath("../Player3D"), NodePath("../Player3
 script = ExtResource("21_battle_return")
 
 [node name="PartyFrames" parent="." instance=ExtResource("23_party_frames")]
+
+[node name="VFXManager" type="Node3D" parent="."]
+script = ExtResource("31_vfx")

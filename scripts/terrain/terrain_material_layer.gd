@@ -1,5 +1,6 @@
-class_name TerrainMaterialLayer
+@tool
 extends Resource
+class_name TerrainMaterialLayer
 
 ## One reusable PBR surface. Four layers can be blended in a single terrain pass
 ## through the mesh COLOR RGBA channels.

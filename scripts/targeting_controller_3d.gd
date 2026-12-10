@@ -8,8 +8,8 @@ signal targeting_cancelled
 const BASIC_MOVE: CardData = preload("res://cards/basic_move.tres")
 const BASIC_ATTACK: CardData = preload("res://cards/basic_attack.tres")
 const EZ_Q: CardData = preload("res://cards/ez_q.tres")
-const CIRCLE_SEGMENTS: int = 64
 const DIRECTION_EPSILON: float = 0.001
+const PLAYER_VISUAL = preload("res://scripts/vfx/targeting_visual.gd")
 
 @export var camera_path: NodePath
 @export var caster_path: NodePath
@@ -44,14 +44,10 @@ var targeting_enabled: bool = true
 @onready var range_indicator: MeshInstance3D = $RangeIndicator3D
 @onready var direction_indicator: MeshInstance3D = $DirectionIndicator3D
 
-var _range_mesh := ImmediateMesh.new()
-var _direction_mesh := ImmediateMesh.new()
 var _marker_hidden_after_cancel: bool = false
 
 
 func _ready() -> void:
-	range_indicator.mesh = _range_mesh
-	direction_indicator.mesh = _direction_mesh
 	range_indicator.visible = false
 	direction_indicator.visible = false
 	target_marker.visible = false
@@ -117,6 +113,9 @@ func begin_targeting(
 	range_distance = _get_world_range(card_data)
 
 	_draw_range_circle(range_distance)
+	if card_data.targeting_type == CardData.TargetingType.DIRECTION:
+		direction_indicator.mesh = PLAYER_VISUAL.lanes(card_data)
+		direction_indicator.material_override = PLAYER_VISUAL.lane_material()
 	range_indicator.visible = (
 		card_data.targeting_type == CardData.TargetingType.POSITION
 		or card_data.targeting_type == CardData.TargetingType.UNIT
@@ -431,25 +430,13 @@ func _set_marker_position(marker_position: Vector3) -> void:
 
 
 func _draw_range_circle(radius: float) -> void:
-	_range_mesh.clear_surfaces()
-	if radius <= DIRECTION_EPSILON:
-		return
-
-	_range_mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
-	for index in range(CIRCLE_SEGMENTS + 1):
-		var angle := TAU * float(index) / float(CIRCLE_SEGMENTS)
-		_range_mesh.surface_add_vertex(
-			Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
-		)
-	_range_mesh.surface_end()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2.ONE * maxf(radius * 2.0, 0.001)
+	range_indicator.mesh = plane
+	range_indicator.material_override = PLAYER_VISUAL.range_material()
 
 
 func _draw_direction_line(line_direction: Vector3, line_length: float) -> void:
-	_direction_mesh.clear_surfaces()
 	if line_length <= DIRECTION_EPSILON:
 		return
-
-	_direction_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
-	_direction_mesh.surface_add_vertex(Vector3.ZERO)
-	_direction_mesh.surface_add_vertex(line_direction * line_length)
-	_direction_mesh.surface_end()
+	direction_indicator.global_rotation.y = atan2(-line_direction.x, -line_direction.z)

@@ -1,55 +1,57 @@
-[gd_resource type="Resource" script_class="TerrainPropMapData" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="TerrainPropMapData" format=3 uid="uid://yb6v17adyauy"]
 
-[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_map_data.gd" id="1_map"]
-[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_placement.gd" id="2_placement"]
-[ext_resource type="Resource" path="res://resources/terrain/props/forest_tree_prototype.tres" id="3_tree"]
-[ext_resource type="Resource" path="res://resources/terrain/props/forest_rock_prototype.tres" id="4_rock"]
-[ext_resource type="Resource" path="res://resources/terrain/props/forest_bush_prototype.tres" id="5_bush"]
+[ext_resource type="Script" uid="uid://bk7x8isyjexx" path="res://scripts/terrain/terrain_prop_map_data.gd" id="1_map"]
+[ext_resource type="Script" uid="uid://o24nnvlqs370" path="res://scripts/terrain/terrain_prop_placement.gd" id="2_placement"]
+[ext_resource type="Resource" path="res://resources/environment/forest/trees/env_forest_tree_a.tres" id="3_tree_a"]
+[ext_resource type="Resource" path="res://resources/environment/forest/trees/env_forest_tree_b.tres" id="4_tree_b"]
+[ext_resource type="Resource" path="res://resources/environment/forest/rocks/env_forest_rock_a.tres" id="5_rock_a"]
+[ext_resource type="Resource" path="res://resources/environment/forest/rocks/env_forest_rock_b.tres" id="6_rock_b"]
+[ext_resource type="Resource" path="res://resources/environment/forest/bushes/env_forest_bush_a.tres" id="7_bush_a"]
+[ext_resource type="Resource" path="res://resources/environment/forest/bushes/env_forest_bush_b.tres" id="8_bush_b"]
 
 [sub_resource type="Resource" id="TreeA"]
 script = ExtResource("2_placement")
-definition = ExtResource("3_tree")
+definition = ExtResource("3_tree_a")
 cell = Vector2i(2, 2)
 quarter_turns = 1
 uniform_scale = 1.1
 
 [sub_resource type="Resource" id="TreeB"]
 script = ExtResource("2_placement")
-definition = ExtResource("3_tree")
+definition = ExtResource("4_tree_b")
 cell = Vector2i(17, 3)
 quarter_turns = 3
 uniform_scale = 0.9
 
 [sub_resource type="Resource" id="TreeC"]
 script = ExtResource("2_placement")
-definition = ExtResource("3_tree")
+definition = ExtResource("3_tree_a")
 cell = Vector2i(16, 17)
 quarter_turns = 2
 uniform_scale = 1.05
 
 [sub_resource type="Resource" id="RockA"]
 script = ExtResource("2_placement")
-definition = ExtResource("4_rock")
+definition = ExtResource("5_rock_a")
 cell = Vector2i(3, 16)
 quarter_turns = 2
-uniform_scale = 1.0
 
 [sub_resource type="Resource" id="RockB"]
 script = ExtResource("2_placement")
-definition = ExtResource("4_rock")
+definition = ExtResource("6_rock_b")
 cell = Vector2i(18, 13)
 quarter_turns = 1
 uniform_scale = 0.8
 
 [sub_resource type="Resource" id="BushA"]
 script = ExtResource("2_placement")
-definition = ExtResource("5_bush")
+definition = ExtResource("7_bush_a")
 cell = Vector2i(2, 6)
 uniform_scale = 1.15
 
 [sub_resource type="Resource" id="BushB"]
 script = ExtResource("2_placement")
-definition = ExtResource("5_bush")
+definition = ExtResource("8_bush_b")
 cell = Vector2i(17, 15)
 quarter_turns = 1
 uniform_scale = 0.95
@@ -57,4 +59,4 @@ uniform_scale = 0.95
 [resource]
 script = ExtResource("1_map")
 map_id = &"forest_battlefield_props_20x20"
-placements = Array[ExtResource("2_placement")]([SubResource("TreeA"), SubResource("TreeB"), SubResource("TreeC"), SubResource("RockA"), SubResource("RockB"), SubResource("BushA"), SubResource("BushB")])
+placements = Array[Resource]([SubResource("TreeA"), SubResource("TreeB"), SubResource("TreeC"), SubResource("RockA"), SubResource("RockB"), SubResource("BushA"), SubResource("BushB")])

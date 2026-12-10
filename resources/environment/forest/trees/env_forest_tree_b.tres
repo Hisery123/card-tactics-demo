@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/environment/forest/trees/env_forest_tree_b.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+prop_id = &"env_forest_tree_b"
+scene = ExtResource("2")
+asset_status = 1
+asset_version = &"v001"
+source_asset_path = "res://art/environments/forest/models/trees/env_forest_tree_b_lod0.glb"
+tags = PackedStringArray("forest", "tree", "decoration")
+footprint_cells = Vector2i(3, 3)
+collision_policy = 0
+editor_color = Color(0.16, 0.46, 0.13, 1)

@@ -14,3 +14,8 @@ cast_target_policy = 0
 damage = 6
 range_distance = 210.0
 metadata/_custom_type_script = "uid://ctf8k44xg1h5p"
+
+cast_vfx = &"slash_basic"
+projectile_vfx = &"magic_bolt"
+impact_vfx = &"hit_basic"
+buff_vfx = &""

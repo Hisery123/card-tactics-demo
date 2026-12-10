@@ -162,3 +162,10 @@ enum ControlEffect {
 
 # 给设计者看的备注，不显示在正式卡面上。
 @export_multiline var designer_notes: String = ""
+
+@export_category("Presentation (3D only)")
+@export var cast_vfx: StringName = &""
+@export var projectile_vfx: StringName = &"magic_bolt"
+@export var impact_vfx: StringName = &"hit_basic"
+@export var ground_vfx: StringName = &""
+@export var buff_vfx: StringName = &""

@@ -1,14 +1,16 @@
+@tool
 class_name TerrainPropMapData
 extends Resource
 
 @export var map_id: StringName
-@export var placements: Array[TerrainPropPlacement] = []
+## Serialized as Resource to remain stable while custom classes reload.
+@export var placements: Array[Resource] = []
 
 
 func validate(terrain_map: TerrainMapData) -> PackedStringArray:
 	var errors := PackedStringArray()
 	for index in range(placements.size()):
-		var placement := placements[index]
+		var placement := placements[index] as TerrainPropPlacement
 		if placement == null or placement.definition == null or placement.definition.scene == null:
 			errors.append("Prop placement %d has no complete definition." % index)
 			continue

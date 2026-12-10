@@ -6,6 +6,7 @@ const COMBATANT_TEAMS = preload("res://scripts/combatant_teams_3d.gd")
 
 signal damage_requested(target: Node, amount: int, command: CardCommand)
 signal active_blocking_effect_finished
+signal presentation_requested(stage: StringName, command: CardCommand, target: Node3D, origin: Vector3)
 
 var active_locked_attacks: Array[Dictionary] = []
 var active_projectiles: Array[Projectile3D] = []
@@ -108,6 +109,9 @@ func _check_locked_attacks() -> void:
 		)
 		if offset.length() <= float(attack.get("range", 0.0)):
 			attack["triggered"] = true
+			var visual_command := attack.get("command") as CardCommand
+			presentation_requested.emit(&"attack", visual_command, target, caster.global_position)
+			presentation_requested.emit(&"impact", visual_command, target, target.global_position)
 			damage_requested.emit(
 				target,
 				int(attack.get("damage", 0)),
@@ -130,6 +134,7 @@ func _execute_projectile(command: CardCommand) -> void:
 		if command.has_aim_intent_3d
 		else command.get_flat_direction_3d()
 	)
+	presentation_requested.emit(&"cast", command, command.caster, command.caster.global_position)
 	var projectile_count := maxi(command.card_data.projectile_count, 1)
 	projectile_counts_by_command[command] = 0
 	hit_targets_by_command[command] = []
@@ -180,6 +185,7 @@ func _configure_projectile(
 	projectile: Projectile3D,
 	command: CardCommand
 ) -> void:
+	projectile.presentation_style = command.card_data.projectile_vfx
 	projectile.damage = command.card_data.damage
 	projectile.speed = CardSpatial3D.card_speed_to_world(
 		command.card_data.projectile_speed
@@ -211,11 +217,15 @@ func _get_projectile_spread_angle(
 
 
 func _on_projectile_hit(target: Node, command: CardCommand) -> void:
+	# Every physical arrow gets contact feedback, even if this command has
+	# already damaged the target. Damage and status deduplication stay below.
+	presentation_requested.emit(&"projectile_contact", command, target as Node3D, (target as Node3D).global_position)
 	var hit_targets: Array = hit_targets_by_command.get(command, [])
 	if hit_targets.has(target):
 		return
 	hit_targets.append(target)
 	hit_targets_by_command[command] = hit_targets
+	presentation_requested.emit(&"impact_feedback", command, target as Node3D, (target as Node3D).global_position)
 	if command.card_data.damage > 0:
 		damage_requested.emit(target, command.card_data.damage, command)
 	if (
@@ -259,9 +269,11 @@ func _execute_teleport(command: CardCommand) -> void:
 		command.cancel()
 		return
 	command.begin_resolving()
+	presentation_requested.emit(&"blink_out", command, command.caster, command.caster.global_position)
 	command.caster.teleport_to_world_position(
 		_get_execution_position_target(command)
 	)
+	presentation_requested.emit(&"blink_in", command, command.caster, command.caster.global_position)
 	command.resolve()
 
 

@@ -1,7 +1,9 @@
 class_name TerrainTileSet
 extends Resource
 
-@export var tiles: Array[TerrainTileData] = []
+## Resource-typed serialization avoids Godot script-class reload failures in .tres.
+## Every entry is validated/cast to TerrainTileData at the API boundary.
+@export var tiles: Array[Resource] = []
 
 
 func find_candidates(
@@ -11,7 +13,8 @@ func find_candidates(
 		required_tags: PackedStringArray = PackedStringArray()
 	) -> Array[TerrainTileData]:
 	var candidates: Array[TerrainTileData] = []
-	for tile in tiles:
+	for tile_resource in tiles:
+		var tile := tile_resource as TerrainTileData
 		if tile == null or tile.scene == null:
 			continue
 		if tile.category != category or tile.surface != surface or tile.shape != shape:

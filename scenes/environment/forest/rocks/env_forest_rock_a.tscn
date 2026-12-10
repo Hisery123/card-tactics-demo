@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/forest/models/rocks/env_forest_rock_a_lod0.glb" id="1"]
+
+[node name="EnvForestRockA" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1")]

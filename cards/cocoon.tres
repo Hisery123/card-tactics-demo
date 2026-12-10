@@ -21,3 +21,8 @@ projectile_width = 18.0
 projectile_count = 1
 control_effect = 1
 metadata/_custom_type_script = "res://resources/card_data.gd"
+
+cast_vfx = &"cast_magic"
+projectile_vfx = &"magic_bolt"
+impact_vfx = &"hit_magic"
+buff_vfx = &"debuff_basic"

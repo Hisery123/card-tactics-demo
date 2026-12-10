@@ -20,3 +20,8 @@ projectile_scene_3d = ExtResource("2_projectile_3d")
 projectile_speed = 700.0
 projectile_width = 14.0
 metadata/_custom_type_script = "uid://ctf8k44xg1h5p"
+
+cast_vfx = &"cast_magic"
+projectile_vfx = &"magic_bolt"
+impact_vfx = &"hit_magic"
+buff_vfx = &""

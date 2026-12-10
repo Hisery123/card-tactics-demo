@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/vfx/projectile_visual.gd" id="1"]
+[node name="MagicBoltVisual" type="Node3D"]
+script = ExtResource("1")
+style = &"magic_bolt"
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Trail" type="MeshInstance3D" parent="."]
+cast_shadow = 0

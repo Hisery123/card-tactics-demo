@@ -5,12 +5,13 @@ extends Node3D
 @export var terrain_map: TerrainMapData
 @export var prop_map: TerrainPropMapData
 @export var build_on_ready := true
+@export var preview_in_editor := true
 @export_tool_button("Rebuild Props") var rebuild_button: Callable = rebuild
 
 
 func _ready() -> void:
-	if not Engine.is_editor_hint() and build_on_ready:
-		rebuild()
+	if build_on_ready and (not Engine.is_editor_hint() or preview_in_editor):
+		rebuild.call_deferred()
 
 
 func rebuild() -> void:
@@ -31,7 +32,9 @@ func rebuild() -> void:
 	if Engine.is_editor_hint():
 		root.owner = get_tree().edited_scene_root
 	for index in range(prop_map.placements.size()):
-		_build_placement(root, prop_map.placements[index], index)
+		var placement := prop_map.placements[index] as TerrainPropPlacement
+		if placement != null:
+			_build_placement(root, placement, index)
 
 
 func _build_placement(parent: Node3D, placement: TerrainPropPlacement, index: int) -> void:

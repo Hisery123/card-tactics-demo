@@ -9,6 +9,6 @@
 [resource]
 script = ExtResource("1")
 blend_shader = ExtResource("2")
-layers = Array[ExtResource("1")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])
+layers = Array[Resource]([ExtResource("3"), ExtResource("4"), ExtResource("5")])
 blend_sharpness = 1.15
 ao_light_affect = 0.35

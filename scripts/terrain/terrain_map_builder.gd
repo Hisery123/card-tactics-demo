@@ -19,6 +19,7 @@ var _generated_surface_mesh: ArrayMesh
 @export var use_control_map: bool = false
 @export var control_map: Texture2D
 @export var build_on_ready: bool = true
+@export var preview_in_editor: bool = true
 @export var generate_shared_collision: bool = true
 @export var generated_root_name: StringName = &"GeneratedTerrain"
 @export_tool_button("Rebuild Terrain") var rebuild_button: Callable = rebuild
@@ -26,8 +27,8 @@ var _generated_surface_mesh: ArrayMesh
 
 
 func _ready() -> void:
-	if not Engine.is_editor_hint() and build_on_ready:
-		rebuild()
+	if build_on_ready and (not Engine.is_editor_hint() or preview_in_editor):
+		rebuild.call_deferred()
 
 
 func rebuild() -> void:
@@ -160,11 +161,11 @@ func _append_blended_cell(surface_tool: SurfaceTool, cell: Vector2i) -> void:
 			var grid11 := Vector2(float(cell.x) + u1 - 0.5, float(cell.y) + v1 - 0.5)
 			var grid10 := Vector2(float(cell.x) + u1 - 0.5, float(cell.y) + v0 - 0.5)
 			_append_surface_vertex(surface_tool, p00, _sample_surface_weights(grid00))
+			_append_surface_vertex(surface_tool, p11, _sample_surface_weights(grid11))
 			_append_surface_vertex(surface_tool, p01, _sample_surface_weights(grid01))
-			_append_surface_vertex(surface_tool, p11, _sample_surface_weights(grid11))
 			_append_surface_vertex(surface_tool, p00, _sample_surface_weights(grid00))
-			_append_surface_vertex(surface_tool, p11, _sample_surface_weights(grid11))
 			_append_surface_vertex(surface_tool, p10, _sample_surface_weights(grid10))
+			_append_surface_vertex(surface_tool, p11, _sample_surface_weights(grid11))
 
 
 func _append_surface_vertex(surface_tool: SurfaceTool, vertex: Vector3, weights: Color) -> void:

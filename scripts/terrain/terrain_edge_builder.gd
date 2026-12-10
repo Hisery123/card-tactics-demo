@@ -2,18 +2,24 @@
 class_name TerrainEdgeBuilder
 extends Node3D
 
-const DIRECTIONS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+const DIRECTIONS: Array[Vector2i] = [
+	Vector2i.UP,
+	Vector2i.RIGHT,
+	Vector2i.DOWN,
+	Vector2i.LEFT,
+]
 
 @export var terrain_map: TerrainMapData
 @export var edge_profile: TerrainEdgeProfile
 @export var build_on_ready := true
+@export var preview_in_editor := true
 @export var generate_collision := true
 @export_tool_button("Rebuild Edges") var rebuild_button: Callable = rebuild
 
 
 func _ready() -> void:
-	if not Engine.is_editor_hint() and build_on_ready:
-		rebuild()
+	if build_on_ready and (not Engine.is_editor_hint() or preview_in_editor):
+		rebuild.call_deferred()
 
 
 func rebuild() -> void:
@@ -61,7 +67,7 @@ func rebuild() -> void:
 
 
 func _append_edge_if_needed(st: SurfaceTool, cell: Vector2i, direction_index: int) -> void:
-	var neighbor := cell + DIRECTIONS[direction_index]
+	var neighbor: Vector2i = cell + DIRECTIONS[direction_index]
 	var top := terrain_map.get_cell_height(cell) + edge_profile.surface_overlap
 	var bottom := terrain_map.get_cell_height(neighbor)
 	var is_outer := terrain_map.get_token(neighbor) == "V"

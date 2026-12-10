@@ -1,0 +1,119 @@
+[gd_resource type="Resource" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/vfx_library.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/vfx/vfx_definition.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/arrow.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/magic_bolt.tscn" id="4"]
+
+[sub_resource type="Resource" id="hit_basic"]
+script = ExtResource("2")
+id = &"hit_basic"
+style = "burst"
+tint = Color(1, 0.72, 0.28, 1)
+duration = 0.24
+size = 0.65
+particle_count = 8
+
+[sub_resource type="Resource" id="hit_magic"]
+script = ExtResource("2")
+id = &"hit_magic"
+style = "burst"
+tint = Color(0.3, 0.85, 1, 1)
+duration = 0.28
+size = 0.75
+particle_count = 8
+
+[sub_resource type="Resource" id="hit_heavy"]
+script = ExtResource("2")
+id = &"hit_heavy"
+style = "burst"
+tint = Color(1, 0.5, 0.2, 1)
+duration = 0.3
+size = 1.0
+particle_count = 10
+
+[sub_resource type="Resource" id="slash_basic"]
+script = ExtResource("2")
+id = &"slash_basic"
+style = "slash"
+tint = Color(1, 0.85, 0.5, 1)
+duration = 0.22
+size = 1.25
+particle_count = 3
+
+[sub_resource type="Resource" id="cast_magic"]
+script = ExtResource("2")
+id = &"cast_magic"
+style = "burst"
+tint = Color(0.4, 0.9, 1, 1)
+duration = 0.18
+size = 0.45
+particle_count = 4
+
+[sub_resource type="Resource" id="cast_arrow"]
+script = ExtResource("2")
+id = &"cast_arrow"
+style = "burst"
+tint = Color(1, 0.83, 0.4, 1)
+duration = 0.15
+size = 0.35
+particle_count = 3
+
+[sub_resource type="Resource" id="blink_out"]
+script = ExtResource("2")
+id = &"blink_depart"
+style = "blink_out"
+tint = Color(0.5, 0.6, 1, 1)
+duration = 0.28
+size = 0.85
+particle_count = 10
+
+[sub_resource type="Resource" id="blink_in"]
+script = ExtResource("2")
+id = &"blink_arrive"
+style = "blink_in"
+tint = Color(0.6, 0.75, 1, 1)
+duration = 0.4
+size = 1.0
+particle_count = 10
+
+[sub_resource type="Resource" id="heal_basic"]
+script = ExtResource("2")
+id = &"heal_basic"
+style = "heal"
+tint = Color(0.3, 1, 0.55, 1)
+duration = 0.8
+size = 0.8
+particle_count = 9
+
+[sub_resource type="Resource" id="buff_basic"]
+script = ExtResource("2")
+id = &"buff_basic"
+style = "buff"
+tint = Color(1, 0.85, 0.3, 1)
+duration = 0.65
+size = 0.75
+particle_count = 7
+
+[sub_resource type="Resource" id="debuff_basic"]
+script = ExtResource("2")
+id = &"debuff_basic"
+style = "debuff"
+tint = Color(0.65, 0.4, 0.85, 1)
+duration = 0.65
+size = 0.75
+particle_count = 7
+
+[sub_resource type="Resource" id="impact_ring"]
+script = ExtResource("2")
+id = &"impact_ring"
+style = "ring"
+tint = Color(0.4, 0.85, 1, 1)
+duration = 0.35
+size = 0.65
+particle_count = 0
+
+[resource]
+script = ExtResource("1")
+projectiles = {&"arrow": ExtResource("3"), &"magic_bolt": ExtResource("4")}
+effects = Array[ExtResource("2")]([SubResource("hit_basic"), SubResource("hit_magic"), SubResource("hit_heavy"), SubResource("slash_basic"), SubResource("cast_magic"), SubResource("cast_arrow"), SubResource("blink_out"), SubResource("blink_in"), SubResource("heal_basic"), SubResource("buff_basic"), SubResource("debuff_basic"), SubResource("impact_ring")])

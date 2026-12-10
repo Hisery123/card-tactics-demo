@@ -23,3 +23,8 @@ spread_angle_total = 36.0
 slow_move_multiplier = 0.6
 designer_notes = "命中施加持续到本Action Beat结束的40%移动减速。"
 metadata/_custom_type_script = "res://resources/card_data.gd"
+
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"
+impact_vfx = &"hit_basic"
+buff_vfx = &"debuff_basic"

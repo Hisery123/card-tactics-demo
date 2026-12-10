@@ -16,3 +16,8 @@ action_timing = 1
 cast_target_policy = 2
 move_distance = 200.0
 metadata/_custom_type_script = "res://resources/card_data.gd"
+
+cast_vfx = &"blink_depart"
+projectile_vfx = &"magic_bolt"
+impact_vfx = &"blink_arrive"
+buff_vfx = &""
