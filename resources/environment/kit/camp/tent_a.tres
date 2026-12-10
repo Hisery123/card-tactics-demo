@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/camp/tent_a.tscn" id="1_3jwi1"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_u58ar"]
+
+[resource]
+script = ExtResource("2_u58ar")
+prop_id = &"tent_a"
+scene = ExtResource("1_3jwi1")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/camp/tent_a.glb"
+tags = PackedStringArray("camp", "building")
+footprint_cells = Vector2i(2, 2)
+blocks_movement = true
+collision_policy = 1

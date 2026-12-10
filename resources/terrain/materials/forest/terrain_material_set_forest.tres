@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TerrainMaterialSet" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_material_set.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/terrain/terrain_pbr_blend.gdshader" id="2"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/forest/layer_grass.tres" id="3"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/forest/layer_dirt.tres" id="4"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/forest/layer_path.tres" id="5"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/forest/layer_stone.tres" id="6"]
+
+[resource]
+script = ExtResource("1")
+blend_shader = ExtResource("2")
+layers = Array[Resource]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
+blend_sharpness = 1.0
+ao_light_affect = 0.35

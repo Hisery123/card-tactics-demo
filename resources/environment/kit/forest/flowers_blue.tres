@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/flowers_blue.tscn" id="1_gj82x"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_at8om"]
+
+[resource]
+script = ExtResource("2_at8om")
+prop_id = &"flowers_blue"
+scene = ExtResource("1_gj82x")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/flowers_blue.glb"
+tags = PackedStringArray("forest", "detail", "flower")

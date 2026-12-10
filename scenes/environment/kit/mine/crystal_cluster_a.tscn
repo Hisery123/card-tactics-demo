@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/crystal_cluster_a.glb" id="1_873na"]
+[ext_resource type="Shader" path="res://shaders/environment/light_pool.gdshader" id="2_4l068"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pr544"]
+height = 2.2
+radius = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndxcc"]
+render_priority = 0
+shader = ExtResource("2_4l068")
+shader_parameter/light_color = Color(0.25, 0.85, 1, 1)
+shader_parameter/intensity = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1307f"]
+size = Vector2(8.099999, 8.099999)
+
+[node name="CrystalClusterA" type="Node3D" unique_id=270916008]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1964055433 instance=ExtResource("1_873na")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=2012546987]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=493660706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CylinderShape3D_pr544")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1988424434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(0.25, 0.85, 1, 1)
+light_energy = 2.0
+omni_range = 9.0
+
+[node name="LightPool" type="MeshInstance3D" parent="." unique_id=313686602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("ShaderMaterial_ndxcc")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_1307f")

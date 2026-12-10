@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/mine_exit.glb" id="1_phea1"]
+[ext_resource type="Shader" path="res://shaders/environment/light_pool.gdshader" id="2_jnoav"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bo2ih"]
+render_priority = 0
+shader = ExtResource("2_jnoav")
+shader_parameter/light_color = Color(1, 0.95, 0.8, 1)
+shader_parameter/intensity = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qynmg"]
+size = Vector2(9, 9)
+
+[node name="MineExit" type="Node3D" unique_id=732458519]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1461788118 instance=ExtResource("1_phea1")]
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=801820205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+light_color = Color(1, 0.95, 0.8, 1)
+light_energy = 2.6
+omni_range = 10.0
+
+[node name="LightPool" type="MeshInstance3D" parent="." unique_id=1385425834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("ShaderMaterial_bo2ih")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_qynmg")

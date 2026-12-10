@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/camp/tent_a.glb" id="1_fipx3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1m2ow"]
+size = Vector3(2.6, 2, 3)
+
+[node name="TentA" type="Node3D" unique_id=202722163]
+
+[node name="Visual" type="Node3D" parent="." unique_id=2045228459 instance=ExtResource("1_fipx3")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1221067217]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=39284213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_1m2ow")

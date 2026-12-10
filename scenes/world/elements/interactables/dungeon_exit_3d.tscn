@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/dungeon_exit_3d.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/mine/mine_exit.tscn" id="v0"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(4.4, 3.4, 1.4)
+
+[node name="DungeonExit3D" type="StaticBody3D" groups=["world_interactable"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1")
+interaction_name = "返回地面"
+
+[node name="AvailableVisual" parent="." instance=ExtResource("v0")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Shape")

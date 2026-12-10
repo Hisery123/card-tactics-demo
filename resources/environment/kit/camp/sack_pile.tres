@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/camp/sack_pile.tscn" id="1_sa8vc"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_nimtx"]
+
+[resource]
+script = ExtResource("2_nimtx")
+prop_id = &"sack_pile"
+scene = ExtResource("1_sa8vc")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/camp/sack_pile.glb"
+tags = PackedStringArray("camp", "container")
+blocks_movement = true
+collision_policy = 1

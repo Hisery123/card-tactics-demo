@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/stump.tscn" id="1_8ell3"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_7fapy"]
+
+[resource]
+script = ExtResource("2_7fapy")
+prop_id = &"stump"
+scene = ExtResource("1_8ell3")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/stump.glb"
+tags = PackedStringArray("forest", "detail")
+blocks_movement = true
+collision_policy = 1

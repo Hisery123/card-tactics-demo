@@ -1,7 +1,7 @@
 # PROJECT_STATE
 
 > 给新会话的交接文档。开始工作前先读 `AGENTS.md` 与 `docs/PROJECT_DEVELOPMENT_GUIDELINES.md`。
-> 最后更新：2026-12-10（迁移至 card-tactics-demo 并整合两个仓库）
+> 最后更新：2026-12-10（完整地图与环境美术阶段，v0.4.0）
 > **正式仓库：`Hisery123/card-tactics-demo`。** 旧仓库 `card-tactics-prototype` 只作历史来源，不再修改。
 
 ## 最终目标
@@ -26,12 +26,60 @@
 | UI 全流程截图（主要界面 9 张） | `bash tools/cloud/screenshot_ui_flow.sh <输出目录>` |
 | UI 流程自动检查（无头） | `godot --headless --script res://tools/cloud/check_ui_flow.gd` |
 | VFX 回归测试（新仓库自带） | `godot --headless --script res://tools/vfx_regression.gd` |
+| 重新生成环境模型（45 个） | `blender --background --python tools/blender/environment/build_environment_kit.py` |
+| 重新生成模型封装场景与道具定义 | `godot --headless --import` 后 `godot --headless --script res://tools/world/build_kit_scenes.gd` |
+| 重新生成地表贴图 | `~/.local/share/card-tactics-tools/blender-venv/bin/python tools/art/generate_terrain_textures.py` |
+| 重新生成两张地图的地形与装饰数据 | `python3 tools/world/build_world_maps.py` |
 | 重新生成图标 | `python3 tools/ui/generate_icons.py` 后 `godot --headless --import` |
 | 重新渲染角色头像 | 见 `tools/ui/render_portrait.gd` 文件头 |
 | 重新生成 UI 主题 | `godot --headless --script res://tools/ui/build_fantasy_theme.gd` |
 
 - Godot 4.7-stable；Blender 5.2.5（`bpy` 模块 + `tools/cloud/blender_cli.py`，仅后台模式）。
 - 验证细节与限制见 `docs/CLOUD_ENV_VERIFICATION.md`。
+
+## 地图与环境美术（本阶段）
+
+### 两张地图
+
+- **迷雾荒野** `scenes/world/world_vertical_slice.tscn`（88m × 128m 山谷）：南端商人营地（补给摊、帐篷、篝火、传送石）→ 林间石板路 →
+  西侧岔路的宝箱空地 → 中部森林战斗空地（原地遭遇战）→ 东侧矿石采集场（3 处矿脉）→ 北端矿场与废弃矿洞入口（传送石）。
+- **废弃矿洞** `scenes/world/dungeons/test_mine_dungeon.tscn`：入口矿道（铁轨、支架）→ 水晶洞窟（原地遭遇战）→ 西侧宝箱凹室 → 石柱地牢大厅 → 返回地面的出口。
+  矿洞遭遇战由“切换到棋盘格战场”改为与荒野相同的原地战斗。
+
+两张地图都沿用三层结构：`TerrainLayer`（Surface + Edges）、`DecorationLayer`（Props + GroundCover）、`GameplayLayer`（出生点、可交互物、遭遇战、敌人）。
+地形与道具在运行时由现有的 `TerrainMapBuilder` / `TerrainEdgeBuilder` / `TerrainPropBuilder` 生成。
+
+### 生产管线（全部无外部输入、无本地路径）
+
+| 内容 | 来源 | 产物 |
+| --- | --- | --- |
+| 45 个模块模型（树、营地、宝箱、矿脉、矿洞入口、水晶、石柱等） | `tools/blender/environment/build_environment_kit.py` | `art/environments/kit/models/**.glb` + `kit_manifest.json` |
+| 封装场景（碰撞代理、灯光、光晕）与 `TerrainPropDefinition` | `tools/world/build_kit_scenes.gd` | `scenes/environment/kit/**`、`resources/environment/kit/**` |
+| 9 套可平铺地表贴图（basecolor / normal / roughness） | `tools/art/generate_terrain_textures.py` | `art/environments/terrain_textures/` |
+| 地图地形数据与装饰摆放 | `tools/world/build_world_maps.py` | `resources/world/maps/*_terrain.tres`、`*_props.tres`、`*_layout.txt` |
+
+- 模型颜色存在顶点色里；`tools/world/kit_post_import.gd` 是这些 GLB 的导入脚本，负责让材质读取顶点色。
+- 地表材质集：`resources/terrain/materials/forest/`（草 G、泥 D、石板路 P、石地 S）与 `cave/`（泥 D、石 S、路 P、岩体 G）。
+- 崖壁：`resources/terrain/edges/forest_cliff_edge_profile.tres`、`cave_cliff_edge_profile.tres`。
+- 草丛：`GroundCoverBuilder`（MultiMesh，纯视觉）。光晕：`shaders/environment/light_pool.gdshader`，强度由场景里的 `SceneLighting` 控制（白天弱、地下强）。
+- 改地图：编辑 `build_world_maps.py` 里的空地 / 道路 / 手摆道具后重新运行；可交互物位置在场景里手摆，脚本会打印各标记点的世界坐标供对照。
+  这是 Demo 阶段的快速方案；正式生产应改为编辑器内的刷子直接编辑同样的两个资源。
+
+### 复用与替换
+
+- 复用：现有灌木 A/B、岩石 A/B、bard 模型、敌人模型、VFX 系统、战斗会话 `battlefield_25d.tscn`。
+- 探索队伍：`PartyAvatar3D` 换成 bard 模型并带行走动画，另加一个纯视觉的跟随者 `PartyFollower3D`；探索中的敌人换成正式敌人模型，与战斗中一致。
+- 可交互物元素场景（`scenes/world/elements/`）全部换成正式外观；宝箱和矿脉有“可用 / 已用”两套外观（`Interactable3D` 的 `AvailableVisual` / `UsedVisual`）。
+- **现有两棵“树”不是树**：`env_forest_tree_a/b_lod0.glb` 里是一堆小球（提取错了网格）。其封装场景已改为引用新生成的松树，原 GLB 保留未动。
+- 岩石 B 的模型原点偏移，已在封装场景里归中。
+- `forest_battlefield_20x20.tscn` 改用新的森林地表材质集。
+
+### 其他改动
+
+- 修复首次导入的字体报错：主题不再用 `gui/theme/custom` 项目设置，改由自动加载 `UIBootstrap` 在运行时应用（全新导入 0 条错误）。
+- `TerrainPropPlacement` 新增 `yaw_degrees`（任意角度旋转，向后兼容）。
+- `rendering/limits/opengl/max_lights_per_object` 提高到 16（矿洞里灯光较多）。
+- `check_ui_flow.gd` 增加了两张地图的地形、道具生成和矿洞遭遇战的检查。
 
 ## 仓库迁移与整合（本阶段）
 
@@ -131,22 +179,23 @@
 
 ## 已知问题与待定事项
 
-1. 游戏标题「CARD TACTICS / 卡牌战棋 · 试玩版」和上面的单位、区域名称是占位名，等用户定。
-2. 探索场景 `world_vertical_slice` 仍是灰盒地面和胶囊体敌人；进入战斗后敌人才换成正式模型。森林战场场景（地形、道具齐全）尚未接入正式流程。
-3. 敌人头像仍是图标（三种敌人共用同一个模型）；两位英雄共用同一个模型和头像。
-4. 单位头顶血条里的名字很小，等角色模型阶段一起重做。
-5. 卡牌插画是「色块 + 图标」风格，不是手绘插画；云端没有图像生成手段。
-6. 旧 2D 战斗（`scenes/battlefield.tscn`、`scripts/battle_ui.gd`）共用同一个卡牌模板但没有重新排版，属于遗留原型，未验证外观。
-7. 游戏内尚无任何音频。
-8. 云端只能验证静态画面；动效流畅度、悬停手感、全屏切换需要在真实 Windows 上验收。
-9. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块。
-10. `tools/blender/environment/prepare_forest_vertical_slice_assets.py` 依赖本地 `D:\art\asset\` 下的源模型，这些源文件不在仓库里，云端无法运行该脚本（成品 GLB 已在仓库中，不影响游戏）。
-11. 全新克隆后第一次 `godot --headless --import` 会打印若干字体加载错误（默认主题先于字体导入被加载），导入本身成功，再运行不再出现。
-12. 旧仓库的 `VFX_SYSTEM.md` 提到的 `tools/vfx_capture.gd` 本阶段未运行。
+1. 游戏标题、单位名、区域名仍是占位名。
+2. 新模型是程序化生成的低多边形风格（每个 40–700 三角面），低于 `ENVIRONMENT_ASSET_SPEC.md` 里树木 2k–6k 面的目标，
+   与现有手绘贴图的灌木、岩石并排时风格略有差异；需要用户视觉验收后决定是否精修。
+3. 崖壁是按格子生成的垂直墙面，轮廓呈阶梯状，靠岩石道具遮挡；地表材质按格子混合，石地与泥地交界处能看出方块感。
+4. 探索镜头是固定角度，靠近地图东南侧的高树仍可能遮挡角色（生成地图时已剔除道路和空地东南方向的高树，但没有做遮挡淡出）。
+5. 探索角色没有重力，地图的可行走区域是平的；高度只用于不可进入的山崖。没有做水面。
+6. 每张地图只有一场原地遭遇战：`WorldCombatController` 胜利后不会重建战斗会话，同一场景放第二场需要先决定“战斗之间是否回复生命”等规则，本阶段未改。
+7. 森林资产许可证仍未核实（见 `art/environments/forest/ASSET_PROVENANCE.md`）；用户提供的 4 张参考图只作为风格方向，没有放进仓库。
+8. `prepare_forest_vertical_slice_assets.py` 依赖本地 `D:\art\asset\` 源模型，云端无法运行；替代方案是上面的环境模型生成脚本。
+9. 敌人头像仍是图标；两位英雄共用同一个模型；单位头顶血条里的名字很小。
+10. 游戏内尚无音频。旧 2D 战斗场景未维护。
+11. 云端只能验证静态画面；帧率、动效、VFX 观感需要在真实 Windows 上验收（道具约 900 个、未做 LOD / 合批）。
+12. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块。
 
 ## 下一阶段任务
 
-1. 把森林战场的地形与道具接入正式流程（探索场景与遭遇战），替换灰盒地面。
-2. 探索场景的敌人换用已有的 `enemy_visual_3d` 模型；用 `tools/ui/render_portrait.gd` 为敌人模型拍头像替换图标。
-3. 补齐角色与敌人的攻击、受击、倒下动画；重做单位头顶血条。
-4. 音频，以及在真实 Windows 上对动效和 VFX 的验收反馈修正。
+1. 根据用户对 v0.4.0 画面的验收意见精修：模型细节、崖壁轮廓、地表混合、镜头遮挡淡出。
+2. 角色与敌人：攻击 / 受击 / 倒下动画，敌人头像，头顶血条重做。
+3. 更多遭遇战与规则决定（战斗间回复、多场遭遇），商人 NPC，水面等环境元素。
+4. 音频与性能优化（LOD、合批、MultiMesh 化的树木）。

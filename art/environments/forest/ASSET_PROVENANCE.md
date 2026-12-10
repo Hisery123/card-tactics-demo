@@ -16,3 +16,15 @@ in the supplied archives and must be recorded before commercial distribution.
 The generated GLBs are integration derivatives, not proof of ownership or a
 replacement for the original license. Update this file with store URLs, authors,
 license texts, attribution requirements, and purchase records before Production.
+
+## 2026-12 update
+
+- `env_forest_tree_a_lod0.glb` and `env_forest_tree_b_lod0.glb` do not contain trees: the extracted meshes
+  (`Object_22`, `Object_23`) are clusters of small spheres. The wrapper scenes
+  `scenes/environment/forest/trees/env_forest_tree_a/b.tscn` now instance the generated kit pines
+  (`art/environments/kit/models/forest/pine_a/b.glb`) instead. The two GLBs are kept untouched but unused.
+- `env_forest_rock_b_lod0.glb` is not centred on its origin; its wrapper scene recentres the visual.
+- `tools/blender/environment/prepare_forest_vertical_slice_assets.py` needs the original source models under a
+  local `D:\art\asset\` folder that is not in the repository, so it cannot be rerun in the cloud. The shipped
+  GLBs are unaffected. New assets come from `tools/blender/environment/build_environment_kit.py`, which has no
+  external inputs.

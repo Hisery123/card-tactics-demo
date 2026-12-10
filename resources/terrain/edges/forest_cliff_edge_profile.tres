@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TerrainEdgeProfile" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_edge_profile.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/environments/terrain_textures/forest_cliff_basecolor.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/environments/terrain_textures/forest_cliff_normal.png" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="EdgeMaterial"]
+albedo_texture = ExtResource("2")
+normal_enabled = true
+normal_texture = ExtResource("3")
+roughness = 0.92
+uv1_scale = Vector3(0.5, 0.25, 1)
+
+[resource]
+script = ExtResource("1")
+material = SubResource("EdgeMaterial")
+outer_floor_y = -6.0
+surface_overlap = 0.02
+generate_outer_boundary = true
+generate_height_cliffs = true
+minimum_cliff_height = 0.1

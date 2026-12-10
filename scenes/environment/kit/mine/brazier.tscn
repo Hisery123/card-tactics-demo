@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/brazier.glb" id="1_5hnln"]
+[ext_resource type="Shader" path="res://shaders/environment/light_pool.gdshader" id="2_jrrii"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_w18gf"]
+height = 1.2
+radius = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vle3d"]
+render_priority = 0
+shader = ExtResource("2_jrrii")
+shader_parameter/light_color = Color(1, 0.48, 0.1, 1)
+shader_parameter/intensity = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nrq6m"]
+size = Vector2(8.099999, 8.099999)
+
+[node name="Brazier" type="Node3D" unique_id=120776423]
+
+[node name="Visual" type="Node3D" parent="." unique_id=2095589293 instance=ExtResource("1_5hnln")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=467579403]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=912153872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CylinderShape3D_w18gf")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1039947585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+light_color = Color(1, 0.48, 0.1, 1)
+light_energy = 2.6
+omni_range = 9.0
+
+[node name="LightPool" type="MeshInstance3D" parent="." unique_id=1459416447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("ShaderMaterial_vle3d")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_nrq6m")

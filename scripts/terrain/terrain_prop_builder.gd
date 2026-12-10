@@ -47,7 +47,7 @@ func _build_placement(parent: Node3D, placement: TerrainPropPlacement, index: in
 	var center := _cell_center(placement.cell)
 	center.y = terrain_map.get_cell_height(placement.cell)
 	instance.position = center + placement.local_offset
-	instance.rotation.y = -float(placement.quarter_turns) * PI * 0.5
+	instance.rotation.y = -float(placement.quarter_turns) * PI * 0.5 - deg_to_rad(placement.yaw_degrees)
 	instance.scale = Vector3.ONE * placement.uniform_scale
 	instance.set_meta(&"prop_id", placement.definition.prop_id)
 	instance.set_meta(&"blocks_movement", placement.definition.blocks_movement)

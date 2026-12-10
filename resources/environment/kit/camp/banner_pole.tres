@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/camp/banner_pole.tscn" id="1_qlg6d"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_rophw"]
+
+[resource]
+script = ExtResource("2_rophw")
+prop_id = &"banner_pole"
+scene = ExtResource("1_qlg6d")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/camp/banner_pole.glb"
+tags = PackedStringArray("camp", "detail")
+blocks_movement = true
+collision_policy = 1

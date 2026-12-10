@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/forest/cliff_rock_b.glb" id="1_p2cqm"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m0u8y"]
+radius = 1.1
+
+[node name="CliffRockB" type="Node3D" unique_id=1169362683]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1451202574 instance=ExtResource("1_p2cqm")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=260610434]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=1114073041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_m0u8y")

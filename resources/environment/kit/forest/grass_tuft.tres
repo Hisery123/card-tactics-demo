@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/grass_tuft.tscn" id="1_rql0j"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_cjjdl"]
+
+[resource]
+script = ExtResource("2_cjjdl")
+prop_id = &"grass_tuft"
+scene = ExtResource("1_rql0j")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/grass_tuft.glb"
+tags = PackedStringArray("groundcover")

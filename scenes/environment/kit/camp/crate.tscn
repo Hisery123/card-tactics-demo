@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/camp/crate.glb" id="1_pwdnv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hmt5s"]
+size = Vector3(0.9, 0.9, 0.9)
+
+[node name="Crate" type="Node3D" unique_id=806660187]
+
+[node name="Visual" type="Node3D" parent="." unique_id=189929328 instance=ExtResource("1_pwdnv")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1522653534]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=341782197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_hmt5s")

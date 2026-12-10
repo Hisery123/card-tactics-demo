@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/cave_rock_b.glb" id="1_idcm4"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ydvn1"]
+radius = 1.0
+
+[node name="CaveRockB" type="Node3D" unique_id=540220066]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1890034511 instance=ExtResource("1_idcm4")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1432407917]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=1961213986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_ydvn1")

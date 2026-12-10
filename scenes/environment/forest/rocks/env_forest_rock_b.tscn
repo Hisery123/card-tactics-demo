@@ -5,3 +5,5 @@
 [node name="EnvForestRockB" type="Node3D"]
 
 [node name="Visual" parent="." instance=ExtResource("1")]
+; The source mesh is not centred on its origin; recentre it here.
+position = Vector3(-2.694, 0, -8.111)

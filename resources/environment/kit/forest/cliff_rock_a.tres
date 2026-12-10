@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/cliff_rock_a.tscn" id="1_tq1yi"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_l7bcw"]
+
+[resource]
+script = ExtResource("2_l7bcw")
+prop_id = &"cliff_rock_a"
+scene = ExtResource("1_tq1yi")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/cliff_rock_a.glb"
+tags = PackedStringArray("rock", "cliff")
+footprint_cells = Vector2i(2, 2)
+blocks_movement = true
+collision_policy = 1

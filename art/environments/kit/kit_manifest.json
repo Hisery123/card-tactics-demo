@@ -1,0 +1,1163 @@
+{
+ "assets": [
+  {
+   "id": "banner_pole",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "detail"
+   ],
+   "collision": [
+    "cylinder",
+    0.12,
+    3.5
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/banner_pole.glb",
+   "size": [
+    1.0,
+    4.2,
+    0.16
+   ],
+   "triangles": 37
+  },
+  {
+   "id": "barrel",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "container"
+   ],
+   "collision": [
+    "cylinder",
+    0.42,
+    1.0
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/barrel.glb",
+   "size": [
+    0.837,
+    1.03,
+    0.88
+   ],
+   "triangles": 216
+  },
+  {
+   "id": "brazier",
+   "group": "mine",
+   "tags": [
+    "dungeon",
+    "light"
+   ],
+   "collision": [
+    "cylinder",
+    0.4,
+    1.2
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.48,
+     0.1
+    ],
+    "energy": 2.6,
+    "range": 9.0,
+    "height": 1.6
+   },
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/brazier.glb",
+   "size": [
+    1.0,
+    1.82,
+    1.0
+   ],
+   "triangles": 84
+  },
+  {
+   "id": "broadleaf_a",
+   "group": "forest",
+   "tags": [
+    "tree",
+    "forest"
+   ],
+   "collision": [
+    "cylinder",
+    0.4,
+    3.0
+   ],
+   "light": null,
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/forest/broadleaf_a.glb",
+   "size": [
+    4.616,
+    5.899,
+    3.958
+   ],
+   "triangles": 456
+  },
+  {
+   "id": "broadleaf_b",
+   "group": "forest",
+   "tags": [
+    "tree",
+    "forest"
+   ],
+   "collision": [
+    "cylinder",
+    0.3,
+    2.5
+   ],
+   "light": null,
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/forest/broadleaf_b.glb",
+   "size": [
+    2.97,
+    4.507,
+    2.48
+   ],
+   "triangles": 344
+  },
+  {
+   "id": "broken_pillar",
+   "group": "mine",
+   "tags": [
+    "dungeon",
+    "structure"
+   ],
+   "collision": [
+    "cylinder",
+    0.55,
+    1.4
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/broken_pillar.glb",
+   "size": [
+    3.315,
+    1.619,
+    2.278
+   ],
+   "triangles": 88
+  },
+  {
+   "id": "campfire",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "light"
+   ],
+   "collision": [
+    "cylinder",
+    0.7,
+    0.5
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.48,
+     0.1
+    ],
+    "energy": 2.4,
+    "range": 9.0,
+    "height": 0.9
+   },
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/campfire.glb",
+   "size": [
+    1.49,
+    1.063,
+    1.513
+   ],
+   "triangles": 292
+  },
+  {
+   "id": "cave_rock_a",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "rock"
+   ],
+   "collision": [
+    "cylinder",
+    1.7,
+    3.0
+   ],
+   "light": null,
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/mine/cave_rock_a.glb",
+   "size": [
+    4.262,
+    4.163,
+    4.345
+   ],
+   "triangles": 320
+  },
+  {
+   "id": "cave_rock_b",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "rock"
+   ],
+   "collision": [
+    "cylinder",
+    1.0,
+    2.0
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/cave_rock_b.glb",
+   "size": [
+    2.295,
+    2.078,
+    2.389
+   ],
+   "triangles": 240
+  },
+  {
+   "id": "chest_closed",
+   "group": "props",
+   "tags": [
+    "interactable",
+    "chest"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/props/chest_closed.glb",
+   "size": [
+    1.26,
+    0.86,
+    0.89
+   ],
+   "triangles": 120
+  },
+  {
+   "id": "chest_open",
+   "group": "props",
+   "tags": [
+    "interactable",
+    "chest"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/props/chest_open.glb",
+   "size": [
+    1.26,
+    1.317,
+    1.373
+   ],
+   "triangles": 128
+  },
+  {
+   "id": "cliff_rock_a",
+   "group": "forest",
+   "tags": [
+    "rock",
+    "cliff"
+   ],
+   "collision": [
+    "cylinder",
+    1.6,
+    2.6
+   ],
+   "light": null,
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/forest/cliff_rock_a.glb",
+   "size": [
+    3.339,
+    3.509,
+    4.086
+   ],
+   "triangles": 400
+  },
+  {
+   "id": "cliff_rock_b",
+   "group": "forest",
+   "tags": [
+    "rock",
+    "cliff"
+   ],
+   "collision": [
+    "cylinder",
+    1.1,
+    2.0
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/cliff_rock_b.glb",
+   "size": [
+    2.645,
+    2.157,
+    2.843
+   ],
+   "triangles": 240
+  },
+  {
+   "id": "crate",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "container"
+   ],
+   "collision": [
+    "box",
+    0.9,
+    0.9,
+    0.9
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/crate.glb",
+   "size": [
+    0.94,
+    0.85,
+    0.94
+   ],
+   "triangles": 84
+  },
+  {
+   "id": "crystal_cluster_a",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "crystal",
+    "light"
+   ],
+   "collision": [
+    "cylinder",
+    0.7,
+    2.2
+   ],
+   "light": {
+    "color": [
+     0.25,
+     0.85,
+     1.0
+    ],
+    "energy": 2.0,
+    "range": 9.0,
+    "height": 1.4
+   },
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/crystal_cluster_a.glb",
+   "size": [
+    1.372,
+    2.675,
+    1.847
+   ],
+   "triangles": 260
+  },
+  {
+   "id": "crystal_cluster_b",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "crystal",
+    "light"
+   ],
+   "collision": null,
+   "light": {
+    "color": [
+     0.25,
+     0.85,
+     1.0
+    ],
+    "energy": 1.0,
+    "range": 5.0,
+    "height": 0.6
+   },
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/crystal_cluster_b.glb",
+   "size": [
+    0.751,
+    1.197,
+    0.645
+   ],
+   "triangles": 220
+  },
+  {
+   "id": "fallen_log",
+   "group": "forest",
+   "tags": [
+    "forest",
+    "detail"
+   ],
+   "collision": [
+    "box",
+    2.6,
+    0.6,
+    0.6
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/fallen_log.glb",
+   "size": [
+    2.65,
+    0.885,
+    0.6
+   ],
+   "triangles": 180
+  },
+  {
+   "id": "fence",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "barrier"
+   ],
+   "collision": [
+    "box",
+    2.0,
+    0.2,
+    1.0
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/fence.glb",
+   "size": [
+    2.039,
+    1.1,
+    0.16
+   ],
+   "triangles": 64
+  },
+  {
+   "id": "flowers_blue",
+   "group": "forest",
+   "tags": [
+    "forest",
+    "detail",
+    "flower"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/flowers_blue.glb",
+   "size": [
+    0.95,
+    0.756,
+    0.917
+   ],
+   "triangles": 690
+  },
+  {
+   "id": "flowers_purple",
+   "group": "forest",
+   "tags": [
+    "forest",
+    "detail",
+    "flower"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/flowers_purple.glb",
+   "size": [
+    1.037,
+    0.84,
+    0.967
+   ],
+   "triangles": 690
+  },
+  {
+   "id": "grass_tuft",
+   "group": "forest",
+   "tags": [
+    "groundcover"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/grass_tuft.glb",
+   "size": [
+    0.422,
+    0.478,
+    0.438
+   ],
+   "triangles": 7
+  },
+  {
+   "id": "lantern_post",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "light"
+   ],
+   "collision": [
+    "cylinder",
+    0.15,
+    2.6
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.74,
+     0.36
+    ],
+    "energy": 1.8,
+    "range": 8.0,
+    "height": 2.3
+   },
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/lantern_post.glb",
+   "size": [
+    0.926,
+    2.853,
+    0.413
+   ],
+   "triangles": 100
+  },
+  {
+   "id": "log_bench",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "detail"
+   ],
+   "collision": [
+    "box",
+    1.8,
+    0.5,
+    0.5
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/log_bench.glb",
+   "size": [
+    1.8,
+    0.54,
+    0.48
+   ],
+   "triangles": 80
+  },
+  {
+   "id": "merchant_stall",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "building"
+   ],
+   "collision": [
+    "box",
+    3.4,
+    2.4,
+    2.6
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.74,
+     0.36
+    ],
+    "energy": 1.6,
+    "range": 7.0,
+    "height": 2.2
+   },
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/camp/merchant_stall.glb",
+   "size": [
+    3.8,
+    3.0,
+    2.58
+   ],
+   "triangles": 320
+  },
+  {
+   "id": "mine_cart",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "detail"
+   ],
+   "collision": [
+    "box",
+    1.2,
+    1.7,
+    1.1
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/mine_cart.glb",
+   "size": [
+    1.16,
+    1.35,
+    1.56
+   ],
+   "triangles": 176
+  },
+  {
+   "id": "mine_entrance",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "building",
+    "interactable"
+   ],
+   "collision": null,
+   "light": {
+    "color": [
+     1.0,
+     0.74,
+     0.36
+    ],
+    "energy": 1.8,
+    "range": 8.0,
+    "height": 2.4
+   },
+   "footprint": [
+    3,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/mine/mine_entrance.glb",
+   "size": [
+    8.859,
+    6.339,
+    4.471
+   ],
+   "triangles": 284
+  },
+  {
+   "id": "mine_exit",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "building",
+    "interactable"
+   ],
+   "collision": null,
+   "light": {
+    "color": [
+     1.0,
+     0.95,
+     0.8
+    ],
+    "energy": 2.6,
+    "range": 10.0,
+    "height": 2.0
+   },
+   "footprint": [
+    3,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/mine/mine_exit.glb",
+   "size": [
+    4.3,
+    4.25,
+    1.19
+   ],
+   "triangles": 174
+  },
+  {
+   "id": "mushrooms",
+   "group": "forest",
+   "tags": [
+    "forest",
+    "detail"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/mushrooms.glb",
+   "size": [
+    0.582,
+    0.31,
+    0.59
+   ],
+   "triangles": 192
+  },
+  {
+   "id": "ore_depleted",
+   "group": "props",
+   "tags": [
+    "interactable",
+    "ore"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/props/ore_depleted.glb",
+   "size": [
+    1.672,
+    1.177,
+    1.374
+   ],
+   "triangles": 40
+  },
+  {
+   "id": "ore_rich",
+   "group": "props",
+   "tags": [
+    "interactable",
+    "ore"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/props/ore_rich.glb",
+   "size": [
+    1.672,
+    1.653,
+    1.374
+   ],
+   "triangles": 120
+  },
+  {
+   "id": "pebbles",
+   "group": "forest",
+   "tags": [
+    "rock",
+    "detail"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/pebbles.glb",
+   "size": [
+    1.031,
+    0.242,
+    0.82
+   ],
+   "triangles": 100
+  },
+  {
+   "id": "pine_a",
+   "group": "forest",
+   "tags": [
+    "tree",
+    "forest"
+   ],
+   "collision": [
+    "cylinder",
+    0.35,
+    3.0
+   ],
+   "light": null,
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/forest/pine_a.glb",
+   "size": [
+    3.986,
+    6.707,
+    3.757
+   ],
+   "triangles": 288
+  },
+  {
+   "id": "pine_b",
+   "group": "forest",
+   "tags": [
+    "tree",
+    "forest"
+   ],
+   "collision": [
+    "cylinder",
+    0.3,
+    3.0
+   ],
+   "light": null,
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/forest/pine_b.glb",
+   "size": [
+    3.386,
+    5.239,
+    3.196
+   ],
+   "triangles": 244
+  },
+  {
+   "id": "pine_sapling",
+   "group": "forest",
+   "tags": [
+    "tree",
+    "forest"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/pine_sapling.glb",
+   "size": [
+    1.838,
+    2.922,
+    1.756
+   ],
+   "triangles": 156
+  },
+  {
+   "id": "plank_walkway",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "detail"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/plank_walkway.glb",
+   "size": [
+    2.0,
+    0.11,
+    2.147
+   ],
+   "triangles": 84
+  },
+  {
+   "id": "rail_straight",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "detail"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/rail_straight.glb",
+   "size": [
+    1.3,
+    0.16,
+    2.0
+   ],
+   "triangles": 72
+  },
+  {
+   "id": "sack_pile",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "container"
+   ],
+   "collision": [
+    "cylinder",
+    0.6,
+    0.6
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/sack_pile.glb",
+   "size": [
+    1.02,
+    0.941,
+    0.988
+   ],
+   "triangles": 96
+  },
+  {
+   "id": "signpost",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "detail"
+   ],
+   "collision": [
+    "cylinder",
+    0.12,
+    1.8
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/signpost.glb",
+   "size": [
+    1.555,
+    2.004,
+    0.233
+   ],
+   "triangles": 45
+  },
+  {
+   "id": "stalagmites",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "rock"
+   ],
+   "collision": [
+    "cylinder",
+    0.5,
+    1.8
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/stalagmites.glb",
+   "size": [
+    1.452,
+    2.126,
+    1.293
+   ],
+   "triangles": 80
+  },
+  {
+   "id": "stone_pillar",
+   "group": "mine",
+   "tags": [
+    "dungeon",
+    "structure"
+   ],
+   "collision": [
+    "cylinder",
+    0.55,
+    4.0
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/stone_pillar.glb",
+   "size": [
+    1.2,
+    4.15,
+    1.2
+   ],
+   "triangles": 120
+  },
+  {
+   "id": "stump",
+   "group": "forest",
+   "tags": [
+    "forest",
+    "detail"
+   ],
+   "collision": [
+    "cylinder",
+    0.45,
+    0.6
+   ],
+   "light": null,
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/forest/stump.glb",
+   "size": [
+    1.513,
+    0.732,
+    1.589
+   ],
+   "triangles": 112
+  },
+  {
+   "id": "tent_a",
+   "group": "camp",
+   "tags": [
+    "camp",
+    "building"
+   ],
+   "collision": [
+    "box",
+    2.6,
+    3.0,
+    2.0
+   ],
+   "light": null,
+   "footprint": [
+    2,
+    2
+   ],
+   "glb": "res://art/environments/kit/models/camp/tent_a.glb",
+   "size": [
+    2.7,
+    2.3,
+    3.19
+   ],
+   "triangles": 48
+  },
+  {
+   "id": "timber_support",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "structure"
+   ],
+   "collision": null,
+   "light": null,
+   "footprint": [
+    2,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/timber_support.glb",
+   "size": [
+    4.0,
+    3.54,
+    0.4
+   ],
+   "triangles": 76
+  },
+  {
+   "id": "torch_stand",
+   "group": "mine",
+   "tags": [
+    "mine",
+    "light"
+   ],
+   "collision": [
+    "cylinder",
+    0.15,
+    1.6
+   ],
+   "light": {
+    "color": [
+     1.0,
+     0.48,
+     0.1
+    ],
+    "energy": 2.2,
+    "range": 8.0,
+    "height": 1.9
+   },
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/mine/torch_stand.glb",
+   "size": [
+    0.725,
+    2.217,
+    0.822
+   ],
+   "triangles": 116
+  },
+  {
+   "id": "waypoint_stone",
+   "group": "camp",
+   "tags": [
+    "waypoint",
+    "light"
+   ],
+   "collision": null,
+   "light": {
+    "color": [
+     0.35,
+     0.75,
+     1.0
+    ],
+    "energy": 1.4,
+    "range": 6.0,
+    "height": 1.0
+   },
+   "footprint": [
+    1,
+    1
+   ],
+   "glb": "res://art/environments/kit/models/camp/waypoint_stone.glb",
+   "size": [
+    2.437,
+    2.301,
+    2.5
+   ],
+   "triangles": 352
+  }
+ ]
+}

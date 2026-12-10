@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/forest/broadleaf_b.glb" id="1_ec0hh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sgd1k"]
+height = 2.5
+radius = 0.3
+
+[node name="BroadleafB" type="Node3D" unique_id=2096155207]
+
+[node name="Visual" type="Node3D" parent="." unique_id=850483165 instance=ExtResource("1_ec0hh")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1552400216]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=1714927731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CylinderShape3D_sgd1k")

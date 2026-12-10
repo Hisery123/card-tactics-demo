@@ -1,0 +1,801 @@
+[gd_resource type="Resource" script_class="TerrainPropMapData" load_steps=116 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_map_data.gd" id="map"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_placement.gd" id="placement"]
+[ext_resource type="Resource" path="res://resources/environment/kit/camp/barrel.tres" id="barrel"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/brazier.tres" id="brazier"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/broken_pillar.tres" id="broken_pillar"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/cave_rock_a.tres" id="cave_rock_a"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/cave_rock_b.tres" id="cave_rock_b"]
+[ext_resource type="Resource" path="res://resources/environment/kit/camp/crate.tres" id="crate"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/crystal_cluster_a.tres" id="crystal_cluster_a"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/crystal_cluster_b.tres" id="crystal_cluster_b"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/mine_cart.tres" id="mine_cart"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/plank_walkway.tres" id="plank_walkway"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/rail_straight.tres" id="rail_straight"]
+[ext_resource type="Resource" path="res://resources/environment/kit/camp/sack_pile.tres" id="sack_pile"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/stalagmites.tres" id="stalagmites"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/stone_pillar.tres" id="stone_pillar"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/timber_support.tres" id="timber_support"]
+[ext_resource type="Resource" path="res://resources/environment/kit/mine/torch_stand.tres" id="torch_stand"]
+
+[sub_resource type="Resource" id="p0"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(10, 5)
+local_offset = Vector3(-0.21, 0.00, -0.35)
+yaw_degrees = -86.0
+uniform_scale = 1.22
+
+[sub_resource type="Resource" id="p1"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(11, 5)
+local_offset = Vector3(0.33, 0.00, 0.27)
+yaw_degrees = 143.0
+uniform_scale = 0.94
+
+[sub_resource type="Resource" id="p2"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(9, 6)
+local_offset = Vector3(-0.11, 0.00, 0.23)
+yaw_degrees = 109.1
+uniform_scale = 0.55
+
+[sub_resource type="Resource" id="p3"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(19, 6)
+local_offset = Vector3(0.26, 0.00, -0.10)
+yaw_degrees = 57.0
+uniform_scale = 0.53
+
+[sub_resource type="Resource" id="p4"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(8, 9)
+local_offset = Vector3(0.08, 0.00, -0.39)
+yaw_degrees = -105.4
+uniform_scale = 1.19
+
+[sub_resource type="Resource" id="p5"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(21, 9)
+local_offset = Vector3(-0.40, 0.00, 0.21)
+yaw_degrees = -177.5
+uniform_scale = 0.55
+
+[sub_resource type="Resource" id="p6"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(8, 10)
+local_offset = Vector3(0.02, 0.00, 0.32)
+yaw_degrees = -2.2
+uniform_scale = 0.75
+
+[sub_resource type="Resource" id="p7"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(8, 11)
+local_offset = Vector3(-0.26, 0.00, -0.47)
+yaw_degrees = -44.4
+uniform_scale = 0.67
+
+[sub_resource type="Resource" id="p8"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(9, 12)
+local_offset = Vector3(-0.02, 0.00, -0.05)
+yaw_degrees = -74.5
+uniform_scale = 0.91
+
+[sub_resource type="Resource" id="p9"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(19, 12)
+local_offset = Vector3(0.18, 0.00, -0.45)
+yaw_degrees = -104.7
+uniform_scale = 1.20
+
+[sub_resource type="Resource" id="p10"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(11, 13)
+local_offset = Vector3(-0.03, 0.00, -0.05)
+yaw_degrees = 164.3
+uniform_scale = 0.68
+
+[sub_resource type="Resource" id="p11"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(18, 13)
+local_offset = Vector3(-0.33, 0.00, -0.21)
+yaw_degrees = -11.9
+uniform_scale = 0.89
+
+[sub_resource type="Resource" id="p12"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(16, 15)
+local_offset = Vector3(-0.49, 0.00, -0.12)
+yaw_degrees = 54.9
+uniform_scale = 1.18
+
+[sub_resource type="Resource" id="p13"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(13, 18)
+local_offset = Vector3(-0.18, 0.00, -0.48)
+yaw_degrees = -78.9
+uniform_scale = 1.49
+
+[sub_resource type="Resource" id="p14"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(16, 18)
+local_offset = Vector3(0.02, 0.00, 0.25)
+yaw_degrees = -131.1
+uniform_scale = 1.06
+
+[sub_resource type="Resource" id="p15"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(16, 19)
+local_offset = Vector3(0.14, 0.00, 0.18)
+yaw_degrees = -77.2
+uniform_scale = 1.13
+
+[sub_resource type="Resource" id="p16"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(13, 20)
+local_offset = Vector3(0.44, 0.00, 0.37)
+yaw_degrees = -99.5
+uniform_scale = 0.48
+
+[sub_resource type="Resource" id="p17"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(10, 21)
+local_offset = Vector3(0.37, 0.00, -0.24)
+yaw_degrees = -11.9
+uniform_scale = 1.28
+
+[sub_resource type="Resource" id="p18"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(11, 21)
+local_offset = Vector3(-0.31, 0.00, 0.36)
+yaw_degrees = -60.6
+uniform_scale = 1.21
+
+[sub_resource type="Resource" id="p19"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(17, 21)
+local_offset = Vector3(-0.13, 0.00, 0.09)
+yaw_degrees = -47.8
+uniform_scale = 0.52
+
+[sub_resource type="Resource" id="p20"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(4, 22)
+local_offset = Vector3(-0.11, 0.00, 0.47)
+yaw_degrees = -120.4
+uniform_scale = 1.08
+
+[sub_resource type="Resource" id="p21"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(18, 22)
+local_offset = Vector3(-0.19, 0.00, -0.09)
+yaw_degrees = -99.1
+uniform_scale = 0.61
+
+[sub_resource type="Resource" id="p22"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(3, 23)
+local_offset = Vector3(-0.24, 0.00, -0.15)
+yaw_degrees = 153.1
+uniform_scale = 0.93
+
+[sub_resource type="Resource" id="p23"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(8, 23)
+local_offset = Vector3(0.11, 0.00, -0.01)
+yaw_degrees = -40.8
+uniform_scale = 0.95
+
+[sub_resource type="Resource" id="p24"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(3, 24)
+local_offset = Vector3(-0.02, 0.00, -0.22)
+yaw_degrees = -35.4
+uniform_scale = 1.37
+
+[sub_resource type="Resource" id="p25"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(6, 24)
+local_offset = Vector3(0.55, 0.00, 0.70)
+yaw_degrees = -82.3
+uniform_scale = 0.69
+
+[sub_resource type="Resource" id="p26"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(20, 24)
+local_offset = Vector3(0.03, 0.00, -0.44)
+yaw_degrees = -167.3
+uniform_scale = 0.85
+
+[sub_resource type="Resource" id="p27"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(4, 26)
+local_offset = Vector3(0.31, 0.00, -0.47)
+yaw_degrees = 79.1
+uniform_scale = 0.56
+
+[sub_resource type="Resource" id="p28"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(6, 26)
+local_offset = Vector3(-0.33, 0.00, 0.03)
+yaw_degrees = 104.1
+uniform_scale = 0.50
+
+[sub_resource type="Resource" id="p29"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(7, 26)
+local_offset = Vector3(0.03, 0.00, 0.01)
+yaw_degrees = -105.5
+uniform_scale = 0.48
+
+[sub_resource type="Resource" id="p30"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(21, 26)
+local_offset = Vector3(-0.43, 0.00, 0.13)
+yaw_degrees = 0.1
+uniform_scale = 1.12
+
+[sub_resource type="Resource" id="p31"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(8, 28)
+local_offset = Vector3(0.10, 0.00, -0.26)
+yaw_degrees = 101.5
+uniform_scale = 0.61
+
+[sub_resource type="Resource" id="p32"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(21, 28)
+local_offset = Vector3(-0.35, 0.00, -0.23)
+yaw_degrees = 106.7
+uniform_scale = 0.63
+
+[sub_resource type="Resource" id="p33"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(8, 29)
+local_offset = Vector3(-0.11, 0.00, 0.48)
+yaw_degrees = 153.5
+uniform_scale = 0.65
+
+[sub_resource type="Resource" id="p34"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(19, 29)
+local_offset = Vector3(0.23, 0.00, 0.44)
+yaw_degrees = 50.2
+uniform_scale = 1.35
+
+[sub_resource type="Resource" id="p35"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(20, 29)
+local_offset = Vector3(0.29, 0.00, -0.43)
+yaw_degrees = 92.8
+uniform_scale = 0.58
+
+[sub_resource type="Resource" id="p36"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(17, 30)
+local_offset = Vector3(-0.15, 0.00, 0.08)
+yaw_degrees = -167.9
+uniform_scale = 1.11
+
+[sub_resource type="Resource" id="p37"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(18, 30)
+local_offset = Vector3(0.44, 0.00, 0.15)
+yaw_degrees = -20.8
+uniform_scale = 1.14
+
+[sub_resource type="Resource" id="p38"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(10, 31)
+local_offset = Vector3(-0.37, 0.00, 0.08)
+yaw_degrees = -103.4
+uniform_scale = 1.17
+
+[sub_resource type="Resource" id="p39"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(12, 32)
+local_offset = Vector3(-0.26, 0.00, -0.01)
+yaw_degrees = 58.9
+uniform_scale = 1.18
+
+[sub_resource type="Resource" id="p40"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(15, 34)
+local_offset = Vector3(0.26, 0.00, 0.25)
+yaw_degrees = -68.2
+uniform_scale = 1.08
+
+[sub_resource type="Resource" id="p41"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(11, 35)
+local_offset = Vector3(0.47, 0.00, -0.36)
+yaw_degrees = 64.1
+uniform_scale = 1.49
+
+[sub_resource type="Resource" id="p42"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(16, 35)
+local_offset = Vector3(-0.25, 0.00, -0.20)
+yaw_degrees = 137.1
+uniform_scale = 1.04
+
+[sub_resource type="Resource" id="p43"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(11, 36)
+local_offset = Vector3(-0.14, 0.00, 0.01)
+yaw_degrees = 108.6
+uniform_scale = 0.84
+
+[sub_resource type="Resource" id="p44"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(17, 36)
+local_offset = Vector3(-0.21, 0.00, 0.02)
+yaw_degrees = -94.1
+uniform_scale = 0.49
+
+[sub_resource type="Resource" id="p45"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(11, 37)
+local_offset = Vector3(0.19, 0.00, -0.04)
+yaw_degrees = 130.5
+uniform_scale = 0.79
+
+[sub_resource type="Resource" id="p46"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(10, 39)
+local_offset = Vector3(0.37, 0.00, -0.34)
+yaw_degrees = -10.1
+uniform_scale = 1.08
+
+[sub_resource type="Resource" id="p47"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(12, 39)
+local_offset = Vector3(0.20, 0.00, 0.52)
+yaw_degrees = -133.5
+uniform_scale = 0.67
+
+[sub_resource type="Resource" id="p48"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_b")
+cell = Vector2i(10, 40)
+local_offset = Vector3(0.43, 0.00, 0.05)
+yaw_degrees = -61.4
+uniform_scale = 1.19
+
+[sub_resource type="Resource" id="p49"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(16, 40)
+local_offset = Vector3(-0.32, 0.00, 0.30)
+yaw_degrees = -8.1
+uniform_scale = 0.48
+
+[sub_resource type="Resource" id="p50"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(17, 40)
+local_offset = Vector3(0.12, 0.00, 0.25)
+yaw_degrees = -18.9
+uniform_scale = 1.40
+
+[sub_resource type="Resource" id="p51"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(18, 40)
+local_offset = Vector3(-0.35, 0.00, 0.40)
+yaw_degrees = -50.6
+uniform_scale = 1.11
+
+[sub_resource type="Resource" id="p52"]
+script = ExtResource("placement")
+definition = ExtResource("cave_rock_a")
+cell = Vector2i(12, 41)
+local_offset = Vector3(0.09, 0.00, -0.19)
+yaw_degrees = 162.2
+uniform_scale = 0.62
+
+[sub_resource type="Resource" id="p53"]
+script = ExtResource("placement")
+definition = ExtResource("stalagmites")
+cell = Vector2i(13, 41)
+local_offset = Vector3(-0.38, 0.00, 0.43)
+yaw_degrees = -19.3
+uniform_scale = 1.26
+
+[sub_resource type="Resource" id="p54"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(15, 41)
+local_offset = Vector3(-0.36, 0.00, 0.24)
+yaw_degrees = 40.3
+uniform_scale = 1.21
+
+[sub_resource type="Resource" id="p55"]
+script = ExtResource("placement")
+definition = ExtResource("rail_straight")
+cell = Vector2i(14, 37)
+local_offset = Vector3(-0.20, 0.00, 0.00)
+yaw_degrees = 4.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p56"]
+script = ExtResource("placement")
+definition = ExtResource("rail_straight")
+cell = Vector2i(14, 36)
+local_offset = Vector3(0.00, 0.00, 0.00)
+yaw_degrees = 4.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p57"]
+script = ExtResource("placement")
+definition = ExtResource("rail_straight")
+cell = Vector2i(14, 35)
+local_offset = Vector3(0.02, 0.00, 0.00)
+yaw_degrees = 4.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p58"]
+script = ExtResource("placement")
+definition = ExtResource("rail_straight")
+cell = Vector2i(14, 34)
+local_offset = Vector3(-0.17, 0.00, 0.00)
+yaw_degrees = 4.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p59"]
+script = ExtResource("placement")
+definition = ExtResource("rail_straight")
+cell = Vector2i(14, 33)
+local_offset = Vector3(-0.38, 0.00, 0.00)
+yaw_degrees = 4.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p60"]
+script = ExtResource("placement")
+definition = ExtResource("rail_straight")
+cell = Vector2i(14, 32)
+local_offset = Vector3(-0.43, 0.00, 0.00)
+yaw_degrees = 4.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p61"]
+script = ExtResource("placement")
+definition = ExtResource("rail_straight")
+cell = Vector2i(14, 31)
+local_offset = Vector3(-0.27, 0.00, 0.00)
+yaw_degrees = 4.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p62"]
+script = ExtResource("placement")
+definition = ExtResource("mine_cart")
+cell = Vector2i(16, 38)
+local_offset = Vector3(-0.80, 0.00, -0.80)
+yaw_degrees = 30.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p63"]
+script = ExtResource("placement")
+definition = ExtResource("timber_support")
+cell = Vector2i(13, 34)
+local_offset = Vector3(0.80, 0.00, -0.80)
+yaw_degrees = 12.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p64"]
+script = ExtResource("placement")
+definition = ExtResource("timber_support")
+cell = Vector2i(15, 21)
+local_offset = Vector3(-0.80, 0.00, -0.80)
+yaw_degrees = -10.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p65"]
+script = ExtResource("placement")
+definition = ExtResource("timber_support")
+cell = Vector2i(15, 16)
+local_offset = Vector3(-0.20, 0.00, 0.80)
+yaw_degrees = 8.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p66"]
+script = ExtResource("placement")
+definition = ExtResource("torch_stand")
+cell = Vector2i(11, 37)
+local_offset = Vector3(0.40, 0.00, 0.00)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p67"]
+script = ExtResource("placement")
+definition = ExtResource("torch_stand")
+cell = Vector2i(17, 39)
+local_offset = Vector3(-0.20, 0.00, 0.40)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p68"]
+script = ExtResource("placement")
+definition = ExtResource("torch_stand")
+cell = Vector2i(12, 32)
+local_offset = Vector3(0.00, 0.00, -0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p69"]
+script = ExtResource("placement")
+definition = ExtResource("torch_stand")
+cell = Vector2i(16, 19)
+local_offset = Vector3(0.40, 0.00, -0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p70"]
+script = ExtResource("placement")
+definition = ExtResource("crate")
+cell = Vector2i(12, 40)
+local_offset = Vector3(-0.80, 0.00, -0.80)
+yaw_degrees = 20.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p71"]
+script = ExtResource("placement")
+definition = ExtResource("barrel")
+cell = Vector2i(12, 40)
+local_offset = Vector3(0.60, 0.00, 0.40)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p72"]
+script = ExtResource("placement")
+definition = ExtResource("plank_walkway")
+cell = Vector2i(14, 31)
+local_offset = Vector3(0.00, 0.00, 0.80)
+yaw_degrees = 5.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p73"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(8, 23)
+local_offset = Vector3(0.40, 0.00, 0.40)
+yaw_degrees = 132.1
+uniform_scale = 1.50
+
+[sub_resource type="Resource" id="p74"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(20, 22)
+local_offset = Vector3(-0.20, 0.00, 0.40)
+yaw_degrees = 8.3
+uniform_scale = 1.70
+
+[sub_resource type="Resource" id="p75"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(20, 29)
+local_offset = Vector3(0.60, 0.00, 0.80)
+yaw_degrees = 206.4
+uniform_scale = 1.30
+
+[sub_resource type="Resource" id="p76"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(9, 30)
+local_offset = Vector3(-0.80, 0.00, -0.40)
+yaw_degrees = 349.9
+uniform_scale = 1.20
+
+[sub_resource type="Resource" id="p77"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(14, 20)
+local_offset = Vector3(0.40, 0.00, 0.80)
+yaw_degrees = 285.2
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p78"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(11, 21)
+local_offset = Vector3(-0.80, 0.00, 0.40)
+yaw_degrees = 142.8
+uniform_scale = 0.80
+
+[sub_resource type="Resource" id="p79"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(18, 31)
+local_offset = Vector3(0.00, 0.00, -0.20)
+yaw_degrees = 1.9
+uniform_scale = 0.90
+
+[sub_resource type="Resource" id="p80"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(10, 28)
+local_offset = Vector3(-0.80, 0.00, -0.40)
+yaw_degrees = 66.1
+uniform_scale = 1.40
+
+[sub_resource type="Resource" id="p81"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(19, 24)
+local_offset = Vector3(-0.40, 0.00, 0.80)
+yaw_degrees = 237.5
+uniform_scale = 1.40
+
+[sub_resource type="Resource" id="p82"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(17, 31)
+local_offset = Vector3(-0.80, 0.00, 0.00)
+yaw_degrees = 310.7
+uniform_scale = 1.40
+
+[sub_resource type="Resource" id="p83"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(12, 22)
+local_offset = Vector3(-0.80, 0.00, 0.00)
+yaw_degrees = 130.5
+uniform_scale = 1.40
+
+[sub_resource type="Resource" id="p84"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_a")
+cell = Vector2i(4, 22)
+local_offset = Vector3(-0.20, 0.00, 0.80)
+yaw_degrees = 40.0
+uniform_scale = 0.90
+
+[sub_resource type="Resource" id="p85"]
+script = ExtResource("placement")
+definition = ExtResource("torch_stand")
+cell = Vector2i(7, 22)
+local_offset = Vector3(0.00, 0.00, 0.40)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p86"]
+script = ExtResource("placement")
+definition = ExtResource("sack_pile")
+cell = Vector2i(7, 26)
+local_offset = Vector3(-0.80, 0.00, -0.40)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p87"]
+script = ExtResource("placement")
+definition = ExtResource("stone_pillar")
+cell = Vector2i(10, 7)
+local_offset = Vector3(-0.80, 0.00, -0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p88"]
+script = ExtResource("placement")
+definition = ExtResource("stone_pillar")
+cell = Vector2i(10, 11)
+local_offset = Vector3(-0.80, 0.00, 0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p89"]
+script = ExtResource("placement")
+definition = ExtResource("stone_pillar")
+cell = Vector2i(18, 7)
+local_offset = Vector3(0.80, 0.00, -0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p90"]
+script = ExtResource("placement")
+definition = ExtResource("stone_pillar")
+cell = Vector2i(18, 11)
+local_offset = Vector3(0.80, 0.00, 0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p91"]
+script = ExtResource("placement")
+definition = ExtResource("broken_pillar")
+cell = Vector2i(10, 13)
+local_offset = Vector3(0.80, 0.00, 0.00)
+yaw_degrees = 30.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p92"]
+script = ExtResource("placement")
+definition = ExtResource("brazier")
+cell = Vector2i(12, 5)
+local_offset = Vector3(-0.80, 0.00, 0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p93"]
+script = ExtResource("placement")
+definition = ExtResource("brazier")
+cell = Vector2i(16, 5)
+local_offset = Vector3(0.80, 0.00, 0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p94"]
+script = ExtResource("placement")
+definition = ExtResource("brazier")
+cell = Vector2i(9, 9)
+local_offset = Vector3(0.40, 0.00, 0.00)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p95"]
+script = ExtResource("placement")
+definition = ExtResource("brazier")
+cell = Vector2i(19, 9)
+local_offset = Vector3(-0.40, 0.00, 0.00)
+yaw_degrees = 0.0
+uniform_scale = 1.00
+
+[sub_resource type="Resource" id="p96"]
+script = ExtResource("placement")
+definition = ExtResource("crystal_cluster_b")
+cell = Vector2i(20, 13)
+local_offset = Vector3(-0.80, 0.00, -0.80)
+yaw_degrees = 0.0
+uniform_scale = 1.50
+
+[resource]
+script = ExtResource("map")
+map_id = &"abandoned_mine"
+placements = Array[Resource]([SubResource("p0"), SubResource("p1"), SubResource("p2"), SubResource("p3"), SubResource("p4"), SubResource("p5"), SubResource("p6"), SubResource("p7"), SubResource("p8"), SubResource("p9"), SubResource("p10"), SubResource("p11"), SubResource("p12"), SubResource("p13"), SubResource("p14"), SubResource("p15"), SubResource("p16"), SubResource("p17"), SubResource("p18"), SubResource("p19"), SubResource("p20"), SubResource("p21"), SubResource("p22"), SubResource("p23"), SubResource("p24"), SubResource("p25"), SubResource("p26"), SubResource("p27"), SubResource("p28"), SubResource("p29"), SubResource("p30"), SubResource("p31"), SubResource("p32"), SubResource("p33"), SubResource("p34"), SubResource("p35"), SubResource("p36"), SubResource("p37"), SubResource("p38"), SubResource("p39"), SubResource("p40"), SubResource("p41"), SubResource("p42"), SubResource("p43"), SubResource("p44"), SubResource("p45"), SubResource("p46"), SubResource("p47"), SubResource("p48"), SubResource("p49"), SubResource("p50"), SubResource("p51"), SubResource("p52"), SubResource("p53"), SubResource("p54"), SubResource("p55"), SubResource("p56"), SubResource("p57"), SubResource("p58"), SubResource("p59"), SubResource("p60"), SubResource("p61"), SubResource("p62"), SubResource("p63"), SubResource("p64"), SubResource("p65"), SubResource("p66"), SubResource("p67"), SubResource("p68"), SubResource("p69"), SubResource("p70"), SubResource("p71"), SubResource("p72"), SubResource("p73"), SubResource("p74"), SubResource("p75"), SubResource("p76"), SubResource("p77"), SubResource("p78"), SubResource("p79"), SubResource("p80"), SubResource("p81"), SubResource("p82"), SubResource("p83"), SubResource("p84"), SubResource("p85"), SubResource("p86"), SubResource("p87"), SubResource("p88"), SubResource("p89"), SubResource("p90"), SubResource("p91"), SubResource("p92"), SubResource("p93"), SubResource("p94"), SubResource("p95"), SubResource("p96")])

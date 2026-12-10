@@ -97,6 +97,8 @@ if ! "$VENV/bin/python" -c "import bpy,sys; sys.exit(0 if bpy.app.version_string
   "$VENV/bin/pip" install -q --upgrade pip
   "$VENV/bin/pip" install -q "bpy==${BPY_VERSION}"
 fi
+# Pillow is used by tools/art/generate_terrain_textures.py (numpy ships with bpy).
+"$VENV/bin/python" -c "import PIL" 2>/dev/null || "$VENV/bin/pip" install -q pillow
 cat > "$CLOUD_BIN_DIR/blender" <<EOF2
 #!/usr/bin/env bash
 exec "$VENV/bin/python" "$SCRIPT_DIR/blender_cli.py" "\$@"

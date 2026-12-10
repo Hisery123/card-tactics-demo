@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/pebbles.tscn" id="1_k3d25"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_6hvn7"]
+
+[resource]
+script = ExtResource("2_6hvn7")
+prop_id = &"pebbles"
+scene = ExtResource("1_k3d25")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/pebbles.glb"
+tags = PackedStringArray("rock", "detail")
