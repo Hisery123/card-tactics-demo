@@ -39,15 +39,14 @@
 1. `forest_tree_prototype.tscn` 使用不存在的 `ConeMesh`，连带 `forest_battlefield_20x20` 场景报错。
 2. `scripts/terrain/terrain_edge_builder.gd:64` 解析错误，`terrain_kit_demo` 场景报错。
 3. `project.godot` 没有主场景，导出的游戏无法独立启动。
-4. `scripts/terrain/` 下 7 个 `.gd.uid` 未提交，导入后会出现未跟踪文件。
-5. 云端无 GPU：画面、截图、着色器效果尚无验证手段。
-6. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块。
+4. 云端无 GPU：画面、截图、着色器效果尚无验证手段。
+5. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块。
 
 因问题 1、2，`verify_env.sh` 的 `project_load_check` 步骤目前会失败，这是预期状态，修复后应全绿。
 
 ## 下一阶段任务
 
-1. 修复已知问题 1、2、4，让 `verify_env.sh` 全部通过。
+1. 修复已知问题 1、2，让 `verify_env.sh` 全部通过。
 2. 确定游戏入口流程并设置主场景（需要设计决定：主菜单 → 世界探索 → 战斗）。
 3. 决定视觉验证方案（例如软件渲染截图），否则美术与 UI 工作无法在云端验收。
 4. 按 `docs/PROJECT_DEVELOPMENT_GUIDELINES.md` 的资产规范，用 Blender 脚本建立角色与道具的可重复生产管线。

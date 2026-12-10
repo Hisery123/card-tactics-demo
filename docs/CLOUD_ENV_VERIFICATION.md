@@ -46,7 +46,7 @@ Blender 版本与仓库现有 GLB 的生成器（`Khronos glTF Blender I/O v5.2.
    `scenes/terrain/terrain_kit_demo.tscn` 运行时报 4 条错误。
 3. `project.godot` 未设置 `application/run/main_scene`，导出的游戏直接启动会报
    “no main scene defined”。官方导出模板不允许命令行指定场景，所以目前导出的包无法独立运行。
-4. `scripts/terrain/` 下 7 个脚本缺少已提交的 `.gd.uid` 文件，每次导入都会生成未跟踪文件（本次未提交）。
+4. `scripts/terrain/` 下 7 个脚本原先缺少 `.gd.uid` 文件，已由 Godot 4.7 导入时生成并随本分支提交。
 
 核心战斗与世界探索场景不受以上问题影响。
 
