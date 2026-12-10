@@ -4,7 +4,7 @@ Run with Blender, not regular Python:
     blender --background --python generate_terrain_kit.py
 
 Optional arguments after `--`:
-    --output D:\path\to\models
+    --output path/to/models   (default: <repo>/art/environments/terrain_kit/models)
     --size 2.0
     --thickness 0.12
     --resolution 8
@@ -19,7 +19,10 @@ import sys
 import bpy
 
 
-DEFAULT_OUTPUT = r"D:\card-tactics-prototype\art\environments\terrain_kit\models"
+# Resolved from this file's location so the script runs on any OS / checkout path.
+DEFAULT_OUTPUT = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "art", "environments", "terrain_kit", "models")
+)
 
 # Replace empty values with production texture paths when PBR sets are ready.
 # Concept images with baked lighting should not be connected directly here.

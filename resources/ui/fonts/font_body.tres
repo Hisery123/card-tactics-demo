@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://art/ui/fonts/noto_serif_sc_latin_semibold.woff2" id="1_3on48"]
+[ext_resource type="FontFile" path="res://art/ui/fonts/noto_serif_sc_semibold.woff2" id="2_mvtrj"]
+
+[resource]
+fallbacks = Array[Font]([ExtResource("2_mvtrj")])
+base_font = ExtResource("1_3on48")

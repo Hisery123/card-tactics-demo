@@ -15,8 +15,9 @@ radial_segments = 7
 albedo_color = Color(0.12, 0.3, 0.075, 1)
 roughness = 0.95
 
-[sub_resource type="ConeMesh" id="CrownMesh"]
+[sub_resource type="CylinderMesh" id="CrownMesh"]
 material = SubResource("CrownMaterial")
+top_radius = 0.0
 bottom_radius = 1.05
 height = 2.8
 radial_segments = 9

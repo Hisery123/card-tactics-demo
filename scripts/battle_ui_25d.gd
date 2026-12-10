@@ -2,6 +2,13 @@ class_name BattleUI25D
 extends CanvasLayer
 
 signal selected_combatant_changed(combatant: Node3D)
+## Emitted when the player dismisses the victory / defeat screen.
+signal result_acknowledged(player_victory: bool)
+
+const ENEMY_ENTRY_SCENE: PackedScene = preload("res://scenes/ui/battle/enemy_intent_entry.tscn")
+const HINT_IDLE := "点击卡牌进行规划　·　右键行动槽撤回"
+const HINT_TARGETING := "右键确认目标　·　Esc 取消"
+const HINT_RESOLVING := "行动结算中……"
 
 const MOVE_CARD: CardData = preload("res://cards/basic_move.tres")
 const ATTACK_CARD: CardData = preload("res://cards/basic_attack.tres")
@@ -20,16 +27,20 @@ const COCOON_CARD: CardData = preload("res://cards/cocoon.tres")
 @export var world_unit_interaction_path: NodePath = NodePath("../WorldUnitInteraction3D")
 @export var show_debug_hero_buttons: bool = false
 
-@onready var hand_manager: HandManager = $UIRoot/BottomBar/MainVBox/PlanningRow/HandContainer
-@onready var action_slots_manager: ActionSlotsManager = $UIRoot/BottomBar/MainVBox/PlanningRow/ActionSlotsArea
-@onready var status_label: Label = $UIRoot/BottomBar/MainVBox/InfoRow/StatusLabel
-@onready var start_button: Button = $UIRoot/BottomBar/MainVBox/InfoRow/StartButton
-@onready var enemy_health_label: Label = $UIRoot/BottomBar/MainVBox/InfoRow/EnemyHealthLabel
-@onready var player_health_label: Label = $UIRoot/BottomBar/MainVBox/InfoRow/PlayerHealthLabel
-@onready var enemy_plan_label: Label = $UIRoot/BottomBar/MainVBox/InfoRow/EnemyPlanLabel
-@onready var hero_1_button: Button = $UIRoot/BottomBar/MainVBox/InfoRow/Hero1Button
-@onready var hero_2_button: Button = $UIRoot/BottomBar/MainVBox/InfoRow/Hero2Button
-@onready var bottom_bar: Control = $UIRoot/BottomBar
+@onready var hand_manager: HandManager = %HandContainer
+@onready var action_slots_manager: ActionSlotsManager = %ActionSlotsArea
+@onready var status_label: Label = %StatusLabel
+@onready var start_button: Button = %StartButton
+@onready var hero_1_button: Button = %Hero1Button
+@onready var hero_2_button: Button = %Hero2Button
+@onready var bottom_bar: Control = %BottomBar
+@onready var phase_label: Label = %PhaseLabel
+@onready var round_label: Label = %RoundLabel
+@onready var hint_label: Label = %HintLabel
+@onready var plan_hint_label: Label = %PlanHintLabel
+@onready var enemy_panel: VBoxContainer = %EnemyPanel
+@onready var feedback_layer: BattleFeedbackLayer = %FeedbackLayer
+@onready var result_overlay: BattleResultOverlay = %ResultOverlay
 @onready var targeting_controller: TargetingController3D = get_node(targeting_controller_path)
 @onready var battle_manager: BattleManager25D = get_node(battle_manager_path)
 @onready var ghost_manager: PredictionGhostManager3D = get_node(ghost_manager_path)
@@ -39,6 +50,12 @@ var planning_controllers: Array[PlanningController3D] = []
 var selected_hero_index: int = 0
 var player_3d: Player25D
 var planning_controller: PlanningController3D
+## Extra line shown on the victory screen (e.g. loot); set by the encounter flow.
+var result_detail_text: String = ""
+var round_number: int = 1
+var _was_resolving: bool = false
+var _result_shown: bool = false
+var _status_tween: Tween
 
 
 func _ready() -> void:
@@ -50,7 +67,6 @@ func _ready() -> void:
 		var player := get_node(path) as Player25D
 		if player != null:
 			players.append(player)
-			player.health_changed.connect(_on_any_health_changed)
 	for path in planning_controller_paths:
 		var controller := get_node(path) as PlanningController3D
 		if controller != null:
@@ -59,10 +75,11 @@ func _ready() -> void:
 			controller.command_removed.connect(_on_command_removed.bind(controller))
 			controller.planning_cleared.connect(_on_planning_cleared.bind(controller))
 			controller.plan_validity_changed.connect(_on_plan_validity_changed)
-	for enemy in battle_manager.enemy_combatants:
-		enemy.health_changed.connect(_on_any_health_changed)
-	for ai in battle_manager.enemy_ai_controllers:
-		ai.plans_changed.connect(_update_enemy_plan_label)
+	_build_enemy_panel()
+	feedback_layer.bind_combatants(battle_manager.player_combatants)
+	feedback_layer.bind_combatants(battle_manager.enemy_combatants)
+	result_overlay.acknowledged.connect(_on_result_acknowledged)
+	visibility_changed.connect(_on_visibility_changed)
 
 	hand_manager.card_selected.connect(_on_card_selected)
 	targeting_controller.aim_state_changed.connect(_on_aim_state_changed)
@@ -76,8 +93,8 @@ func _ready() -> void:
 	hero_1_button.visible = show_debug_hero_buttons
 	hero_2_button.visible = show_debug_hero_buttons
 	_select_hero(0)
-	_update_health_labels()
-	_update_enemy_plan_label()
+	_refresh_phase_display()
+	_on_visibility_changed()
 
 
 func _select_hero(index: int) -> void:
@@ -97,7 +114,7 @@ func _select_hero(index: int) -> void:
 		world_interaction.set_selected_combatant(player_3d)
 	hero_1_button.disabled = index == 0
 	hero_2_button.disabled = index == 1
-	status_label.text = "当前：%s" % player_3d.combatant_label
+	_set_status("")
 	_update_cards_enabled()
 	_update_start_button()
 	selected_combatant_changed.emit(player_3d)
@@ -144,12 +161,13 @@ func _on_card_selected(_card_data: CardData) -> void:
 	if not rejection.is_empty():
 		hand_manager.clear_selection()
 		targeting_controller.cancel_targeting()
-		status_label.text = rejection
+		_set_status(rejection, true)
 		return
 	var command_index := planning_controller.get_beat_plan(0).get_command_count()
 	var origin := planning_controller.get_predicted_origin_before_command(0, command_index, player_3d)
 	targeting_controller.begin_targeting(card_data, player_3d, origin)
-	status_label.text = "%s 瞄准：%s" % [player_3d.combatant_label, card_data.display_name]
+	_set_status("%s　瞄准：%s" % [player_3d.combatant_label, card_data.display_name])
+	hint_label.text = HINT_TARGETING
 
 
 func _try_confirm_targeting(screen_position: Vector2) -> void:
@@ -168,6 +186,9 @@ func _on_aim_state_changed(state: Dictionary) -> void:
 
 func _on_targeting_cancelled() -> void:
 	hand_manager.clear_selection()
+	if not battle_manager.get_is_resolving():
+		hint_label.text = HINT_IDLE
+		_set_status("")
 
 
 func _on_command_planned(beat_index: int, command: CardCommand, source: PlanningController3D) -> void:
@@ -216,12 +237,11 @@ func _on_battle_state_changed() -> void:
 	hero_2_button.disabled = not enabled or selected_hero_index == 1 or players.size() < 2 or not _is_alive(players[1])
 	_update_cards_enabled()
 	_update_start_button()
-	_update_health_labels()
-	status_label.text = battle_manager.get_phase_text()
+	_refresh_phase_display()
 
 
 func _on_round_rejected(reason: String) -> void:
-	status_label.text = reason
+	_set_status(reason, true)
 	_update_start_button()
 
 
@@ -230,29 +250,10 @@ func _update_cards_enabled() -> void:
 
 
 func _update_start_button() -> void:
-	start_button.disabled = battle_manager.get_is_resolving() or battle_manager.get_is_battle_ended() or not battle_manager.are_player_plans_valid()
-
-
-func _on_any_health_changed(_current: int, _maximum: int) -> void:
-	_update_health_labels()
-
-
-func _update_health_labels() -> void:
-	var player_parts: PackedStringArray = []
-	for combatant in players:
-		player_parts.append("%s %d/%d" % [combatant.combatant_label, combatant.get_current_hp(), combatant.max_health])
-	player_health_label.text = " | ".join(player_parts)
-	var enemy_parts: PackedStringArray = []
-	for combatant in battle_manager.enemy_combatants:
-		enemy_parts.append("%s %d/%d" % [combatant.combatant_label, combatant.get_current_hp(), combatant.max_health])
-	enemy_health_label.text = " | ".join(enemy_parts)
-
-
-func _update_enemy_plan_label() -> void:
-	var parts: PackedStringArray = []
-	for ai in battle_manager.enemy_ai_controllers:
-		parts.append(ai.get_plan_summary())
-	enemy_plan_label.text = "  ".join(parts)
+	var busy := battle_manager.get_is_resolving() or battle_manager.get_is_battle_ended()
+	var invalid_reason := battle_manager.get_player_plans_invalid_reason()
+	start_button.disabled = busy or not invalid_reason.is_empty()
+	plan_hint_label.text = "" if busy else invalid_reason
 
 
 func _is_alive(combatant: Node) -> bool:
@@ -263,3 +264,101 @@ func _refresh_world_plan_highlights() -> void:
 	var world_interaction := get_node_or_null(world_unit_interaction_path) as WorldUnitInteraction3D
 	if world_interaction != null:
 		world_interaction.refresh_locked_targets()
+
+
+# ---------- 表现层：阶段提示、敌方面板、结算界面 ----------
+
+func _build_enemy_panel() -> void:
+	for child in enemy_panel.get_children():
+		if child is EnemyIntentEntry:
+			child.queue_free()
+	for enemy in battle_manager.enemy_combatants:
+		var controller: EnemyAIController3D = null
+		for ai in battle_manager.enemy_ai_controllers:
+			if ai.enemy == enemy:
+				controller = ai
+				break
+		var entry := ENEMY_ENTRY_SCENE.instantiate() as EnemyIntentEntry
+		enemy_panel.add_child(entry)
+		entry.bind(enemy, controller)
+
+
+func _refresh_phase_display() -> void:
+	var resolving := battle_manager.get_is_resolving()
+	if battle_manager.get_is_battle_ended():
+		phase_label.text = "战斗结束"
+		hint_label.text = ""
+		_set_status("")
+		_show_result()
+	elif resolving:
+		phase_label.text = "行动结算"
+		hint_label.text = HINT_RESOLVING
+		if not _was_resolving:
+			_set_status("")
+			feedback_layer.announce("行动结算", "双方同时行动", 0.6)
+	else:
+		phase_label.text = "规划阶段"
+		hint_label.text = HINT_IDLE
+		if _was_resolving:
+			round_number += 1
+			feedback_layer.announce("第 %d 回合" % round_number, "规划你的行动", 0.7)
+	round_label.text = "第 %d 回合" % round_number
+	_was_resolving = resolving
+
+
+func _set_status(message: String, warning: bool = false) -> void:
+	status_label.text = message
+	status_label.add_theme_color_override(&"font_color", UIPalette.DANGER if warning else UIPalette.PARCHMENT)
+	if _status_tween != null and _status_tween.is_valid():
+		_status_tween.kill()
+	status_label.modulate.a = 1.0
+	if warning and not message.is_empty():
+		var origin_x := status_label.position.x
+		_status_tween = create_tween()
+		for offset: float in [8.0, -8.0, 5.0, -5.0, 0.0]:
+			_status_tween.tween_property(status_label, "position:x", origin_x + offset, 0.04)
+		_status_tween.tween_interval(2.2)
+		_status_tween.tween_property(status_label, "modulate:a", 0.0, 0.5)
+
+
+func _on_visibility_changed() -> void:
+	if visible:
+		call_deferred(&"_announce_battle_start")
+
+
+func _announce_battle_start() -> void:
+	if not visible or not can_process() or battle_manager.get_is_battle_ended():
+		return
+	round_number = 1
+	_was_resolving = false
+	_result_shown = false
+	_refresh_phase_display()
+	feedback_layer.announce("战斗开始", "第 1 回合　·　规划你的行动", 1.0)
+
+
+func _show_result() -> void:
+	if _result_shown:
+		return
+	_result_shown = true
+	var players_alive := false
+	for combatant in battle_manager.player_combatants:
+		if _is_alive(combatant):
+			players_alive = true
+			break
+	var enemies_alive := false
+	for combatant in battle_manager.enemy_combatants:
+		if _is_alive(combatant):
+			enemies_alive = true
+			break
+	var is_draw := not players_alive and not enemies_alive
+	await get_tree().create_timer(0.8).timeout
+	result_overlay.show_result(players_alive, is_draw, result_detail_text if players_alive else "")
+
+
+func _on_result_acknowledged() -> void:
+	var player_victory := false
+	for combatant in battle_manager.player_combatants:
+		if _is_alive(combatant):
+			player_victory = true
+			break
+	result_acknowledged.emit(player_victory)

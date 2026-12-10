@@ -13,6 +13,8 @@ signal action_finished
 @export var stopping_distance: float = 0.1
 @export var team_id: int = COMBATANT_TEAMS.ENEMY
 @export var combatant_label: String = "Enemy"
+## HUD portrait or emblem. Presentation only.
+@export var portrait: Texture2D
 var current_health: int = 20
 var target_position: Vector3 = Vector3.ZERO
 var is_moving: bool = false
