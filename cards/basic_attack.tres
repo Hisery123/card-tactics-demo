@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bkgima7riuie8"]
 
-[ext_resource type="Script" uid="uid://ctf8k44xg1h5p" path="res://resources/card_data.gd" id="1_j1uqf"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_j1uqf"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_attack.svg" id="1_vwb6a"]
 
 [resource]
 script = ExtResource("1_j1uqf")
 card_id = "basic_attack"
 display_name = "普通攻击"
 description = "锁定一名敌人。在本行动拍内，只要目标进入攻击范围，就对其发动一次攻击。"
+icon = ExtResource("1_vwb6a")
 category = 1
 targeting_type = 2
 effect_type = 1

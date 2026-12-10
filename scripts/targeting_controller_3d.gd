@@ -70,8 +70,10 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
+			var was_targeting := is_targeting()
 			cancel_targeting()
-			get_viewport().set_input_as_handled()
+			if was_targeting:
+				get_viewport().set_input_as_handled()
 			return
 
 		if not debug_targeting_hotkeys:

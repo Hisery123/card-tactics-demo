@@ -13,6 +13,8 @@ signal died
 @export var max_health: int = 20
 @export var team_id: int = COMBATANT_TEAMS.PLAYER
 @export var combatant_label: String = "Hero"
+## HUD portrait or emblem. Presentation only.
+@export var portrait: Texture2D
 
 var target_position: Vector3 = Vector3.ZERO
 var is_moving: bool = false

@@ -1,9 +1,9 @@
 class_name UnitHealthBar3D
 extends Node3D
 
-const FRIENDLY_COLOR := Color(0.12, 0.78, 0.92, 1.0)
-const ENEMY_COLOR := Color(0.9, 0.18, 0.16, 1.0)
-const SELECTED_COLOR := Color(1.0, 0.88, 0.25, 1.0)
+const FRIENDLY_COLOR := UIPalette.HEALTH_ALLY
+const ENEMY_COLOR := UIPalette.HEALTH_ENEMY
+const SELECTED_COLOR := UIPalette.GOLD_BRIGHT
 
 @export var viewport_size: Vector2i = Vector2i(120, 40)
 @export var pixel_size: float = 0.0075
@@ -45,7 +45,8 @@ func _build_viewport_ui() -> void:
 
 	panel = PanelContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel_style.bg_color = Color(0.025, 0.035, 0.05, 0.9)
+	panel_style.bg_color = Color(UIPalette.INK, 0.85)
+	panel_style.set_content_margin_all(2)
 	panel_style.border_color = Color(0.15, 0.18, 0.22, 1.0)
 	panel_style.set_border_width_all(1)
 	panel_style.corner_radius_top_left = 2

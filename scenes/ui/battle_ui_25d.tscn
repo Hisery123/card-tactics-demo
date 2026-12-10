@@ -1,17 +1,22 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle_ui_25d.gd" id="1_ui_script"]
 [ext_resource type="Script" path="res://scripts/hand_manager.gd" id="2_hand_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/card_view.tscn" id="3_card_scene"]
-[ext_resource type="Script" path="res://resources/card_data.gd" id="4_card_data"]
-[ext_resource type="Resource" path="res://cards/basic_move.tres" id="5_move"]
-[ext_resource type="Resource" path="res://cards/basic_attack.tres" id="6_attack"]
-[ext_resource type="Resource" path="res://cards/ez_q.tres" id="7_ez_q"]
 [ext_resource type="Script" path="res://scripts/action_slots_manager.gd" id="8_slots_script"]
-[ext_resource type="Resource" path="res://cards/flash.tres" id="9_flash"]
 [ext_resource type="Script" path="res://scripts/quick_slot.gd" id="10_quick_slot"]
-[ext_resource type="Resource" path="res://cards/volley.tres" id="11_volley"]
-[ext_resource type="Resource" path="res://cards/cocoon.tres" id="12_cocoon"]
+[ext_resource type="Script" path="res://scripts/ui/battle/battle_feedback_layer.gd" id="11_feedback"]
+[ext_resource type="Script" path="res://scripts/ui/battle/battle_result_overlay.gd" id="12_result"]
+[ext_resource type="Theme" path="res://resources/ui/fantasy_theme.tres" id="13_theme"]
+
+[sub_resource type="Gradient" id="ShadeGradient"]
+colors = PackedColorArray(0.02, 0.02, 0.05, 0, 0.02, 0.02, 0.05, 0.8)
+
+[sub_resource type="GradientTexture2D" id="ShadeTexture"]
+gradient = SubResource("ShadeGradient")
+width = 8
+height = 64
+fill_to = Vector2(0, 1)
 
 [node name="BattleUI25D" type="CanvasLayer"]
 script = ExtResource("1_ui_script")
@@ -24,102 +29,328 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("13_theme")
 
-[node name="BottomBar" type="PanelContainer" parent="UIRoot"]
+[node name="BottomShade" type="TextureRect" parent="UIRoot"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = -260.0
-offset_right = -20.0
+offset_top = -190.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("ShadeTexture")
+expand_mode = 1
+
+[node name="PhasePlate" type="PanelContainer" parent="UIRoot"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 14.0
+offset_right = 130.0
+offset_bottom = 78.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="VBox" type="VBoxContainer" parent="UIRoot/PhasePlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="PhaseLabel" type="Label" parent="UIRoot/PhasePlate/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BannerLabel"
+text = "规划阶段"
+horizontal_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="UIRoot/PhasePlate/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TinyLabel"
+text = "第 1 回合"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="UIRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 90.0
+offset_right = 400.0
+offset_bottom = 120.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="EnemyPanel" type="VBoxContainer" parent="UIRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -328.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 300.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="UIRoot/EnemyPanel"]
+layout_mode = 2
+theme_type_variation = &"TinyLabel"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+text = "敌方单位　·　行动意图"
+horizontal_alignment = 2
+
+[node name="ActionSlotsArea" type="HBoxContainer" parent="UIRoot"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(310, 158)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -178.0
+offset_right = 334.0
 offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 1
+script = ExtResource("8_slots_script")
+slot_count = 1
+manager_minimum_size = Vector2(310, 158)
+managed_slot_minimum_size = Vector2(310, 158)
+use_order_cells = true
+
+[node name="QuickSlot" type="Control" parent="UIRoot"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("10_quick_slot")
+
+[node name="BottomBar" type="Control" parent="UIRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -410.0
+offset_top = -150.0
+offset_right = 410.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="MainVBox" type="VBoxContainer" parent="UIRoot/BottomBar"]
-layout_mode = 2
-theme_override_constants/separation = 8
+[node name="HandContainer" type="HBoxContainer" parent="UIRoot/BottomBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-
-[node name="InfoRow" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox"]
-layout_mode = 2
+theme_override_constants/separation = 0
 alignment = 1
-theme_override_constants/separation = 18
+script = ExtResource("2_hand_script")
+card_scene = ExtResource("3_card_scene")
+card_slot_size = Vector2(160, 150)
+card_base_offset = Vector2(-12, 10)
+
+[node name="CommandCluster" type="VBoxContainer" parent="UIRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -190.0
+offset_right = -24.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
 mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
 
-[node name="StatusLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+[node name="PlanHintLabel" type="Label" parent="UIRoot/CommandCluster"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "点击卡牌开始 3D 瞄准"
-horizontal_alignment = 1
+theme_type_variation = &"TinyLabel"
+theme_override_colors/font_color = Color(1, 0.72, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+autowrap_mode = 3
 
-[node name="Hero1Button" type="Button" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+[node name="HintLabel" type="Label" parent="UIRoot/CommandCluster"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TinyLabel"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+text = "点击卡牌进行规划"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="UIRoot/CommandCluster"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 62)
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+theme_type_variation = &"PrimaryButton"
+disabled = true
+text = "开始结算"
+
+[node name="Hero1Button" type="Button" parent="UIRoot"]
+unique_name_in_owner = true
 visible = false
-layout_mode = 2
+layout_mode = 0
+offset_left = 300.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 60.0
 text = "Hero 1"
 
-[node name="Hero2Button" type="Button" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+[node name="Hero2Button" type="Button" parent="UIRoot"]
+unique_name_in_owner = true
 visible = false
-layout_mode = 2
+layout_mode = 0
+offset_left = 410.0
+offset_top = 20.0
+offset_right = 510.0
+offset_bottom = 60.0
 text = "Hero 2"
 
-[node name="EnemyHealthLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
-visible = false
+[node name="FeedbackLayer" type="Control" parent="UIRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_feedback")
+
+[node name="AnnounceRoot" type="VBoxContainer" parent="UIRoot/FeedbackLayer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -210.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="AnnounceLabel" type="Label" parent="UIRoot/FeedbackLayer/AnnounceRoot"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "敌人 HP: 20 / 20"
+theme_type_variation = &"AnnounceLabel"
+text = "战斗开始"
 horizontal_alignment = 1
 
-[node name="PlayerHealthLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
-visible = false
+[node name="AnnounceSubLabel" type="Label" parent="UIRoot/FeedbackLayer/AnnounceRoot"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "玩家 HP: 20 / 20"
+theme_type_variation = &"HeaderLabel"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "规划你的行动"
 horizontal_alignment = 1
 
-[node name="EnemyPlanLabel" type="Label" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+[node name="ResultOverlay" type="Control" parent="UIRoot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_result")
+
+[node name="Dim" type="ColorRect" parent="UIRoot/ResultOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.01, 0.03, 0.62)
+
+[node name="Center" type="CenterContainer" parent="UIRoot/ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="UIRoot/ResultOverlay/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
-text = "Enemy计划｜未规划"
+theme_override_constants/separation = 14
+
+[node name="ResultTitle" type="Label" parent="UIRoot/ResultOverlay/Center/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "胜 利"
 horizontal_alignment = 1
 
-[node name="StartButton" type="Button" parent="UIRoot/BottomBar/MainVBox/InfoRow"]
+[node name="Separator" type="HSeparator" parent="UIRoot/ResultOverlay/Center/Content"]
 layout_mode = 2
-text = "开始结算"
-disabled = true
 
-[node name="PlanningRow" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox"]
+[node name="ResultSubtitle" type="Label" parent="UIRoot/ResultOverlay/Center/Content"]
+unique_name_in_owner = true
 layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 18
-mouse_filter = 2
+theme_type_variation = &"HeaderLabel"
+text = "敌人已被击溃"
+horizontal_alignment = 1
 
-[node name="ActionSlotsArea" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
-custom_minimum_size = Vector2(320, 175)
+[node name="ResultDetail" type="Label" parent="UIRoot/ResultOverlay/Center/Content"]
+unique_name_in_owner = true
 layout_mode = 2
-alignment = 1
-script = ExtResource("8_slots_script")
-mouse_filter = 2
-slot_count = 1
-manager_minimum_size = Vector2(320, 165)
-managed_slot_minimum_size = Vector2(320, 165)
-use_order_cells = true
+text = "战利品"
+horizontal_alignment = 1
 
-[node name="QuickSlot" type="Control" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
-visible = false
-custom_minimum_size = Vector2(0, 0)
+[node name="Spacer" type="Control" parent="UIRoot/ResultOverlay/Center/Content"]
+custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
-mouse_filter = 2
-script = ExtResource("10_quick_slot")
 
-[node name="HandContainer" type="HBoxContainer" parent="UIRoot/BottomBar/MainVBox/PlanningRow"]
-custom_minimum_size = Vector2(0, 190)
+[node name="ContinueButton" type="Button" parent="UIRoot/ResultOverlay/Center/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 62)
 layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 8
-script = ExtResource("2_hand_script")
-mouse_filter = 2
-card_scene = ExtResource("3_card_scene")
-starting_cards = Array[ExtResource("4_card_data")]([ExtResource("5_move"), ExtResource("6_attack"), ExtResource("7_ez_q"), ExtResource("9_flash"), ExtResource("11_volley"), ExtResource("12_cocoon")])
-card_slot_size = Vector2(145, 190)
-card_base_offset = Vector2(4, 5)
-card_display_scale = 0.78
+size_flags_horizontal = 4
+theme_type_variation = &"PrimaryButton"
+text = "继续"

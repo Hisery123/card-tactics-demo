@@ -1,5 +1,7 @@
 [gd_scene load_steps=20 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/menu/pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world/world_hud.tscn" id="world_hud"]
 [ext_resource type="Script" path="res://scripts/world/world_scene_3d.gd" id="1_world"]
 [ext_resource type="Resource" path="res://resources/world/test_mine_zone.tres" id="2_zone"]
 [ext_resource type="Script" path="res://scripts/world/party_avatar_3d.gd" id="3_party"]
@@ -53,6 +55,8 @@ size = Vector3(0.4, 3, 28)
 [node name="TestMineDungeon" type="Node3D"]
 script = ExtResource("1_world")
 zone_data = ExtResource("2_zone")
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 
@@ -166,55 +170,5 @@ mesh = SubResource("ExitMesh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExitPortal"]
 shape = SubResource("ExitShape")
 
-[node name="WorldHUD" type="CanvasLayer" parent="."]
+[node name="WorldHUD" parent="." instance=ExtResource("world_hud")]
 
-[node name="StatsLabel" type="Label" parent="WorldHUD"]
-offset_left = 20.0
-offset_top = 18.0
-offset_right = 700.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 22
-
-[node name="PromptLabel" type="Label" parent="WorldHUD"]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -240.0
-offset_top = -70.0
-offset_right = 240.0
-offset_bottom = -32.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "右键地面移动"
-horizontal_alignment = 1
-theme_override_font_sizes/font_size = 22
-
-[node name="MessageLabel" type="Label" parent="WorldHUD"]
-offset_left = 20.0
-offset_top = 52.0
-offset_right = 500.0
-offset_bottom = 82.0
-
-[node name="ShopPanel" type="PanelContainer" parent="WorldHUD"]
-visible = false
-
-[node name="VBox" type="VBoxContainer" parent="WorldHUD/ShopPanel"]
-
-[node name="ResultLabel" type="Label" parent="WorldHUD/ShopPanel/VBox"]
-
-[node name="BuyButton" type="Button" parent="WorldHUD/ShopPanel/VBox"]
-
-[node name="CloseButton" type="Button" parent="WorldHUD/ShopPanel/VBox"]
-
-[node name="WaypointPanel" type="PanelContainer" parent="WorldHUD"]
-visible = false
-
-[node name="VBox" type="VBoxContainer" parent="WorldHUD/WaypointPanel"]
-
-[node name="WaypointAButton" type="Button" parent="WorldHUD/WaypointPanel/VBox"]
-
-[node name="WaypointBButton" type="Button" parent="WorldHUD/WaypointPanel/VBox"]
-
-[node name="CloseButton" type="Button" parent="WorldHUD/WaypointPanel/VBox"]

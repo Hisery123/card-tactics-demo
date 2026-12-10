@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1")
 zone_id = &"world_vertical_slice"
-display_name = "Test Wilderness"
+display_name = "迷雾荒野"

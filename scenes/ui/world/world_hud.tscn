@@ -1,0 +1,350 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/world/world_hud.gd" id="1"]
+[ext_resource type="Theme" path="res://resources/ui/fantasy_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/res_gold.svg" id="gold"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/res_ore.svg" id="ore"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/res_supply.svg" id="supply"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/ui_mouse_right.svg" id="mouse"]
+
+[node name="WorldHUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+
+[node name="ZonePlate" type="PanelContainer" parent="Root"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 14.0
+offset_right = 130.0
+offset_bottom = 78.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="VBox" type="VBoxContainer" parent="Root/ZonePlate"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="ZoneLabel" type="Label" parent="Root/ZonePlate/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BannerLabel"
+text = "区域"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="Root/ZonePlate/VBox"]
+layout_mode = 2
+theme_type_variation = &"TinyLabel"
+text = "当前区域"
+horizontal_alignment = 1
+
+[node name="ResourceBar" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 62.0
+grow_horizontal = 0
+theme_type_variation = &"HudPill"
+
+[node name="HBox" type="HBoxContainer" parent="Root/ResourceBar"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Gold" type="HBoxContainer" parent="Root/ResourceBar/HBox"]
+layout_mode = 2
+tooltip_text = "金币"
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Root/ResourceBar/HBox/Gold"]
+modulate = Color(0.91, 0.78, 0.47, 1)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldLabel" type="Label" parent="Root/ResourceBar/HBox/Gold"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "0"
+
+[node name="Ore" type="HBoxContainer" parent="Root/ResourceBar/HBox"]
+layout_mode = 2
+tooltip_text = "矿石"
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Root/ResourceBar/HBox/Ore"]
+modulate = Color(0.91, 0.78, 0.47, 1)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("ore")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OreLabel" type="Label" parent="Root/ResourceBar/HBox/Ore"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "0"
+
+[node name="Supply" type="HBoxContainer" parent="Root/ResourceBar/HBox"]
+layout_mode = 2
+tooltip_text = "补给"
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Root/ResourceBar/HBox/Supply"]
+modulate = Color(0.91, 0.78, 0.47, 1)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("supply")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SupplyLabel" type="Label" parent="Root/ResourceBar/HBox/Supply"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "0"
+
+[node name="MenuHint" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -44.0
+offset_right = -22.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HintLabel"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+text = "Esc　菜单"
+horizontal_alignment = 2
+
+[node name="PromptAnchor" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PromptPill" type="PanelContainer" parent="Root/PromptAnchor"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudPill"
+
+[node name="HBox" type="HBoxContainer" parent="Root/PromptAnchor/PromptPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="MouseIcon" type="TextureRect" parent="Root/PromptAnchor/PromptPill/HBox"]
+modulate = Color(0.91, 0.78, 0.47, 1)
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("mouse")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PromptLabel" type="Label" parent="Root/PromptAnchor/PromptPill/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "右键点击地面移动"
+
+[node name="ToastContainer" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 96.0
+offset_right = 300.0
+offset_bottom = 320.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ModalDim" type="ColorRect" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="ModalCenter" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShopPanel" type="PanelContainer" parent="Root/ModalCenter"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/ModalCenter/ShopPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Root/ModalCenter/ShopPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "补给商店"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Root/ModalCenter/ShopPanel/VBox"]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="Root/ModalCenter/ShopPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "旅途漫长，行商为冒险者备好了口粮与药剂。"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ItemRow" type="PanelContainer" parent="Root/ModalCenter/ShopPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"HudPlate"
+
+[node name="HBox" type="HBoxContainer" parent="Root/ModalCenter/ShopPanel/VBox/ItemRow"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ItemIcon" type="TextureRect" parent="Root/ModalCenter/ShopPanel/VBox/ItemRow/HBox"]
+modulate = Color(0.91, 0.78, 0.47, 1)
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+texture = ExtResource("supply")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemName" type="Label" parent="Root/ModalCenter/ShopPanel/VBox/ItemRow/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "补给包 ×1"
+
+[node name="PriceIcon" type="TextureRect" parent="Root/ModalCenter/ShopPanel/VBox/ItemRow/HBox"]
+modulate = Color(0.91, 0.78, 0.47, 1)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("gold")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShopPriceLabel" type="Label" parent="Root/ModalCenter/ShopPanel/VBox/ItemRow/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.68, 1)
+text = "10"
+
+[node name="ShopResultLabel" type="Label" parent="Root/ModalCenter/ShopPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/ModalCenter/ShopPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ShopBuyButton" type="Button" parent="Root/ModalCenter/ShopPanel/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "购买"
+
+[node name="ShopCloseButton" type="Button" parent="Root/ModalCenter/ShopPanel/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "离开"
+
+[node name="WaypointPanel" type="PanelContainer" parent="Root/ModalCenter"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/ModalCenter/WaypointPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Root/ModalCenter/WaypointPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "传送网络"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Root/ModalCenter/WaypointPanel/VBox"]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="Root/ModalCenter/WaypointPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "选择一处已激活的传送点。"
+horizontal_alignment = 1
+
+[node name="WaypointList" type="VBoxContainer" parent="Root/ModalCenter/WaypointPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Separator2" type="HSeparator" parent="Root/ModalCenter/WaypointPanel/VBox"]
+layout_mode = 2
+
+[node name="WaypointCloseButton" type="Button" parent="Root/ModalCenter/WaypointPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "关闭"

@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1")
 zone_id = &"dungeon_test_mine"
-display_name = "Test Mine"
+display_name = "废弃矿洞"

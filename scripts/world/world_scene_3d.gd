@@ -17,16 +17,7 @@ enum GameMode { EXPLORATION, COMBAT }
 @onready var party_avatar: PartyAvatar3D = get_node(party_avatar_path)
 @onready var camera: Camera3D = get_node(camera_path)
 @onready var camera_rig: Node3D = get_node(camera_rig_path)
-@onready var prompt_label: Label = $WorldHUD/PromptLabel
-@onready var stats_label: Label = $WorldHUD/StatsLabel
-@onready var message_label: Label = $WorldHUD/MessageLabel
-@onready var shop_panel: Control = $WorldHUD/ShopPanel
-@onready var shop_result_label: Label = $WorldHUD/ShopPanel/VBox/ResultLabel
-@onready var waypoint_panel: Control = $WorldHUD/WaypointPanel
-@onready var waypoint_buttons: Array[Button] = [
-	$WorldHUD/WaypointPanel/VBox/WaypointAButton,
-	$WorldHUD/WaypointPanel/VBox/WaypointBButton,
-]
+@onready var hud: WorldHUD = $WorldHUD
 
 var hovered_interactable: Interactable3D
 var active_shop: Shop3D
@@ -50,11 +41,9 @@ func _ready() -> void:
 			node.waypoint_menu_requested.connect(_open_waypoint_menu)
 			node.waypoint_activated.connect(_on_waypoint_activated)
 	WorldState.state_changed.connect(_update_hud)
-	$WorldHUD/ShopPanel/VBox/BuyButton.pressed.connect(_buy_shop_service)
-	$WorldHUD/ShopPanel/VBox/CloseButton.pressed.connect(_close_panels)
-	$WorldHUD/WaypointPanel/VBox/CloseButton.pressed.connect(_close_panels)
-	for index in range(waypoint_buttons.size()):
-		waypoint_buttons[index].pressed.connect(_teleport_to_waypoint.bind(index))
+	hud.shop_buy_requested.connect(_buy_shop_service)
+	hud.waypoint_selected.connect(_teleport_to_waypoint)
+	hud.panels_closed.connect(_on_hud_panels_closed)
 	camera_offset = camera_rig.global_position - party_avatar.global_position
 	_spawn_party()
 	_update_hud()
@@ -74,7 +63,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed):
 		return
-	if shop_panel.visible or waypoint_panel.visible:
+	if hud.is_panel_open():
 		return
 	var interaction_hit := _raycast(event.position, interactable_mask)
 	var interactable := interaction_hit.get("collider") as Interactable3D
@@ -103,9 +92,9 @@ func _set_hovered(interactable: Interactable3D) -> void:
 	hovered_interactable = interactable
 	if is_instance_valid(hovered_interactable):
 		hovered_interactable.set_highlighted(true)
-		prompt_label.text = "%s｜右键互动" % hovered_interactable.get_interaction_prompt()
+		hud.set_prompt(hovered_interactable.get_interaction_prompt(), true)
 	else:
-		prompt_label.text = "右键地面移动"
+		hud.set_prompt("", false)
 
 
 func set_game_mode(mode: GameMode) -> void:
@@ -115,7 +104,7 @@ func set_game_mode(mode: GameMode) -> void:
 	if mode == GameMode.COMBAT:
 		_set_hovered(null)
 		_close_panels()
-	$WorldHUD.visible = mode == GameMode.EXPLORATION
+	hud.visible = mode == GameMode.EXPLORATION
 	game_mode_changed.emit(game_mode)
 
 
@@ -136,8 +125,7 @@ func _spawn_party() -> void:
 
 func _open_shop(shop: Shop3D) -> void:
 	active_shop = shop
-	shop_result_label.text = "恢复补给：%d Gold" % shop.service_price
-	shop_panel.visible = true
+	hud.open_shop(shop.service_price)
 
 
 func _buy_shop_service() -> void:
@@ -145,27 +133,25 @@ func _buy_shop_service() -> void:
 		return
 	if WorldState.spend_gold(active_shop.service_price):
 		WorldState.add_resource(&"debug_supply", 1)
-		shop_result_label.text = "购买成功"
+		hud.set_shop_result("购买成功", true)
 	else:
-		shop_result_label.text = "金币不足"
+		hud.set_shop_result("金币不足", false)
 
 
 func _open_waypoint_menu(waypoint: Waypoint3D) -> void:
 	active_waypoint = waypoint
-	for index in range(waypoint_buttons.size()):
-		var button := waypoint_buttons[index]
-		if index >= waypoints.size():
-			button.visible = false
-			continue
-		var target := waypoints[index]
-		button.visible = true
-		button.text = target.interaction_name
-		button.disabled = target == active_waypoint or not WorldState.has_flag(WorldState.activated_waypoints, target.waypoint_id)
-	waypoint_panel.visible = true
+	var entries: Array[Dictionary] = []
+	for target in waypoints:
+		entries.append({
+			"name": target.interaction_name,
+			"enabled": WorldState.has_flag(WorldState.activated_waypoints, target.waypoint_id),
+			"current": target == active_waypoint,
+		})
+	hud.open_waypoints(entries)
 
 
 func _on_waypoint_activated(waypoint: Waypoint3D) -> void:
-	message_label.text = "%s 已激活" % waypoint.interaction_name
+	hud.show_toast("%s 已激活" % waypoint.interaction_name, UIPalette.GOLD_BRIGHT)
 
 
 func _teleport_to_waypoint(index: int) -> void:
@@ -180,18 +166,19 @@ func _teleport_to_waypoint(index: int) -> void:
 
 
 func _close_panels() -> void:
-	shop_panel.visible = false
-	waypoint_panel.visible = false
+	hud.close_panels()
+	_on_hud_panels_closed()
+
+
+func _on_hud_panels_closed() -> void:
 	active_shop = null
 	active_waypoint = null
 
 
 func _update_hud() -> void:
-	var zone_name := zone_data.display_name if zone_data != null else str(WorldState.current_zone_id)
-	stats_label.text = "Gold: %d   Ore: %d   Supply: %d   Zone: %s" % [
+	hud.set_zone_name(zone_data.display_name if zone_data != null else str(WorldState.current_zone_id))
+	hud.set_resources(
 		WorldState.gold,
 		int(WorldState.resources.get(&"ore", 0)),
-		int(WorldState.resources.get(&"debug_supply", 0)),
-		zone_name,
-	]
-	message_label.text = "Session状态仅保存在内存中"
+		int(WorldState.resources.get(&"debug_supply", 0))
+	)

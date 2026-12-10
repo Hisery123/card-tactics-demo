@@ -44,6 +44,7 @@ func _on_start_pressed() -> void:
 	if _transitioning:
 		return
 	_transitioning = true
+	WorldState.reset()
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tween := create_tween()
 	tween.tween_property(fade, "color:a", 1.0, fade_duration)

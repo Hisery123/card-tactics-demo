@@ -9,12 +9,12 @@ const OUT_THEME := "res://resources/ui/fantasy_theme.tres"
 const OUT_FONT_BODY := "res://resources/ui/fonts/font_body.tres"
 const OUT_FONT_DISPLAY := "res://resources/ui/fonts/font_display.tres"
 
-const GOLD := Color("e8c877")
-const GOLD_BRIGHT := Color("ffe9ad")
-const GOLD_DIM := Color("8a6d3b")
-const PARCHMENT := Color("e9dcc0")
-const INK := Color(0.035, 0.04, 0.075)
-const DISABLED := Color(0.55, 0.52, 0.47, 0.6)
+const GOLD := UIPalette.GOLD
+const GOLD_BRIGHT := UIPalette.GOLD_BRIGHT
+const GOLD_DIM := UIPalette.GOLD_DIM
+const PARCHMENT := UIPalette.PARCHMENT
+const INK := UIPalette.INK
+const DISABLED := UIPalette.DISABLED
 
 
 func _initialize() -> void:
@@ -111,6 +111,81 @@ func _initialize() -> void:
 	separator.color = Color(GOLD_DIM, 0.8)
 	separator.thickness = 1
 	theme.set_stylebox("separator", "HSeparator", separator)
+
+	# ---- In-game HUD ------------------------------------------------------
+	theme.set_type_variation("SmallLabel", "Label")
+	theme.set_font_size("font_size", "SmallLabel", 16)
+	theme.set_type_variation("TinyLabel", "Label")
+	theme.set_font_size("font_size", "TinyLabel", 13)
+	theme.set_color("font_color", "TinyLabel", Color(PARCHMENT, 0.8))
+	theme.set_type_variation("BannerLabel", "Label")
+	theme.set_font_size("font_size", "BannerLabel", 26)
+	theme.set_color("font_color", "BannerLabel", GOLD)
+	theme.set_type_variation("AnnounceLabel", "Label")
+	theme.set_font("font", "AnnounceLabel", display)
+	theme.set_font_size("font_size", "AnnounceLabel", 72)
+	theme.set_color("font_color", "AnnounceLabel", GOLD_BRIGHT)
+	theme.set_color("font_outline_color", "AnnounceLabel", Color(0.1, 0.06, 0.02, 0.95))
+	theme.set_constant("outline_size", "AnnounceLabel", 12)
+	theme.set_constant("shadow_offset_y", "AnnounceLabel", 5)
+	theme.set_constant("shadow_outline_size", "AnnounceLabel", 20)
+	theme.set_color("font_shadow_color", "AnnounceLabel", Color(0, 0, 0, 0.7))
+
+	# Compact translucent HUD plate (party frames, resource bar, prompts).
+	var plate := _box(Color(INK, 0.80), Color(GOLD_DIM, 0.9), 1, 0, 6)
+	plate.set_content_margin_all(10)
+	plate.shadow_color = Color(0, 0, 0, 0.45)
+	plate.shadow_size = 8
+	theme.set_type_variation("HudPlate", "PanelContainer")
+	theme.set_stylebox("panel", "HudPlate", plate)
+	var plate_selected := plate.duplicate() as StyleBoxFlat
+	plate_selected.bg_color = Color(0.16, 0.12, 0.05, 0.92)
+	plate_selected.border_color = GOLD_BRIGHT
+	plate_selected.set_border_width_all(2)
+	plate_selected.shadow_color = Color(GOLD, 0.35)
+	plate_selected.shadow_size = 12
+	theme.set_type_variation("HudPlateSelected", "PanelContainer")
+	theme.set_stylebox("panel", "HudPlateSelected", plate_selected)
+	var pill := _box(Color(INK, 0.78), Color(GOLD_DIM, 0.8), 1, 0, 22)
+	pill.content_margin_left = 22
+	pill.content_margin_right = 22
+	pill.content_margin_top = 8
+	pill.content_margin_bottom = 8
+	theme.set_type_variation("HudPill", "PanelContainer")
+	theme.set_stylebox("panel", "HudPill", pill)
+
+	# Health bars. Fill colour is overridden per team by the widgets.
+	var bar_background := StyleBoxFlat.new()
+	bar_background.bg_color = Color(0.02, 0.02, 0.04, 0.95)
+	bar_background.border_color = Color(GOLD_DIM, 0.9)
+	bar_background.set_border_width_all(1)
+	bar_background.set_corner_radius_all(3)
+	var bar_fill := StyleBoxFlat.new()
+	bar_fill.bg_color = UIPalette.HEALTH_ALLY
+	bar_fill.set_corner_radius_all(2)
+	bar_fill.set_border_width_all(1)
+	bar_fill.border_color = Color(0, 0, 0, 0)
+	theme.set_stylebox("background", "ProgressBar", bar_background)
+	theme.set_stylebox("fill", "ProgressBar", bar_fill)
+	theme.set_font_size("font_size", "ProgressBar", 13)
+
+	# Large call-to-action (resolve round, continue).
+	theme.set_type_variation("PrimaryButton", "Button")
+	theme.set_stylebox("normal", "PrimaryButton", _box(Color(0.42, 0.29, 0.08, 0.95), GOLD, 2, 0, 8))
+	theme.set_stylebox("hover", "PrimaryButton", _box(Color(0.60, 0.42, 0.12, 1.0), GOLD_BRIGHT, 2, 18, 8))
+	theme.set_stylebox("pressed", "PrimaryButton", _box(Color(0.30, 0.20, 0.05, 1.0), GOLD, 2, 0, 8))
+	theme.set_stylebox("disabled", "PrimaryButton", _box(Color(INK, 0.7), Color(GOLD_DIM, 0.45), 1, 0, 8))
+	theme.set_stylebox("focus", "PrimaryButton", StyleBoxEmpty.new())
+	theme.set_font_size("font_size", "PrimaryButton", 28)
+	theme.set_color("font_color", "PrimaryButton", GOLD_BRIGHT)
+	theme.set_color("font_hover_color", "PrimaryButton", Color.WHITE)
+	theme.set_color("font_disabled_color", "PrimaryButton", DISABLED)
+
+	var tooltip := _box(Color(INK, 0.97), GOLD_DIM, 1, 0, 4)
+	tooltip.set_content_margin_all(10)
+	theme.set_stylebox("panel", "TooltipPanel", tooltip)
+	theme.set_color("font_color", "TooltipLabel", PARCHMENT)
+	theme.set_font_size("font_size", "TooltipLabel", 16)
 
 	_save(theme, OUT_THEME)
 	print("build_fantasy_theme: wrote ", OUT_THEME)

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://byjce44rkua5k"]
 
-[ext_resource type="Script" uid="uid://ctf8k44xg1h5p" path="res://resources/card_data.gd" id="1_ww087"]
-[ext_resource type="Texture2D" uid="uid://b2g3ia5377psb" path="res://icon.svg" id="1_yt3wo"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_ww087"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="1_yt3wo"]
 
 [resource]
 script = ExtResource("1_ww087")
 card_id = "basic_move"
 display_name = "基础移动"
-description = "向指定位置移动，最多移动260像素。"
+description = "移动到指定位置，最远 260 距离。"
 icon = ExtResource("1_yt3wo")
 category = 0
 targeting_type = 1

@@ -25,11 +25,12 @@ step core_scene_world   run_scene res://scenes/world/world_vertical_slice.tscn
 step blender_smoke_glb  blender --background --python tools/blender/smoke/generate_smoke_asset.py
 step godot_import_glb   godot --headless --import
 step smoke_asset_check  godot --headless --script res://tools/cloud/check_smoke_asset.gd
+step ui_flow_check      godot --headless --script res://tools/cloud/check_ui_flow.gd
 step project_load_check godot --headless --script res://tools/cloud/check_project.gd
 if [ "${1:-}" = "--with-export" ]; then
   step export_linux     bash tools/cloud/export_game.sh linux
   step export_windows   bash tools/cloud/export_game.sh windows
   step packed_scene_run bash -c 'cd /tmp && out="$(timeout 180 godot --headless --main-pack "$OLDPWD/build/linux/card_tactics.pck" --quit-after 120 2>&1)"; echo "$out"; ! grep -q ERROR <<<"$out"'
 fi
-grep -h "^check_" "$LOG_DIR"/smoke_asset_check.log "$LOG_DIR"/project_load_check.log 2>/dev/null
+grep -h "^check_" "$LOG_DIR"/smoke_asset_check.log "$LOG_DIR"/ui_flow_check.log "$LOG_DIR"/project_load_check.log 2>/dev/null
 exit $failed
