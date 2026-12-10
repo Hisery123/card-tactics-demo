@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# End-to-end verification of the cloud toolchain against this repository.
+# Usage: bash tools/cloud/verify_env.sh [--with-export]
+# Exits non-zero if any step fails; prints a PASS/FAIL line per step.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+LOG_DIR="tmp_cloud_verify/logs"; mkdir -p "$LOG_DIR"
+failed=0
+
+step() { # name command...
+  local name="$1"; shift
+  if "$@" >"$LOG_DIR/$name.log" 2>&1; then echo "PASS  $name"
+  else echo "FAIL  $name  (see $LOG_DIR/$name.log)"; failed=1; fi
+}
+run_scene() { # scene must run 120 frames with no engine/script errors
+  local out; out="$(timeout 180 godot --headless --quit-after 120 "$1" 2>&1)" || { echo "$out"; return 1; }
+  echo "$out"; ! grep -q "ERROR" <<<"$out"
+}
+
+step tool_versions      bash -c 'godot --version && blender --version'
+step godot_import       godot --headless --import
+step core_scene_battle  run_scene res://scenes/battlefield_25d.tscn
+step core_scene_world   run_scene res://scenes/world/world_vertical_slice.tscn
+step blender_smoke_glb  blender --background --python tools/blender/smoke/generate_smoke_asset.py
+step godot_import_glb   godot --headless --import
+step smoke_asset_check  godot --headless --script res://tools/cloud/check_smoke_asset.gd
+step project_load_check godot --headless --script res://tools/cloud/check_project.gd
+if [ "${1:-}" = "--with-export" ]; then
+  step export_linux     bash tools/cloud/export_game.sh linux
+  step export_windows   bash tools/cloud/export_game.sh windows
+  step packed_scene_run bash -c 'cd /tmp && out="$(timeout 180 godot --headless --main-pack "$OLDPWD/build/linux/card_tactics.pck" --quit-after 120 res://scenes/battlefield_25d.tscn 2>&1)"; echo "$out"; ! grep -q ERROR <<<"$out"'
+fi
+grep -h "^check_" "$LOG_DIR"/smoke_asset_check.log "$LOG_DIR"/project_load_check.log 2>/dev/null
+exit $failed
