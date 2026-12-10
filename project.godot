@@ -11,12 +11,15 @@ config_version=5
 [application]
 
 config/name="CardTacticsPrototype"
+config/version="0.1.0"
+run/main_scene="res://scenes/ui/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 WorldState="*res://scripts/world/world_state.gd"
+GameSettings="*res://scripts/core/game_settings.gd"
 
 [display]
 

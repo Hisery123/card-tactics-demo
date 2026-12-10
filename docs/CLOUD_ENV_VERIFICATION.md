@@ -60,3 +60,13 @@ Blender 版本与仓库现有 GLB 的生成器（`Khronos glTF Blender I/O v5.2.
 - **平台**：Windows 包只验证了能产出，未验证能运行。未配置 macOS / 移动端 / Web 导出。
 - **云端环境启动脚本**：已保存到名为 `card-tactics-prototype` 的云端环境，但尚未在全新会话中实际跑过；
   且需本分支合并到默认分支后才会生效（脚本位于仓库内）。
+
+## 5. 第二阶段补充（主菜单阶段）
+
+- 第 3 节的问题 1、2、3 已修复；另外修复了 `terrain_material_set_prototype.tres` 中 `layers`
+  数组类型写成了材质集脚本自身、导致地形材质层加载不进来的问题。
+- `verify_env.sh --with-export` 现在 12 步全部通过，全项目加载检查 0 失败、0 条错误输出。
+- **软件渲染可用**：容器自带 Xvfb 与 Mesa llvmpipe（OpenGL 4.5），`bash tools/cloud/screenshot.sh <场景> <输出.png>`
+  可得到 1600×900 的真实画面，单张约 8 秒。已实际截取主菜单、设置面板、世界探索场景。
+  仅适合抽查静态画面：没有 GPU，帧率和性能数据没有参考价值，动态效果仍需人工验收。
+- 未验证：Windows 包在真实 Windows 上的运行情况；全屏切换与垂直同步在真实显示器上的表现。

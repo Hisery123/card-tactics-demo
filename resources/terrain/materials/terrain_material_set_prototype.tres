@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="TerrainMaterialSet" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="TerrainMaterialSet" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/terrain/terrain_material_set.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_material_layer.gd" id="6"]
 [ext_resource type="Shader" path="res://shaders/terrain/terrain_pbr_blend.gdshader" id="2"]
 [ext_resource type="Resource" path="res://resources/terrain/materials/layer_grass_prototype.tres" id="3"]
 [ext_resource type="Resource" path="res://resources/terrain/materials/layer_dirt_prototype.tres" id="4"]
@@ -9,6 +10,6 @@
 [resource]
 script = ExtResource("1")
 blend_shader = ExtResource("2")
-layers = Array[ExtResource("1")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])
+layers = Array[ExtResource("6")]([ExtResource("3"), ExtResource("4"), ExtResource("5")])
 blend_sharpness = 1.15
 ao_light_affect = 0.35

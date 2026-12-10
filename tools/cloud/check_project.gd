@@ -18,6 +18,8 @@ func _run() -> void:
 	var counts := {"gd": 0, "tres": 0, "tscn": 0}
 	for path in paths:
 		var extension := path.get_extension()
+		if OS.has_environment("CHECK_VERBOSE"):
+			print("loading ", path)
 		var resource: Resource = ResourceLoader.load(path)
 		if resource == null:
 			failures.append(path)

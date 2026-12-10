@@ -104,5 +104,13 @@ EOF2
 chmod +x "$CLOUD_BIN_DIR/blender"
 log "blender: $("$CLOUD_BIN_DIR/blender" --version)"
 
+# ------------------------------------- software rendering (screenshots, optional)
+if ! command -v xvfb-run >/dev/null && command -v apt-get >/dev/null; then
+  SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
+  $SUDO apt-get update -qq || true
+  DEBIAN_FRONTEND=noninteractive $SUDO apt-get install -y -qq --no-install-recommends \
+    xvfb libgl1-mesa-dri >/dev/null || log "WARNING: could not install xvfb/mesa; screenshots unavailable"
+fi
+
 case ":$PATH:" in *":$CLOUD_BIN_DIR:"*) ;; *) log "NOTE: add $CLOUD_BIN_DIR to PATH";; esac
 log "done"
