@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/battle/enemy_intent_entry.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/battle/unit_status_row.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/unit_melee.svg" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="EmblemFrame"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.3, 0.08, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.28, 0.24, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="EnemyIntentEntry" type="PanelContainer"]
+custom_minimum_size = Vector2(300, 62)
+theme_type_variation = &"HudPlate"
+script = ExtResource("1")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EmblemFrame" type="PanelContainer" parent="HBox"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("EmblemFrame")
+
+[node name="Emblem" type="TextureRect" parent="HBox/EmblemFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="HBox/VBox"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="HBox/VBox/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SmallLabel"
+text = "Enemy"
+clip_text = true
+
+[node name="StatusRow" type="HBoxContainer" parent="HBox/VBox/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+script = ExtResource("2")
+
+[node name="HealthBar" type="ProgressBar" parent="HBox/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="HBox/VBox/HealthBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TinyLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 4
+text = "20 / 20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntentRow" type="HBoxContainer" parent="HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+alignment = 1

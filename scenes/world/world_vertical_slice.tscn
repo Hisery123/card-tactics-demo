@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dwvhe7vsrg6ay"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/menu/pause_menu.tscn" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/world/world_hud.tscn" id="world_hud"]
 [ext_resource type="Script" uid="uid://0yabp0v2xyct" path="res://scripts/world/world_scene_3d.gd" id="1_world"]
 [ext_resource type="Resource" path="res://resources/world/world_vertical_slice_zone.tres" id="2_zone"]
 [ext_resource type="Script" uid="uid://cg0263otryv44" path="res://scripts/world/party_avatar_3d.gd" id="3_party"]
@@ -85,6 +87,8 @@ size = Vector3(3.2, 2.8, 0.8)
 script = ExtResource("1_world")
 zone_data = ExtResource("2_zone")
 waypoint_paths = Array[NodePath]([NodePath("WaypointA"), NodePath("WaypointB")])
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 
 [node name="TerrainFeatures" type="Node3D" parent="." unique_id=1195423692]
 
@@ -197,7 +201,7 @@ mesh = SubResource("WorldEnemyMesh")
 [node name="Label3D" type="Label3D" parent="WorldEnemies/WorldMelee" unique_id=562990525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 billboard = 1
-text = "Melee"
+text = "裂牙掠夺者"
 
 [node name="WorldRanged" type="Node3D" parent="WorldEnemies" unique_id=297885520 groups=["world_enemy"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.2, 0.7)
@@ -213,7 +217,7 @@ mesh = SubResource("WorldEnemyMesh")
 [node name="Label3D" type="Label3D" parent="WorldEnemies/WorldRanged" unique_id=1144256894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 billboard = 1
-text = "Ranged"
+text = "灰羽射手"
 
 [node name="WorldController" type="Node3D" parent="WorldEnemies" unique_id=784750099 groups=["world_enemy"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2, 0.4)
@@ -229,7 +233,7 @@ mesh = SubResource("WorldEnemyMesh")
 [node name="Label3D" type="Label3D" parent="WorldEnemies/WorldController" unique_id=2018811712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 billboard = 1
-text = "Controller"
+text = "织网术士"
 
 [node name="WildernessEncounter" type="Area3D" parent="." unique_id=1771743211 groups=["world_encounter"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.5)
@@ -284,7 +288,7 @@ collision_mask = 0
 script = ExtResource("8_entrance")
 dungeon_id = &"dungeon_test_mine"
 destination_scene = "res://scenes/world/dungeons/test_mine_dungeon.tscn"
-interaction_name = "测试矿洞入口"
+interaction_name = "废弃矿洞入口"
 stable_id = &"dungeon_test_mine"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonEntrance" unique_id=375483840]
@@ -299,105 +303,7 @@ shape = SubResource("EntranceShape")
 script = ExtResource("10_combat_controller")
 combat_session_scene = ExtResource("11_combat_session")
 
-[node name="WorldHUD" type="CanvasLayer" parent="." unique_id=1454067547]
-
-[node name="StatsLabel" type="Label" parent="WorldHUD" unique_id=1481766696]
-offset_left = 20.0
-offset_top = 18.0
-offset_right = 700.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 22
-
-[node name="PromptLabel" type="Label" parent="WorldHUD" unique_id=307059419]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -240.0
-offset_top = -70.0
-offset_right = 240.0
-offset_bottom = -32.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 22
-text = "右键地面移动"
-horizontal_alignment = 1
-
-[node name="MessageLabel" type="Label" parent="WorldHUD" unique_id=1976956935]
-offset_left = 20.0
-offset_top = 52.0
-offset_right = 500.0
-offset_bottom = 82.0
-
-[node name="ShopPanel" type="PanelContainer" parent="WorldHUD" unique_id=1173739359]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -100.0
-offset_right = 170.0
-offset_bottom = 100.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="WorldHUD/ShopPanel" unique_id=1141956390]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="WorldHUD/ShopPanel/VBox" unique_id=2001802379]
-layout_mode = 2
-text = "补给商店"
-horizontal_alignment = 1
-
-[node name="ResultLabel" type="Label" parent="WorldHUD/ShopPanel/VBox" unique_id=472751730]
-layout_mode = 2
-text = "恢复补给：10 Gold"
-horizontal_alignment = 1
-
-[node name="BuyButton" type="Button" parent="WorldHUD/ShopPanel/VBox" unique_id=1710282926]
-layout_mode = 2
-text = "购买 Debug Supply"
-
-[node name="CloseButton" type="Button" parent="WorldHUD/ShopPanel/VBox" unique_id=1455678587]
-layout_mode = 2
-text = "关闭"
-
-[node name="WaypointPanel" type="PanelContainer" parent="WorldHUD" unique_id=1243628670]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -110.0
-offset_right = 170.0
-offset_bottom = 110.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="WorldHUD/WaypointPanel" unique_id=2124370085]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="WorldHUD/WaypointPanel/VBox" unique_id=411000070]
-layout_mode = 2
-text = "已激活传送点"
-horizontal_alignment = 1
-
-[node name="WaypointAButton" type="Button" parent="WorldHUD/WaypointPanel/VBox" unique_id=1730153242]
-layout_mode = 2
-text = "传送点 A"
-
-[node name="WaypointBButton" type="Button" parent="WorldHUD/WaypointPanel/VBox" unique_id=259771682]
-layout_mode = 2
-text = "传送点 B"
-
-[node name="CloseButton" type="Button" parent="WorldHUD/WaypointPanel/VBox" unique_id=1359797492]
-layout_mode = 2
-text = "关闭"
+[node name="WorldHUD" parent="." instance=ExtResource("world_hud")]
 
 [node name="TallGrass3D" parent="." unique_id=1404444799 instance=ExtResource("13_07xni")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)

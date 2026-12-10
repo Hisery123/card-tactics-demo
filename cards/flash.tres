@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="CardData" format=3]
 
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_flash.svg" id="1_s0oxp"]
 [ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://icon.svg" id="2_icon"]
 
 [resource]
 script = ExtResource("1_script")
 card_id = "flash"
 display_name = "闪现"
-description = "瞬间移动到目标位置，最多移动200像素距离。"
-icon = ExtResource("2_icon")
+description = "瞬间闪现到目标位置，最远 200 距离。"
+icon = ExtResource("1_s0oxp")
 category = 0
 targeting_type = 1
 effect_type = 6

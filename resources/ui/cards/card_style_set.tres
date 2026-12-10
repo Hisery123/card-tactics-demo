@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="CardStyleSet" load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/cards/card_style_set.gd" id="set"]
+[ext_resource type="Script" path="res://scripts/ui/cards/card_frame_style.gd" id="style"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="card_arcane_shot"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_attack.svg" id="card_attack"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="card_cocoon"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_flash.svg" id="card_flash"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="card_move"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_shield.svg" id="card_shield"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_skill.svg" id="card_skill"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_volley.svg" id="card_volley"]
+
+[sub_resource type="Resource" id="move"]
+script = ExtResource("style")
+archetype_id = &"move"
+display_name = "移动"
+accent = Color(0.384, 0.706, 0.416, 1)
+art_inner = Color(0.184, 0.420, 0.235, 1)
+art_outer = Color(0.047, 0.102, 0.078, 1)
+default_icon = ExtResource("card_move")
+
+[sub_resource type="Resource" id="blink"]
+script = ExtResource("style")
+archetype_id = &"blink"
+display_name = "位移"
+accent = Color(0.373, 0.769, 0.839, 1)
+art_inner = Color(0.141, 0.373, 0.471, 1)
+art_outer = Color(0.039, 0.086, 0.125, 1)
+default_icon = ExtResource("card_flash")
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("style")
+archetype_id = &"attack"
+display_name = "攻击"
+accent = Color(0.824, 0.349, 0.290, 1)
+art_inner = Color(0.478, 0.165, 0.141, 1)
+art_outer = Color(0.110, 0.047, 0.055, 1)
+default_icon = ExtResource("card_attack")
+
+[sub_resource type="Resource" id="projectile"]
+script = ExtResource("style")
+archetype_id = &"projectile"
+display_name = "射击"
+accent = Color(0.435, 0.561, 0.878, 1)
+art_inner = Color(0.176, 0.247, 0.541, 1)
+art_outer = Color(0.047, 0.063, 0.149, 1)
+default_icon = ExtResource("card_arcane_shot")
+
+[sub_resource type="Resource" id="area"]
+script = ExtResource("style")
+archetype_id = &"area"
+display_name = "范围"
+accent = Color(0.878, 0.604, 0.271, 1)
+art_inner = Color(0.514, 0.322, 0.110, 1)
+art_outer = Color(0.118, 0.071, 0.031, 1)
+default_icon = ExtResource("card_volley")
+
+[sub_resource type="Resource" id="control"]
+script = ExtResource("style")
+archetype_id = &"control"
+display_name = "控制"
+accent = Color(0.651, 0.471, 0.863, 1)
+art_inner = Color(0.310, 0.184, 0.525, 1)
+art_outer = Color(0.078, 0.047, 0.141, 1)
+default_icon = ExtResource("card_cocoon")
+
+[sub_resource type="Resource" id="defense"]
+script = ExtResource("style")
+archetype_id = &"defense"
+display_name = "防御"
+accent = Color(0.624, 0.698, 0.784, 1)
+art_inner = Color(0.271, 0.337, 0.420, 1)
+art_outer = Color(0.055, 0.078, 0.110, 1)
+default_icon = ExtResource("card_shield")
+
+[sub_resource type="Resource" id="support"]
+script = ExtResource("style")
+archetype_id = &"support"
+display_name = "治疗"
+accent = Color(0.498, 0.851, 0.627, 1)
+art_inner = Color(0.173, 0.451, 0.314, 1)
+art_outer = Color(0.039, 0.102, 0.078, 1)
+default_icon = ExtResource("card_skill")
+
+[sub_resource type="Resource" id="skill"]
+script = ExtResource("style")
+archetype_id = &"skill"
+display_name = "技能"
+accent = Color(0.788, 0.690, 0.416, 1)
+art_inner = Color(0.420, 0.353, 0.165, 1)
+art_outer = Color(0.094, 0.078, 0.039, 1)
+default_icon = ExtResource("card_skill")
+
+[resource]
+script = ExtResource("set")
+styles = Array[ExtResource("style")]([SubResource("move"), SubResource("blink"), SubResource("attack"), SubResource("projectile"), SubResource("area"), SubResource("control"), SubResource("defense"), SubResource("support"), SubResource("skill")])
+fallback = SubResource("skill")

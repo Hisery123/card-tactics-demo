@@ -17,6 +17,24 @@ var next_spawn_id: StringName = &""
 var return_context_stack: Array[Dictionary] = []
 
 
+## Restores the fresh-session state. Called when a new game starts.
+func reset() -> void:
+	current_zone_id = &""
+	gold = 0
+	resources = {"ore": 0, "debug_supply": 0}
+	opened_chests = {}
+	harvested_resource_nodes = {}
+	activated_waypoints = {}
+	cleared_encounters = {}
+	cleared_dungeons = {}
+	pending_encounter_id = &""
+	return_scene_path = ""
+	return_spawn_id = &""
+	next_spawn_id = &""
+	return_context_stack = []
+	state_changed.emit()
+
+
 func add_gold(amount: int) -> void:
 	gold = maxi(gold + amount, 0)
 	state_changed.emit()

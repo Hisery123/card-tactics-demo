@@ -19,4 +19,4 @@ mesh = SubResource("Mesh")
 [node name="Label3D" type="Label3D" parent="."]
 position = Vector3(0, 1.6, 0)
 billboard = 1
-text = "Ranged"
+text = "灰羽射手"

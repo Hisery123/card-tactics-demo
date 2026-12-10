@@ -30,6 +30,9 @@ func start_combat(encounter: Encounter3D) -> void:
 	if active_encounter != null or encounter == null or combat_session == null:
 		return
 	active_encounter = encounter
+	var battle_ui := combat_session.get_node_or_null("BattleUI25D") as BattleUI25D
+	if battle_ui != null:
+		battle_ui.result_detail_text = "战利品　　金币 +%d　　矿石 +%d" % [encounter.reward_gold, encounter.reward_ore]
 	world_scene.set_game_mode(WorldScene3D.GameMode.COMBAT)
 	party_avatar.set_exploration_enabled(false)
 	world_camera.current = false
@@ -52,7 +55,7 @@ func _prepare_combat_session() -> void:
 
 
 func _remove_sandbox_environment(session: Node3D) -> void:
-	for child_name in [&"Ground", &"DirectionalLight3D", &"BattleReturnAdapter25D"]:
+	for child_name in [&"Ground", &"DirectionalLight3D", &"BattleReturnAdapter25D", &"PauseMenu"]:
 		var child := session.get_node_or_null(NodePath(child_name))
 		if child != null:
 			child.free()
@@ -105,6 +108,9 @@ func _on_battle_state_changed() -> void:
 		if is_instance_valid(combatant) and combatant.is_alive():
 			player_victory = true
 			break
+	var battle_ui := combat_session.get_node_or_null("BattleUI25D")
+	if battle_ui != null and battle_ui.has_signal(&"result_acknowledged"):
+		await battle_ui.result_acknowledged
 	call_deferred(&"_finish_combat", player_victory)
 
 

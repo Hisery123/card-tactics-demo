@@ -15,6 +15,9 @@ func _on_battle_state_changed() -> void:
 	if return_started or WorldState.pending_encounter_id.is_empty() or not battle_manager.get_is_battle_ended():
 		return
 	return_started = true
+	var battle_ui := get_node_or_null("../BattleUI25D")
+	if battle_ui != null and battle_ui.has_signal(&"result_acknowledged"):
+		await battle_ui.result_acknowledged
 	var player_victory := false
 	for combatant in battle_manager.player_combatants:
 		if is_instance_valid(combatant) and combatant.is_alive():

@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="CardData" format=3]
 
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_volley.svg" id="1_b8rf0"]
 [ext_resource type="Script" path="res://resources/card_data.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/projectile_3d.tscn" id="2_projectile"]
 
@@ -8,7 +9,7 @@ script = ExtResource("1_script")
 card_id = "volley"
 display_name = "万箭齐发"
 description = "向指定方向呈扇形发射5支箭；同一目标最多受到一次伤害。"
-category = 2
+icon = ExtResource("1_b8rf0")
 targeting_type = 3
 effect_type = 2
 action_timing = 1
