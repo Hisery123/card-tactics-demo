@@ -2,7 +2,7 @@
 class_name TerrainEdgeBuilder
 extends Node3D
 
-const DIRECTIONS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
 @export var terrain_map: TerrainMapData
 @export var edge_profile: TerrainEdgeProfile
