@@ -13,6 +13,11 @@ var pending_interactable: Interactable3D
 var exploration_enabled: bool = true
 var saved_collision_layer: int
 var saved_collision_mask: int
+# Straight-line movement has no path finding: give up when an obstacle holds
+# the party in place, instead of running on the spot forever.
+var _stuck_time: float = 0.0
+var _last_position: Vector3
+var _step_distance: float = 0.0
 
 
 func _ready() -> void:
@@ -26,6 +31,8 @@ func move_to(world_position: Vector3, interact_after_arrival: Interactable3D = n
 	target_position = Vector3(world_position.x, global_position.y, world_position.z)
 	pending_interactable = interact_after_arrival
 	is_moving = true
+	_stuck_time = 0.0
+	_last_position = global_position
 
 
 func stop_movement() -> void:
@@ -58,6 +65,16 @@ func _physics_process(delta: float) -> void:
 	var speed := minf(move_speed, maxf(distance - arrival_distance, 0.0) / safe_delta)
 	velocity = offset.normalized() * speed
 	move_and_slide()
+	var moved := global_position.distance_to(_last_position)
+	_last_position = global_position
+	_step_distance += moved
+	if _step_distance > 1.9:
+		_step_distance = 0.0
+		AudioManager.play_sfx(&"footstep", -6.0, 0.15)
+	_stuck_time = _stuck_time + delta if moved < speed * delta * 0.15 else 0.0
+	if _stuck_time > 0.45:
+		_finish_movement()
+		return
 	if global_position.distance_to(target_position) <= arrival_distance:
 		_finish_movement()
 
@@ -69,4 +86,7 @@ func _finish_movement() -> void:
 	pending_interactable = null
 	movement_finished.emit()
 	if is_instance_valid(interactable) and interactable.is_available():
+		if global_position.distance_to(interactable.global_position) > interaction_distance + 2.5:
+			return          # blocked on the way; do not interact from afar
+		AudioManager.play_sfx(interactable.interact_sfx)
 		interactable.interact(self)

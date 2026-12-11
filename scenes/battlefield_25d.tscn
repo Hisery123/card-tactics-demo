@@ -1,5 +1,6 @@
 [gd_scene load_steps=40 format=3]
 
+[ext_resource type="Script" path="res://scripts/audio/combat_audio_director.gd" id="audio_director"]
 [ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="v_hero_bard"]
 [ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="v_hero_mage"]
 [ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_melee_visual_3d.tscn" id="v_enemy_melee"]
@@ -351,3 +352,6 @@ script = ExtResource("31_vfx")
 
 [node name="CombatAnimationDirector" type="Node" parent="."]
 script = ExtResource("animation_director")
+
+[node name="CombatAudioDirector" type="Node" parent="."]
+script = ExtResource("audio_director")

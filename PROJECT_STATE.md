@@ -1,7 +1,7 @@
 # PROJECT_STATE
 
 > 给新会话的交接文档。开始工作前先读 `AGENTS.md` 与 `docs/PROJECT_DEVELOPMENT_GUIDELINES.md`。
-> 最后更新：2026-12-11（角色模型与动画系统阶段，v0.5.0）
+> 最后更新：2026-12-11（音频、完整流程与体验完善，v0.6.0；第一轮完整化开发结束）
 > 资产来源、许可证与精修建议见根目录 `ASSET_REGISTRY.md`。
 > **正式仓库：`Hisery123/card-tactics-demo`。** 旧仓库 `card-tactics-prototype` 只作历史来源，不再修改。
 
@@ -27,6 +27,7 @@
 | UI 全流程截图（主要界面 9 张） | `bash tools/cloud/screenshot_ui_flow.sh <输出目录>` |
 | UI 流程自动检查（无头） | `godot --headless --script res://tools/cloud/check_ui_flow.gd` |
 | VFX 回归测试（新仓库自带） | `godot --headless --script res://tools/vfx_regression.gd` |
+| 重新生成全部音频 | `~/.local/share/card-tactics-tools/blender-venv/bin/python tools/audio/generate_audio.py` |
 | 角色动画检查（无头，27 项） | `godot --headless --script res://tools/cloud/check_character_animation.gd` |
 | 重新绑定敌人并生成全部角色动作 | `blender --background --python tools/blender/characters/build_character_animations.py` |
 | 重新生成角色装备（12 件） | `blender --background --python tools/blender/characters/build_character_gear.py` |
@@ -159,12 +160,45 @@ Attack / Cast / Hit 播完后自动回到 Idle / Run / Walk。
 - `verify_env.sh --with-export` 14 步全过，其中包括新仓库自带的 `tools/vfx_regression.gd`（18 项全过，与合并前基准一致）。
 - 软件渲染截图确认：主菜单、探索 HUD、原地战斗（敌人模型正常显示）、森林战场（地面、道具、UI 均正常）。
 
-## 当前游戏流程
+## 当前游戏流程（完整 Demo，预计 10–20 分钟）
 
-主菜单 →「开始游戏」（重置 `WorldState`）→ 世界探索 `scenes/world/world_vertical_slice.tscn`
-→ 走进遭遇区，原地进入战斗（`WorldCombatController` 激活内嵌的 `battlefield_25d` 会话）
-→ 规划 → 结算 → …… → 胜利 / 败北界面 → 点「继续」回到探索。任何游戏场景按 Esc 打开暂停菜单
-（继续 / 设置 / 返回主菜单 / 退出）。
+1. **主菜单** →「开始游戏」（重置进度）。
+2. **商人营地**（迷雾荒野南端）：弹出探索指引；左侧显示主线目标。激活营地传送石，可在补给摊购物。
+3. **林间道路**：西侧岔路有宝箱，继续向北进入森林空地 → **第一场遭遇战**（首次战斗弹出战斗指引）。
+4. 东侧岔路是**矿石采集场**（3 处矿脉）。
+5. 继续向北 → 矿场前的空地 → **第二场遭遇战**（矿场守卫）。
+6. **矿场**：传送石、废弃矿洞入口。
+7. **废弃矿洞**：入口矿道（1 处矿脉）→ 水晶洞窟 → **最终战斗** → 西侧凹室宝箱、洞窟矿脉 → 地牢大厅。
+8. 击败洞窟敌人后，北端出口变为「完成试玩」→ **通关界面**（用时、金币、矿石、宝箱与矿脉收集数）→ 重新开始 / 返回主菜单 / 退出。
+
+任何游戏场景按 Esc 打开暂停菜单：继续 / 设置 / 重新开始 / 返回主菜单 / 退出。战斗失败后遭遇战重置，可再次挑战。
+
+### 流程相关的结构
+
+- 主线目标：`resources/world/flow/demo_objectives.tres`（`DemoObjectiveList` / `DemoObjective`），每个目标只读取 `WorldState` 里已有的进度集合，
+  改流程只需改这张表。HUD 上的 `ObjectiveTracker` 负责显示。
+- 新手提示：`scenes/ui/tutorial_hint.tscn`（`TutorialHint`），每局只显示一次，记录在 `WorldState.story_flags`。
+- `WorldState` 新增 `story_flags`（提示已读、到访区域、通关）和 `play_time_seconds`。
+- 通关：`DungeonExit3D` 的 `completion_encounter_id` / `completion_scene`；通关界面 `scenes/ui/menu/demo_complete.tscn`。
+- 三场战斗使用同样的三名敌人和同样的数值；最终战斗没有单独加强（未改动战斗数值）。
+- `WorldCombatController` 现在每场战斗后都重建战斗会话（此前只在失败后重建），因此同一张地图可以有多场遭遇战；
+  **效果是每场战斗开始时英雄满血**，这与失败重来、跨场景进入时原本的表现一致。
+
+## 音频系统
+
+- 自动加载 `AudioManager`（`scripts/audio/audio_manager.gd`）：音乐与环境音各一条循环轨并带淡入淡出，音效用播放器池；
+  所有按钮自动带点击音，卡牌自动带选择音。
+- 总线：Music、SFX、Ambience（并入 SFX），定义在 `default_bus_layout.tres`；设置里有主音量、音乐音量、音效音量。
+- `SceneAudio`（各场景里的节点）决定该场景的音乐与环境音，并在进入 / 离开战斗时切换战斗音乐。
+- `CombatAudioDirector`（挂在 `battlefield_25d.tscn`）只监听战斗已有的信号播放攻击、射击、施法、命中、受击、死亡、胜负音效。
+- 交互音效：`Interactable3D.interact_sfx`，由队伍到达并互动时播放。
+- 全部音频由脚本合成，见 `ASSET_REGISTRY.md` 第 4 节。
+
+## 体验优化（本阶段）
+
+- **树木遮挡**：`OcclusionFader` 把挡在镜头与队伍之间的高大道具（树、岩石、帐篷、水晶等）变为半透明。
+- **移动**：队伍直线移动、没有寻路。新增卡住检测（被障碍挡住约 0.5 秒后停下，不再原地奔跑）；被挡在远处时不会隔空互动。
+- **战斗空地**：两处森林遭遇战和矿洞遭遇战的场地内不摆放装饰道具，保证视野、技能范围与移动路径清晰。
 
 ## UI 架构（后续 UI 均应沿用）
 
@@ -223,23 +257,23 @@ Attack / Cast / Hit 播完后自动回到 Idle / Run / Walk。
 - `WorldState.reset()`：新方法，开始新游戏时调用。
 - 战斗结束后不再立即切回探索，而是先显示结算界面。
 
-## 已知问题与待定事项
+## 已知问题与待定事项（供人工试玩时重点检查）
 
-1. 游戏标题、单位名、区域名仍是占位名。
-2. 新动作是脚本写的关键姿势动画：没有手指、没有武器轨迹，攻击对所有单位都是右手挥击（弓手不会拉弓，法师用法杖挥击 / 双手前推施法）。
-3. 敌人蒙皮权重是按距离自动算的，肩部、髋部和披挂物在大动作下会有拉伸；装备是刚体，斗篷不会飘动，倒地时会穿插。
-4. 两名英雄仍是同一张脸和同一套衣服，靠帽子、斗篷、武器和色调区分；装备是低多边形顶点色风格，和写实贴图的角色本体有风格差。
-5. 死亡单位的尸体会留在战场上直到战斗会话结束；受击动画在单位移动中也会播放（会有短暂滑步）。
-6. 环境方面的遗留问题不变：模型面数偏低、崖壁阶梯状、地表混合有方块感、固定镜头下东南侧高树可能遮挡、无水面。
-7. 每张地图只有一场原地遭遇战（同一场景放第二场需要先定规则）。
-8. 资产许可证：bard、敌人、灌木、岩石等“用户提供”的资产来源未核实，见 `ASSET_REGISTRY.md`。
-9. 游戏内尚无音频。旧 2D 战斗场景未维护。单位头顶血条里的名字很小。
-10. 云端只能看静态画面和录制的低帧率视频；动作手感、帧率需要在真实 Windows 上验收。
-11. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块；`prepare_forest_vertical_slice_assets.py` 依赖本地源模型，云端无法运行。
+1. **音频未经人耳验收**：全部是代码合成，只做了数值检查。音乐性、音量平衡、循环是否自然都需要试听。
+2. **战斗难度未经试玩验证**：三场战斗敌人相同，每场英雄满血。是否过难、过易、最终战是否需要加强，需要试玩后决定。
+3. **没有寻路**：队伍直线移动，被树或岩石挡住会停下，需要玩家绕行；密林区域内行走会频繁被树干挡住。
+4. **性能未实测**：场景约 900 个道具节点、没有 LOD 与合批，云端没有 GPU 无法测帧率。
+5. 动作是脚本关键帧动画，攻击不分职业；敌人蒙皮自动计算；装备是刚体（详见 `ASSET_REGISTRY.md`）。
+6. 环境：模型面数偏低、崖壁阶梯状、地表混合有方块感、无水面。
+7. 游戏标题、单位名、区域名仍是占位名；没有存档（关闭游戏即丢失进度）；没有商人 NPC 形象。
+8. 资产许可证：bard、敌人、灌木、岩石等“用户提供”的资产来源未核实。
+9. 旧 2D 战斗场景未维护。单位头顶血条里的名字很小。
+10. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块；`prepare_forest_vertical_slice_assets.py` 依赖本地源模型，云端无法运行。
 
 ## 下一阶段任务
 
-1. 根据用户对 v0.5.0 的验收意见，定向修改或替换模型与动作（优先：敌人蒙皮、攻击 / 施法动作、英雄 2 的专属外观）。
-2. 职业化动作：弓手拉弓、法师持杖施法等按单位区分的 Attack / Cast。
-3. 音频（脚步、攻击、技能、环境音、音乐）。
-4. 更多遭遇战与规则决定、商人 NPC、性能优化（LOD、合批）。
+第一轮完整化开发到此结束。下一阶段是人工试玩、资产审核、美术精修与体验优化：
+
+1. 在真实 Windows 上完整试玩 v0.6.0，记录问题（难度、节奏、音频、性能、卡住点）。
+2. 按 `ASSET_REGISTRY.md` 审核资产：核实许可证，决定哪些模型 / 动作 / 音频需要替换。
+3. 根据试玩反馈定向修改，而不是继续铺新内容。

@@ -25,6 +25,7 @@ const PROMPT_IDLE := "右键点击地面移动"
 @onready var waypoint_panel: Control = %WaypointPanel
 @onready var waypoint_list: VBoxContainer = %WaypointList
 @onready var waypoint_close_button: Button = %WaypointCloseButton
+@onready var explore_tutorial: TutorialHint = %ExploreTutorial
 
 var _resource_values: Dictionary = {}
 var _prompt_tween: Tween
@@ -38,6 +39,7 @@ func _ready() -> void:
 	shop_close_button.pressed.connect(close_panels)
 	waypoint_close_button.pressed.connect(close_panels)
 	set_prompt("", false)
+	explore_tutorial.show_once.call_deferred()
 
 
 func set_zone_name(zone_name: String) -> void:
@@ -108,6 +110,7 @@ func open_shop(price: int) -> void:
 
 
 func set_shop_result(message: String, success: bool) -> void:
+	AudioManager.play_sfx(&"coin" if success else &"ui_deny")
 	shop_result_label.text = message
 	shop_result_label.add_theme_color_override(&"font_color", UIPalette.HEAL if success else UIPalette.DANGER)
 

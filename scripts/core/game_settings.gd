@@ -26,6 +26,18 @@ var master_volume: float = 0.8:
 		master_volume = clampf(value, 0.0, 1.0)
 		_apply_audio()
 		changed.emit()
+## Linear 0..1 volume of the Music bus.
+var music_volume: float = 0.7:
+	set(value):
+		music_volume = clampf(value, 0.0, 1.0)
+		_apply_audio()
+		changed.emit()
+## Linear 0..1 volume of the SFX bus (sound effects and ambience).
+var sfx_volume: float = 0.85:
+	set(value):
+		sfx_volume = clampf(value, 0.0, 1.0)
+		_apply_audio()
+		changed.emit()
 
 
 func _ready() -> void:
@@ -38,6 +50,8 @@ func load_settings() -> void:
 		display_mode = clampi(int(config.get_value(SECTION, "display_mode", display_mode)), 0, DisplayMode.size() - 1) as DisplayMode
 		vsync_enabled = bool(config.get_value(SECTION, "vsync_enabled", vsync_enabled))
 		master_volume = float(config.get_value(SECTION, "master_volume", master_volume))
+		music_volume = float(config.get_value(SECTION, "music_volume", music_volume))
+		sfx_volume = float(config.get_value(SECTION, "sfx_volume", sfx_volume))
 	else:
 		_apply_audio()
 
@@ -47,6 +61,8 @@ func save_settings() -> void:
 	config.set_value(SECTION, "display_mode", int(display_mode))
 	config.set_value(SECTION, "vsync_enabled", vsync_enabled)
 	config.set_value(SECTION, "master_volume", master_volume)
+	config.set_value(SECTION, "music_volume", music_volume)
+	config.set_value(SECTION, "sfx_volume", sfx_volume)
 	var error := config.save(SAVE_PATH)
 	if error != OK:
 		push_warning("GameSettings: could not save %s (error %d)" % [SAVE_PATH, error])
@@ -65,6 +81,14 @@ func _apply_display() -> void:
 
 
 func _apply_audio() -> void:
-	var bus := AudioServer.get_bus_index(&"Master")
-	AudioServer.set_bus_mute(bus, master_volume <= 0.001)
-	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(master_volume, 0.001)))
+	_set_bus_volume(&"Master", master_volume)
+	_set_bus_volume(&"Music", music_volume)
+	_set_bus_volume(&"SFX", sfx_volume)
+
+
+func _set_bus_volume(bus_name: StringName, linear: float) -> void:
+	var bus := AudioServer.get_bus_index(bus_name)
+	if bus < 0:
+		return
+	AudioServer.set_bus_mute(bus, linear <= 0.001)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(linear, 0.001)))

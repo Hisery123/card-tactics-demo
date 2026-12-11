@@ -1,0 +1,99 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://resources/ui/fantasy_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/menu/demo_complete.gd" id="2"]
+[ext_resource type="Shader" path="res://shaders/ui/menu_backdrop.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="BackdropMaterial"]
+shader = ExtResource("3")
+shader_parameter/sky_horizon = Color(0.95, 0.62, 0.3, 1)
+shader_parameter/moon_position = Vector2(0.5, 0.2)
+
+[node name="DemoComplete" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("BackdropMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Content/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "试玩版通关"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Content/VBox"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "你带领队伍穿过迷雾荒野，肃清了废弃矿洞。"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Content/VBox"]
+layout_mode = 2
+
+[node name="SummaryLabel" type="Label" parent="Content/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+text = "用时"
+horizontal_alignment = 1
+
+[node name="Thanks" type="Label" parent="Content/VBox"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "感谢试玩。这是第一版 Demo，内容与美术仍在制作中。"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Content/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="Content/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PrimaryButton"
+text = "重新开始"
+
+[node name="MenuButton" type="Button" parent="Content/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "返回主菜单"
+
+[node name="QuitButton" type="Button" parent="Content/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "退出游戏"
+

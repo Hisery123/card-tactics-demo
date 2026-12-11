@@ -99,6 +99,8 @@ if ! "$VENV/bin/python" -c "import bpy,sys; sys.exit(0 if bpy.app.version_string
 fi
 # Pillow is used by tools/art/generate_terrain_textures.py (numpy ships with bpy).
 "$VENV/bin/python" -c "import PIL" 2>/dev/null || "$VENV/bin/pip" install -q pillow
+# soundfile is used by tools/audio/generate_audio.py to write OGG Vorbis.
+"$VENV/bin/python" -c "import soundfile" 2>/dev/null || "$VENV/bin/pip" install -q soundfile
 cat > "$CLOUD_BIN_DIR/blender" <<EOF2
 #!/usr/bin/env bash
 exec "$VENV/bin/python" "$SCRIPT_DIR/blender_cli.py" "\$@"

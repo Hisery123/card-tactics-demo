@@ -28,7 +28,7 @@ func frames(n: int) -> void:
 	for i in n:
 		await process_frame
 
-func plan(ui: BattleUI25D, card_index: int, world_target: Vector3) -> void:
+func plan(ui, card_index: int, world_target: Vector3) -> void:
 	var card: CardView = ui.hand_manager.card_views[card_index]
 	ui.hand_manager._on_card_view_clicked(card.card_data, card)
 	await frames(3)
@@ -52,6 +52,17 @@ func _run() -> void:
 	world.hud.set_prompt("荒野宝箱", true)
 	await frames(25)
 	expect(world.hud.gold_label.text == "35", "resource bar shows gold")
+	var audio = root.get_node("AudioManager")
+	expect(audio.current_music == &"music_forest" and audio.current_ambience == &"ambience_forest", "forest music and ambience play in the valley")
+	expect(AudioServer.get_bus_index(&"Music") > 0 and AudioServer.get_bus_index(&"SFX") > 0, "music and sfx buses exist")
+	expect(world.hud.explore_tutorial.visible, "exploration tutorial is shown on a new game")
+	world.hud.explore_tutorial.dismiss()
+	var tracker = world.hud.get_node("Root/ObjectiveTracker")
+	expect(tracker.objective_label.text.contains("传送石"), "first objective asks for the camp waypoint")
+	var state = root.get_node("WorldState")
+	state.mark_flag(state.activated_waypoints, &"waypoint_safe_area")
+	await frames(2)
+	expect(tracker.objective_label.text.contains("掠夺者"), "objective advances after the waypoint is activated")
 	await shot("world_hud")
 	world.hud.open_shop(10)
 	world.hud.set_shop_result("购买成功", true)
@@ -64,16 +75,14 @@ func _run() -> void:
 	await shot("world_waypoint")
 	world.hud.close_panels()
 	# --- combat
-	var encounter
-	for node in get_nodes_in_group(&"world_encounter"):
-		if node.get("in_place_combat") == true:
-			encounter = node
+	var encounter = world.get_node("GameplayLayer/WildernessEncounter")
 	var controller = world.get_node("WorldCombatController")
 	controller.start_combat(encounter)
 	await frames(30)
+	expect(audio.current_music == &"music_battle", "battle music plays during combat")
 	await shot("battle_start")
 	var session: Node = controller.combat_session
-	var ui := session.get_node("BattleUI25D") as BattleUI25D
+	var ui = session.get_node("BattleUI25D")
 	var bm: BattleManager25D = controller.battle_manager
 	var enemy: Node3D = bm.enemy_combatants[0]
 	await frames(70)
@@ -126,7 +135,32 @@ func _run() -> void:
 	ui.result_overlay.continue_button.pressed.emit()
 	await frames(30)
 	expect(world.is_exploration_active(), "returns to exploration after the result screen")
-	expect(root.get_node("WorldState").gold == 55, "encounter reward granted")
+	expect(audio.current_music == &"music_forest", "forest music returns after combat")
+	expect(tracker.objective_label.text.contains("守卫"), "objective advances after the first encounter")
+	# A second encounter in the same scene gets a fresh combat session.
+	controller.start_combat(world.get_node("GameplayLayer/GateEncounter"))
+	await frames(20)
+	var second_manager: BattleManager25D = controller.battle_manager
+	var all_alive := second_manager.enemy_combatants.size() == 3
+	for gate_enemy in second_manager.enemy_combatants:
+		all_alive = all_alive and gate_enemy.is_alive()
+	expect(not world.is_exploration_active() and all_alive, "second encounter starts with a fresh session")
+	for gate_enemy in second_manager.enemy_combatants:
+		gate_enemy.take_damage(999)
+	var second_ui = controller.combat_session.get_node("BattleUI25D")
+	second_ui._select_hero(0)
+	await plan(second_ui, 0, second_manager.player_combatants[0].global_position + Vector3(1, 0, 0))
+	second_ui._select_hero(1)
+	await plan(second_ui, 0, second_manager.player_combatants[1].global_position + Vector3(1, 0, 0))
+	second_ui.start_button.pressed.emit()
+	waited = 0
+	while not second_ui.result_overlay.visible and waited < 900:
+		await process_frame
+		waited += 1
+	second_ui.result_overlay.continue_button.pressed.emit()
+	await frames(30)
+	expect(world.is_exploration_active() and tracker.objective_label.text.contains("矿洞"), "objective points to the mine after the gate fight")
+	expect(root.get_node("WorldState").gold == 75, "both encounter rewards granted")
 	world.get_node("PauseMenu").open()
 	await frames(20)
 	expect(paused, "pause menu pauses the game")
@@ -150,5 +184,17 @@ func _run() -> void:
 	mine_controller.start_combat(mine.get_node("GameplayLayer/EncounterTrigger"))
 	await frames(20)
 	expect(not mine.is_exploration_active() and mine_controller.combat_session.visible, "mine encounter starts in-place combat")
+	# --- demo completion: clearing the mine encounter turns the exit into the ending
+	expect(audio.current_ambience == &"ambience_cave", "cave ambience plays in the mine")
+	var exit_portal = mine.get_node("GameplayLayer/ExitPortal")
+	state.mark_flag(state.cleared_encounters, &"encounter_mine_01")
+	exit_portal.interact(null)
+	await frames(30)
+	expect(current_scene.scene_file_path == "res://scenes/ui/menu/demo_complete.tscn", "leaving the cleared mine shows the demo complete screen")
+	expect(state.story_flags.has(&"demo_complete") and audio.current_music == &"music_menu", "completion is recorded and the ending music plays")
+	await shot("demo_complete")
+	current_scene.restart_button.pressed.emit()
+	await frames(30)
+	expect(current_scene.scene_file_path == "res://scenes/world/world_vertical_slice.tscn" and state.gold == 0 and state.story_flags.size() <= 1, "restart begins a fresh game")
 	print("check_ui_flow: %s (%d failures)" % ["OK" if failures.is_empty() else "FAILED", failures.size()])
 	quit(1 if not failures.is_empty() else 0)

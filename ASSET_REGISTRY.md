@@ -1,7 +1,7 @@
 # ASSET_REGISTRY
 
 主要美术资产的登记表：在哪、怎么来的、做什么用、许可证状态、后续精修建议。
-新增或替换资产时请同步更新本表。最后更新：2026-12-11（v0.5.0）。
+新增或替换资产时请同步更新本表。最后更新：2026-12-11（v0.6.0）。
 
 **来源类别**
 
@@ -61,13 +61,35 @@
 | VFX 定义与着色器 | `resources/vfx/library.tres`、`scenes/vfx/`、`shaders/vfx_*.gdshader` | 用户提供（见 `docs/VFX_SYSTEM.md`） | 技能特效 | 项目自有 | — |
 | 项目图标 | `icon.svg` | Godot 默认图标 | 窗口与任务栏图标 | Godot 引擎自带（MIT / CC BY 3.0） | 发行前换成游戏自己的图标 |
 
-## 4. 参考资料（未入库）
+## 4. 音频
+
+全部音频由 `tools/audio/generate_audio.py` 用代码合成（振荡器、噪声、包络、卷积混响），没有使用任何采样或第三方素材，
+版权归项目自有，可商用。重新生成：`~/.local/share/card-tactics-tools/blender-venv/bin/python tools/audio/generate_audio.py`。
+游戏通过 `resources/audio/audio_library.tres` 里的标识符引用音频，替换某个声音只需覆盖同名文件或改这张表。
+
+| 资产 | 路径 | 用途 | 许可证 | 精修建议 |
+| --- | --- | --- | --- | --- |
+| 主菜单音乐 | `audio/music/music_menu.ogg`（58 秒循环） | 主菜单、通关界面 | 项目自有（脚本合成） | 合成器音色，建议请作曲者重做 |
+| 森林探索音乐 | `audio/music/music_forest.ogg`（63 秒循环） | 迷雾荒野探索 | 同上 | 同上 |
+| 战斗音乐 | `audio/music/music_battle.ogg`（28 秒循环） | 全部战斗 | 同上 | 循环较短，长时间战斗会重复 |
+| 地牢音乐 | `audio/music/music_dungeon.ogg`（53 秒循环） | 废弃矿洞探索 | 同上 | 同上 |
+| 结算短乐 | `audio/music/stinger_victory.ogg`、`stinger_defeat.ogg`、`stinger_demo_complete.ogg` | 战斗胜利、失败、Demo 通关 | 同上 | — |
+| 森林环境音 | `audio/ambience/ambience_forest.ogg` | 风声、树叶、鸟鸣 | 同上 | 鸟鸣是合成的，可换实录 |
+| 矿洞环境音 | `audio/ambience/ambience_cave.ogg` | 低频轰鸣、滴水 | 同上 | — |
+| 战斗音效 | `audio/sfx/attack_swing`、`bow_shot`、`magic_cast`、`hit_impact`、`hurt`、`death`、`blink`、`status_apply`、`round_start`（`.wav`） | 普通攻击、射击、施法、命中、受击、死亡、闪现、状态、开始结算 | 同上 | 合成音效偏“电子”，可逐个替换 |
+| 界面音效 | `audio/sfx/ui_click`、`ui_back`、`ui_deny`、`card_select`、`card_place`、`card_cancel`、`objective`（`.wav`） | 按钮、卡牌选择 / 放入 / 撤回、目标更新、错误提示 | 同上 | — |
+| 交互音效 | `audio/sfx/chest_open`、`ore_mine`、`teleport`、`coin`、`interact`、`footstep`（`.wav`） | 宝箱、采矿、传送、购买、通用互动、脚步 | 同上 | 脚步声只有一种 |
+
+**注意**：以上音频只做过数值检查（无削波、无 NaN、循环首尾衔接），**没有经过人耳试听**，音乐性和音量平衡需要人工验收。
+
+## 5. 参考资料（未入库）
 
 用户在对话中提供过若干美术参考图（森林营地、水晶矿洞、矿洞入口、森林地图、蓝袍法师、兽人战士）。它们来源与版权不明，
 只作为风格方向使用，**没有**放进仓库，也没有被用作贴图或模型来源。
 
-## 5. 待办汇总
+## 6. 待办汇总
 
 1. 补齐所有“未核实”条目的来源与授权（bard、敌人、灌木、岩石、旧战场资产）。
 2. 人工精修优先级：敌人蒙皮权重 → 角色动作 → 英雄 2 的专属模型 → 环境里的树与建筑。
 3. 清理未使用资产（错误的“树”、旧战场地块）以减小试玩包体积。
+4. 音频全部需要人耳验收；音乐建议由作曲者替换。

@@ -3,6 +3,8 @@ extends StaticBody3D
 
 @export var interaction_name: String = "Interactable"
 @export var stable_id: StringName
+## Sound cue played when the party uses this interactable.
+@export var interact_sfx: StringName = &"interact"
 
 var highlight_material := StandardMaterial3D.new()
 var model_mesh: MeshInstance3D

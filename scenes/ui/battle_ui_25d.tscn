@@ -1,5 +1,6 @@
 [gd_scene load_steps=11 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_hint.tscn" id="hint"]
 [ext_resource type="Script" path="res://scripts/battle_ui_25d.gd" id="1_ui_script"]
 [ext_resource type="Script" path="res://scripts/hand_manager.gd" id="2_hand_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/card_view.tscn" id="3_card_scene"]
@@ -354,3 +355,15 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"PrimaryButton"
 text = "继续"
+
+[node name="BattleTutorial" parent="UIRoot" instance=ExtResource("hint")]
+unique_name_in_owner = true
+layout_mode = 1
+flag = &"tutorial_battle"
+title = "战斗指引"
+body = "① 点击下方手牌选择卡牌，再右键点击战场确认目标（Esc 取消）。
+② 每位英雄每回合最多放入 2 张牌，其中「主」行动牌最多 1 张，其余为「瞬」发牌。
+③ 点击左上角头像可以切换英雄；每位存活的英雄至少要安排 1 张牌。
+④ 右键点击左下角的行动槽可以撤回卡牌。
+⑤ 全部安排好后点击「开始结算」，敌我双方会同时行动。"
+modal = true

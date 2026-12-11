@@ -5,11 +5,13 @@ extends CanvasLayer
 ## chance to consume Esc first (e.g. cancelling card targeting).
 
 @export_file("*.tscn") var main_menu_scene: String = "res://scenes/ui/menu/main_menu.tscn"
+@export_file("*.tscn") var restart_scene: String = "res://scenes/world/world_vertical_slice.tscn"
 
 @onready var root: Control = %PauseRoot
 @onready var menu_panel: Control = %MenuPanel
 @onready var resume_button: Button = %ResumeButton
 @onready var settings_button: Button = %SettingsButton
+@onready var restart_button: Button = %RestartButton
 @onready var main_menu_button: Button = %MainMenuButton
 @onready var quit_button: Button = %QuitButton
 @onready var settings_panel: SettingsPanel = %SettingsPanel
@@ -20,10 +22,11 @@ func _ready() -> void:
 	root.visible = false
 	resume_button.pressed.connect(close)
 	settings_button.pressed.connect(_on_settings_pressed)
+	restart_button.pressed.connect(_on_restart_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	quit_button.pressed.connect(func() -> void: get_tree().quit())
 	settings_panel.closed.connect(_on_settings_closed)
-	for button: Button in [resume_button, settings_button, main_menu_button, quit_button]:
+	for button: Button in [resume_button, settings_button, restart_button, main_menu_button, quit_button]:
 		button.mouse_entered.connect(button.grab_focus)
 
 
@@ -64,3 +67,9 @@ func _on_settings_closed() -> void:
 func _on_main_menu_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(main_menu_scene)
+
+
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	WorldState.reset()
+	get_tree().change_scene_to_file(restart_scene)
