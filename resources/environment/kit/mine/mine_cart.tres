@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/mine/mine_cart.tscn" id="1_j2q25"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_tyhyg"]
+
+[resource]
+script = ExtResource("2_tyhyg")
+prop_id = &"mine_cart"
+scene = ExtResource("1_j2q25")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/mine/mine_cart.glb"
+tags = PackedStringArray("mine", "detail")
+blocks_movement = true
+collision_policy = 1

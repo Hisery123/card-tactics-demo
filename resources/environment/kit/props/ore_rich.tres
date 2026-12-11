@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/props/ore_rich.tscn" id="1_tou2o"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_gbhtv"]
+
+[resource]
+script = ExtResource("2_gbhtv")
+prop_id = &"ore_rich"
+scene = ExtResource("1_tou2o")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/props/ore_rich.glb"
+tags = PackedStringArray("interactable", "ore")

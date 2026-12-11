@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/mushrooms.tscn" id="1_h24gv"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_by6jv"]
+
+[resource]
+script = ExtResource("2_by6jv")
+prop_id = &"mushrooms"
+scene = ExtResource("1_h24gv")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/mushrooms.glb"
+tags = PackedStringArray("forest", "detail")

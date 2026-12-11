@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/forest/mushrooms.glb" id="1_0vlv0"]
+
+[node name="Mushrooms" type="Node3D" unique_id=871426983]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1397592873 instance=ExtResource("1_0vlv0")]

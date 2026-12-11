@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/camp/crate.tscn" id="1_sbmdf"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_3xd1q"]
+
+[resource]
+script = ExtResource("2_3xd1q")
+prop_id = &"crate"
+scene = ExtResource("1_sbmdf")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/camp/crate.glb"
+tags = PackedStringArray("camp", "container")
+blocks_movement = true
+collision_policy = 1

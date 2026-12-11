@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/rail_straight.glb" id="1_d6inx"]
+
+[node name="RailStraight" type="Node3D" unique_id=933967957]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1881439727 instance=ExtResource("1_d6inx")]

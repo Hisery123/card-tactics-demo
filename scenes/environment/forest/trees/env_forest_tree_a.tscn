@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://art/environments/forest/models/trees/env_forest_tree_a_lod0.glb" id="1"]
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/forest/pine_a.glb" id="1"]
 
 [node name="EnvForestTreeA" type="Node3D"]
 

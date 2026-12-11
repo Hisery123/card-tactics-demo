@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TerrainMaterialLayer" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_material_layer.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/environments/terrain_textures/cave_planks_stone_basecolor.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/environments/terrain_textures/cave_planks_stone_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/environments/terrain_textures/cave_planks_stone_roughness.png" id="4"]
+[ext_resource type="Texture2D" path="res://art/environments/terrain_kit/textures/shared/terrain_metallic_zero.svg" id="5"]
+[ext_resource type="Texture2D" path="res://art/environments/terrain_kit/textures/shared/terrain_ao_white.svg" id="6"]
+
+[resource]
+script = ExtResource("1")
+layer_id = &"cave_path"
+blend_channel = 2
+terrain_token = "P"
+base_color = ExtResource("2")
+normal_map = ExtResource("3")
+roughness_map = ExtResource("4")
+metallic_map = ExtResource("5")
+ao_map = ExtResource("6")
+tint = Color(0.66, 0.68, 0.74, 1)
+uv_tiles_per_meter = 0.25
+normal_strength = 0.8

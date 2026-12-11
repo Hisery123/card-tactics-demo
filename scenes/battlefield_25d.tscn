@@ -1,10 +1,17 @@
 [gd_scene load_steps=40 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="v_hero_bard"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="v_hero_mage"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_melee_visual_3d.tscn" id="v_enemy_melee"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_ranged_visual_3d.tscn" id="v_enemy_ranged"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_controller_visual_3d.tscn" id="v_enemy_controller"]
+[ext_resource type="Script" path="res://scripts/visuals/combat_animation_director.gd" id="animation_director"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_mage.png" id="p_mage"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/enemy_melee.png" id="p_melee_portrait"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/enemy_ranged.png" id="p_ranged_portrait"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/enemy_controller.png" id="p_controller_portrait"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu/pause_menu.tscn" id="pause_menu"]
 [ext_resource type="Texture2D" path="res://art/ui/portraits/bard.png" id="p_bard"]
-[ext_resource type="Texture2D" path="res://art/ui/icons/unit_melee.svg" id="p_melee"]
-[ext_resource type="Texture2D" path="res://art/ui/icons/unit_ranged.svg" id="p_ranged"]
-[ext_resource type="Texture2D" path="res://art/ui/icons/unit_controller.svg" id="p_ctrl"]
 [ext_resource type="Script" path="res://scripts/battlefield_25d.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/player_25d.gd" id="2_player_script"]
 [ext_resource type="Script" path="res://scripts/targeting_controller_3d.gd" id="3_targeting_script"]
@@ -27,7 +34,6 @@
 [ext_resource type="Script" path="res://scripts/world/battle_return_adapter_25d.gd" id="21_battle_return"]
 [ext_resource type="PackedScene" path="res://scenes/ui/unit_health_bar_3d.tscn" id="22_health_bar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party_frames.tscn" id="23_party_frames"]
-[ext_resource type="PackedScene" path="res://scenes/characters/bard_visual_3d.tscn" id="24_bard_visual"]
 [ext_resource type="Script" path="res://scripts/camera_controller_25d.gd" id="25_camera_controller"]
 [ext_resource type="Texture2D" path="res://art/environments/battlefield/forest_grass_albedo_v2.png" id="26_grass_albedo"]
 [ext_resource type="Texture2D" path="res://art/environments/battlefield/forest_dirt_albedo_v2.png" id="27_dirt_albedo"]
@@ -35,7 +41,6 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/battlefield_tile_floor.tscn" id="30_tile_floor"]
 
 [ext_resource type="Script" path="res://scripts/vfx/vfx_manager.gd" id="31_vfx"]
-[ext_resource type="PackedScene" path="res://scenes/characters/enemy_visual_3d.tscn" id="32_enemy_visual"]
 
 [sub_resource type="ShaderMaterial" id="GroundMaterial"]
 shader = ExtResource("28_ground_shader")
@@ -153,7 +158,7 @@ script = ExtResource("2_player_script")
 combatant_label = "艾琳"
 portrait = ExtResource("p_bard")
 
-[node name="BardVisual3D" parent="Player3D" instance=ExtResource("24_bard_visual")]
+[node name="BardVisual3D" parent="Player3D" instance=ExtResource("v_hero_bard")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D"]
 shape = SubResource("PlayerShape")
@@ -174,9 +179,9 @@ collision_layer = 2
 collision_mask = 1
 script = ExtResource("2_player_script")
 combatant_label = "罗文"
-portrait = ExtResource("p_bard")
+portrait = ExtResource("p_mage")
 
-[node name="BardVisual3D" parent="Player3D2" instance=ExtResource("24_bard_visual")]
+[node name="BardVisual3D" parent="Player3D2" instance=ExtResource("v_hero_mage")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player3D2"]
 shape = SubResource("PlayerShape")
@@ -197,9 +202,9 @@ collision_layer = 4
 collision_mask = 1
 script = ExtResource("8_enemy_script")
 combatant_label = "裂牙掠夺者"
-portrait = ExtResource("p_melee")
+portrait = ExtResource("p_melee_portrait")
 
-[node name="VisualRoot" parent="Enemy3D" instance=ExtResource("32_enemy_visual")]
+[node name="VisualRoot" parent="Enemy3D" instance=ExtResource("v_enemy_melee")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy3D"]
 shape = SubResource("EnemyShape")
@@ -220,9 +225,9 @@ collision_layer = 4
 collision_mask = 1
 script = ExtResource("8_enemy_script")
 combatant_label = "灰羽射手"
-portrait = ExtResource("p_ranged")
+portrait = ExtResource("p_ranged_portrait")
 
-[node name="VisualRoot" parent="EnemyRanged" instance=ExtResource("32_enemy_visual")]
+[node name="VisualRoot" parent="EnemyRanged" instance=ExtResource("v_enemy_ranged")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyRanged"]
 shape = SubResource("EnemyShape")
@@ -243,9 +248,9 @@ collision_layer = 4
 collision_mask = 1
 script = ExtResource("8_enemy_script")
 combatant_label = "织网术士"
-portrait = ExtResource("p_ctrl")
+portrait = ExtResource("p_controller_portrait")
 
-[node name="VisualRoot" parent="EnemyController" instance=ExtResource("32_enemy_visual")]
+[node name="VisualRoot" parent="EnemyController" instance=ExtResource("v_enemy_controller")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EnemyController"]
 shape = SubResource("EnemyShape")
@@ -343,3 +348,6 @@ script = ExtResource("21_battle_return")
 
 [node name="VFXManager" type="Node3D" parent="."]
 script = ExtResource("31_vfx")
+
+[node name="CombatAnimationDirector" type="Node" parent="."]
+script = ExtResource("animation_director")

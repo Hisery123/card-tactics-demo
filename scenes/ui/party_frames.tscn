@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/party_frames.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party_frame_entry.tscn" id="2"]
+[ext_resource type="Theme" path="res://resources/ui/fantasy_theme.tres" id="3"]
 
 [node name="PartyFrames" type="CanvasLayer"]
 layer = 4
@@ -16,6 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("3")
 
 [node name="Margin" type="MarginContainer" parent="Root"]
 layout_mode = 1

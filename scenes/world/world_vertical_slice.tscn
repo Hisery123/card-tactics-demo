@@ -2,314 +2,213 @@
 
 [ext_resource type="PackedScene" path="res://scenes/ui/menu/pause_menu.tscn" id="pause_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/world/world_hud.tscn" id="world_hud"]
-[ext_resource type="Script" uid="uid://0yabp0v2xyct" path="res://scripts/world/world_scene_3d.gd" id="1_world"]
-[ext_resource type="Resource" path="res://resources/world/world_vertical_slice_zone.tres" id="2_zone"]
-[ext_resource type="Script" uid="uid://cg0263otryv44" path="res://scripts/world/party_avatar_3d.gd" id="3_party"]
-[ext_resource type="Script" uid="uid://dr2fhhr7k83ci" path="res://scripts/world/chest_3d.gd" id="4_chest"]
-[ext_resource type="Script" uid="uid://c16de8gi1iv8s" path="res://scripts/world/ore_node_3d.gd" id="5_ore"]
-[ext_resource type="Script" uid="uid://brryhspousd0i" path="res://scripts/world/shop_3d.gd" id="6_shop"]
-[ext_resource type="Script" uid="uid://cipiqci8wo66w" path="res://scripts/world/waypoint_3d.gd" id="7_waypoint"]
-[ext_resource type="Script" uid="uid://bbxbopp57wc8k" path="res://scripts/world/dungeon_entrance_3d.gd" id="8_entrance"]
-[ext_resource type="Script" uid="uid://bkkpo4mph5m7k" path="res://scripts/world/encounter_3d.gd" id="9_encounter"]
-[ext_resource type="Script" uid="uid://b26ebbc2ykabk" path="res://scripts/world/world_combat_controller.gd" id="10_combat_controller"]
-[ext_resource type="PackedScene" path="res://scenes/battlefield_25d.tscn" id="11_combat_session"]
-[ext_resource type="Script" uid="uid://b568xersq85ss" path="res://scripts/world/world_enemy_3d.gd" id="12_world_enemy"]
-[ext_resource type="PackedScene" path="res://scenes/world/elements/terrain_features/tall_grass_3d.tscn" id="13_07xni"]
-[ext_resource type="PackedScene" path="res://scenes/world/elements/enemies/world_controller_enemy_3d.tscn" id="14_laq75"]
-[ext_resource type="PackedScene" path="res://scenes/world/elements/enemies/world_melee_enemy_3d.tscn" id="15_csu5k"]
+[ext_resource type="Script" path="res://scripts/world/world_scene_3d.gd" id="world"]
+[ext_resource type="Script" path="res://scripts/world/environment/scene_lighting.gd" id="scene_lighting"]
+[ext_resource type="Script" path="res://scripts/world/party_avatar_3d.gd" id="party"]
+[ext_resource type="Script" path="res://scripts/world/party_follower_3d.gd" id="follower"]
+[ext_resource type="Script" path="res://scripts/world/world_combat_controller.gd" id="combat_controller"]
+[ext_resource type="PackedScene" path="res://scenes/battlefield_25d.tscn" id="combat_session"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="bard"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="mage"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_map_builder.gd" id="map_builder"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_edge_builder.gd" id="edge_builder"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_builder.gd" id="prop_builder"]
+[ext_resource type="Script" path="res://scripts/world/environment/ground_cover_builder.gd" id="ground_cover"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/interactables/chest_3d.tscn" id="chest"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/interactables/ore_node_3d.tscn" id="ore"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/encounters/encounter_area_3d.tscn" id="encounter"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/enemies/world_melee_enemy_3d.tscn" id="enemy_melee"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/enemies/world_ranged_enemy_3d.tscn" id="enemy_ranged"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/enemies/world_controller_enemy_3d.tscn" id="enemy_controller"]
+[ext_resource type="Resource" path="res://resources/world/world_vertical_slice_zone.tres" id="zone"]
+[ext_resource type="Resource" path="res://resources/world/maps/forest_valley_terrain.tres" id="terrain_map"]
+[ext_resource type="Resource" path="res://resources/world/maps/forest_valley_props.tres" id="prop_map"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/forest/terrain_material_set_forest.tres" id="material_set"]
+[ext_resource type="Resource" path="res://resources/terrain/edges/forest_cliff_edge_profile.tres" id="edge_profile"]
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/forest/grass_tuft.glb" id="grass_tuft"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/interactables/shop_3d.tscn" id="shop"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/interactables/waypoint_3d.tscn" id="waypoint"]
+[ext_resource type="PackedScene" path="res://scenes/world/elements/interactables/dungeon_entrance_3d.tscn" id="dungeon_entrance"]
 
-[sub_resource type="StandardMaterial3D" id="GroundMat"]
-albedo_color = Color(0.16, 0.23, 0.18, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="GroundMesh"]
-material = SubResource("GroundMat")
-size = Vector3(18, 0.2, 34)
-
-[sub_resource type="BoxShape3D" id="GroundShape"]
-size = Vector3(18, 0.2, 34)
-
-[sub_resource type="CapsuleMesh" id="PartyMesh"]
-radius = 0.55
-height = 2.2
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.42, 0.55, 0.58, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.64, 0.74, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+tonemap_white = 2.2
+fog_enabled = true
+fog_light_color = Color(0.5, 0.64, 0.66, 1)
+fog_density = 0.0035
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.08
 
 [sub_resource type="CapsuleShape3D" id="PartyShape"]
-radius = 0.55
+radius = 0.45
 height = 2.2
 
-[sub_resource type="BoxMesh" id="BoxMesh"]
-size = Vector3(1.4, 1.2, 1.1)
-
-[sub_resource type="BoxShape3D" id="BoxShape"]
-size = Vector3(1.4, 1.2, 1.1)
-
-[sub_resource type="SphereMesh" id="SphereMesh"]
-radius = 0.7
-height = 1.4
-
-[sub_resource type="SphereShape3D" id="SphereShape"]
-radius = 0.7
-
-[sub_resource type="StandardMaterial3D" id="WorldEnemyMaterial"]
-albedo_color = Color(0.75, 0.13, 0.1, 1)
-roughness = 0.7
-
-[sub_resource type="CapsuleMesh" id="WorldEnemyMesh"]
-material = SubResource("WorldEnemyMaterial")
-radius = 0.55
-height = 2.2
-
-[sub_resource type="CylinderMesh" id="EncounterMesh"]
-top_radius = 1.5
-bottom_radius = 1.5
-height = 0.08
-
-[sub_resource type="CylinderShape3D" id="EncounterShape"]
-height = 2.4
-radius = 1.5
-
-[sub_resource type="CylinderMesh" id="WaypointMesh"]
-top_radius = 0.8
-bottom_radius = 0.8
-height = 0.25
-
-[sub_resource type="CylinderShape3D" id="WaypointShape"]
-height = 0.25
-radius = 0.8
-
-[sub_resource type="BoxMesh" id="EntranceMesh"]
-size = Vector3(3.2, 2.8, 0.8)
-
-[sub_resource type="BoxShape3D" id="EntranceShape"]
-size = Vector3(3.2, 2.8, 0.8)
-
-[node name="WorldVerticalSlice" type="Node3D" unique_id=2019514680]
-script = ExtResource("1_world")
-zone_data = ExtResource("2_zone")
-waypoint_paths = Array[NodePath]([NodePath("WaypointA"), NodePath("WaypointB")])
+[node name="WorldVerticalSlice" type="Node3D"]
+script = ExtResource("world")
+zone_data = ExtResource("zone")
+waypoint_paths = Array[NodePath]([NodePath("GameplayLayer/WaypointCamp"), NodePath("GameplayLayer/WaypointMine")])
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause_menu")]
 
-[node name="TerrainFeatures" type="Node3D" parent="." unique_id=1195423692]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+script = ExtResource("scene_lighting")
+light_pool_strength = 0.22
 
-[node name="Props" type="Node3D" parent="." unique_id=1664798806]
-
-[node name="Interactables" type="Node3D" parent="." unique_id=1853146679]
-
-[node name="Encounters" type="Node3D" parent="." unique_id=1829958058]
-
-[node name="Utility" type="Node3D" parent="." unique_id=1976193911]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=654211758]
-transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
-light_energy = 1.2
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5, 0.6634, -0.5567, 0, 0.6428, 0.766, 0.866, -0.383, 0.3214, 0, 20, 0)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 1.0
 shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 70.0
 
-[node name="Ground" type="StaticBody3D" parent="." unique_id=848254903]
-collision_mask = 0
+[node name="TerrainLayer" type="Node3D" parent="."]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1273396926]
-mesh = SubResource("GroundMesh")
+[node name="Surface" type="Node3D" parent="TerrainLayer"]
+script = ExtResource("map_builder")
+terrain_map = ExtResource("terrain_map")
+material_set = ExtResource("material_set")
+blend_subdivisions_per_cell = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1595598846]
-shape = SubResource("GroundShape")
+[node name="Edges" type="Node3D" parent="TerrainLayer"]
+script = ExtResource("edge_builder")
+terrain_map = ExtResource("terrain_map")
+edge_profile = ExtResource("edge_profile")
 
-[node name="PartySpawn" type="Node3D" parent="." unique_id=2123005798 groups=["world_spawn"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 14)
+[node name="DecorationLayer" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="DecorationLayer"]
+script = ExtResource("prop_builder")
+terrain_map = ExtResource("terrain_map")
+prop_map = ExtResource("prop_map")
+
+[node name="GroundCover" type="Node3D" parent="DecorationLayer"]
+script = ExtResource("ground_cover")
+terrain_map = ExtResource("terrain_map")
+cover_scene = ExtResource("grass_tuft")
+instances_per_cell = 5.0
+
+[node name="GameplayLayer" type="Node3D" parent="."]
+
+[node name="PartySpawn" type="Node3D" parent="GameplayLayer" groups=["world_spawn"]]
+position = Vector3(1.0, 1.1, 52.2)
 metadata/spawn_id = &"party_spawn"
 
-[node name="DungeonEntranceReturnSpawn" type="Node3D" parent="." unique_id=766805215 groups=["world_spawn"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -11.5)
+[node name="DungeonEntranceReturnSpawn" type="Node3D" parent="GameplayLayer" groups=["world_spawn"]]
+position = Vector3(1.0, 1.1, -39.8)
 metadata/spawn_id = &"dungeon_entrance_return"
 
-[node name="WildernessEncounterReturnSpawn" type="Node3D" parent="." unique_id=868612260 groups=["world_spawn"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.1, 5.5)
+[node name="WildernessEncounterReturnSpawn" type="Node3D" parent="GameplayLayer" groups=["world_spawn"]]
+position = Vector3(-2.0, 1.1, 17.0)
 metadata/spawn_id = &"wilderness_encounter_return"
 
-[node name="PartyAvatar3D" type="CharacterBody3D" parent="." unique_id=409825080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 14)
-collision_layer = 2
-script = ExtResource("3_party")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PartyAvatar3D" unique_id=438313282]
-mesh = SubResource("PartyMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PartyAvatar3D" unique_id=1439150362]
-shape = SubResource("PartyShape")
-
-[node name="CameraRig" type="Node3D" parent="." unique_id=1959015076]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 14)
-
-[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=412708504]
-transform = Transform3D(0.70710677, -0.4731468, 0.5254827, 0, 0.7431448, 0.6691306, -0.70710677, -0.4731468, 0.5254827, 10, 12, 10)
-current = true
-fov = 48.0
-
-[node name="Shop" type="StaticBody3D" parent="." unique_id=1326861081 groups=["world_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.7, 9)
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("6_shop")
-interaction_name = "补给商店"
+[node name="Shop" parent="GameplayLayer" instance=ExtResource("shop")]
+position = Vector3(1, 0, 41.8)
 stable_id = &"shop_safe_area_01"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Shop" unique_id=1070291185]
-mesh = SubResource("BoxMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shop" unique_id=1361831372]
-shape = SubResource("BoxShape")
-
-[node name="Chest" type="StaticBody3D" parent="." unique_id=1856071509 groups=["world_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.7, 1)
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("4_chest")
-interaction_name = "荒野宝箱"
+[node name="Chest" parent="GameplayLayer" instance=ExtResource("chest")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -30.2, 0, 19)
+interaction_name = "林间宝箱"
 stable_id = &"chest_wilderness_01"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Chest" unique_id=986862098]
-mesh = SubResource("BoxMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Chest" unique_id=773837047]
-shape = SubResource("BoxShape")
-
-[node name="OreNode" type="StaticBody3D" parent="." unique_id=197353649 groups=["world_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.8, -1)
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("5_ore")
-interaction_name = "矿石"
+[node name="OreNode" parent="GameplayLayer" instance=ExtResource("ore")]
+position = Vector3(29.8, 0, -2.6)
+interaction_name = "矿脉"
 stable_id = &"ore_wilderness_01"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OreNode" unique_id=126864780]
-mesh = SubResource("SphereMesh")
+[node name="OreNode2" parent="GameplayLayer" instance=ExtResource("ore")]
+transform = Transform3D(-0.342, 0, 0.94, 0, 1, 0, -0.94, 0, -0.342, 32.2, 0, 1.4)
+interaction_name = "矿脉"
+stable_id = &"ore_wilderness_02"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="OreNode" unique_id=630060140]
-shape = SubResource("SphereShape")
+[node name="OreNode3" parent="GameplayLayer" instance=ExtResource("ore")]
+transform = Transform3D(0.766, 0, -0.643, 0, 1, 0, 0.643, 0, 0.766, 26.8, 0, -3.4)
+interaction_name = "矿脉"
+stable_id = &"ore_wilderness_03"
 
-[node name="WorldEnemies" type="Node3D" parent="." unique_id=845848161]
-
-[node name="WorldMelee" type="Node3D" parent="WorldEnemies" unique_id=1136902786 groups=["world_enemy"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.8)
-script = ExtResource("12_world_enemy")
-stable_enemy_id = &"wilderness_melee_01"
-encounter_id = &"encounter_wilderness_01"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnemies/WorldMelee" unique_id=1590681387]
-mesh = SubResource("WorldEnemyMesh")
-
-[node name="Label3D" type="Label3D" parent="WorldEnemies/WorldMelee" unique_id=562990525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-billboard = 1
-text = "裂牙掠夺者"
-
-[node name="WorldRanged" type="Node3D" parent="WorldEnemies" unique_id=297885520 groups=["world_enemy"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.2, 0.7)
-script = ExtResource("12_world_enemy")
-stable_enemy_id = &"wilderness_ranged_01"
-encounter_id = &"encounter_wilderness_01"
-archetype = 1
-combatant_node_name = &"EnemyRanged"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnemies/WorldRanged" unique_id=410367620]
-mesh = SubResource("WorldEnemyMesh")
-
-[node name="Label3D" type="Label3D" parent="WorldEnemies/WorldRanged" unique_id=1144256894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-billboard = 1
-text = "灰羽射手"
-
-[node name="WorldController" type="Node3D" parent="WorldEnemies" unique_id=784750099 groups=["world_enemy"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2, 0.4)
-script = ExtResource("12_world_enemy")
-stable_enemy_id = &"wilderness_controller_01"
-encounter_id = &"encounter_wilderness_01"
-archetype = 2
-combatant_node_name = &"EnemyController"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnemies/WorldController" unique_id=1972336261]
-mesh = SubResource("WorldEnemyMesh")
-
-[node name="Label3D" type="Label3D" parent="WorldEnemies/WorldController" unique_id=2018811712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
-billboard = 1
-text = "织网术士"
-
-[node name="WildernessEncounter" type="Area3D" parent="." unique_id=1771743211 groups=["world_encounter"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.5)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("9_encounter")
-encounter_id = &"encounter_wilderness_01"
-return_spawn_id = &"wilderness_encounter_return"
-in_place_combat = true
-member_paths = Array[NodePath]([NodePath("../WorldEnemies/WorldMelee"), NodePath("../WorldEnemies/WorldRanged"), NodePath("../WorldEnemies/WorldController")])
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WildernessEncounter" unique_id=1471744231]
-mesh = SubResource("EncounterMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WildernessEncounter" unique_id=509425627]
-shape = SubResource("EncounterShape")
-
-[node name="WaypointA" type="StaticBody3D" parent="." unique_id=269243521 groups=["world_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.23, 11)
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("7_waypoint")
+[node name="WaypointCamp" parent="GameplayLayer" instance=ExtResource("waypoint")]
+position = Vector3(7.8, 0, 49.8)
 waypoint_id = &"waypoint_safe_area"
-interaction_name = "传送点 A"
+interaction_name = "营地传送石"
 stable_id = &"waypoint_safe_area"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WaypointA" unique_id=698832209]
-mesh = SubResource("WaypointMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WaypointA" unique_id=1244449826]
-shape = SubResource("WaypointShape")
-
-[node name="WaypointB" type="StaticBody3D" parent="." unique_id=174845570 groups=["world_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.23, -11)
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("7_waypoint")
+[node name="WaypointMine" parent="GameplayLayer" instance=ExtResource("waypoint")]
+position = Vector3(8.2, 0, -33.8)
 waypoint_id = &"waypoint_dungeon_gate"
-interaction_name = "传送点 B"
+interaction_name = "矿场传送石"
 stable_id = &"waypoint_dungeon_gate"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WaypointB" unique_id=822058161]
-mesh = SubResource("WaypointMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WaypointB" unique_id=971571013]
-shape = SubResource("WaypointShape")
-
-[node name="DungeonEntrance" type="StaticBody3D" parent="." unique_id=1039813237 groups=["world_interactable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -14)
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("8_entrance")
+[node name="DungeonEntrance" parent="GameplayLayer" instance=ExtResource("dungeon_entrance")]
+position = Vector3(1, 0, -45)
 dungeon_id = &"dungeon_test_mine"
 destination_scene = "res://scenes/world/dungeons/test_mine_dungeon.tscn"
 interaction_name = "废弃矿洞入口"
 stable_id = &"dungeon_test_mine"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="DungeonEntrance" unique_id=375483840]
-mesh = SubResource("EntranceMesh")
+[node name="WorldEnemies" type="Node3D" parent="GameplayLayer"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DungeonEntrance" unique_id=2111121821]
-shape = SubResource("EntranceShape")
+[node name="WorldMelee" parent="GameplayLayer/WorldEnemies" instance=ExtResource("enemy_melee")]
+position = Vector3(1.0, 1.1, 4.4)
+stable_enemy_id = &"wilderness_worldmelee"
+encounter_id = &"encounter_wilderness_01"
 
-[node name="CombatSystem" type="Node3D" parent="." unique_id=1174627216]
+[node name="WorldRanged" parent="GameplayLayer/WorldEnemies" instance=ExtResource("enemy_ranged")]
+position = Vector3(4.0, 1.1, 2.8)
+stable_enemy_id = &"wilderness_worldranged"
+encounter_id = &"encounter_wilderness_01"
 
-[node name="WorldCombatController" type="Node" parent="." unique_id=1138150352]
-script = ExtResource("10_combat_controller")
-combat_session_scene = ExtResource("11_combat_session")
+[node name="WorldController" parent="GameplayLayer/WorldEnemies" instance=ExtResource("enemy_controller")]
+position = Vector3(-2.0, 1.1, 3.0)
+stable_enemy_id = &"wilderness_worldcontroller"
+encounter_id = &"encounter_wilderness_01"
+
+[node name="WildernessEncounter" parent="GameplayLayer" instance=ExtResource("encounter")]
+position = Vector3(1.0, 0, 5.0)
+encounter_id = &"encounter_wilderness_01"
+return_spawn_id = &"wilderness_encounter_return"
+in_place_combat = true
+member_paths = Array[NodePath]([NodePath("../WorldEnemies/WorldMelee"), NodePath("../WorldEnemies/WorldRanged"), NodePath("../WorldEnemies/WorldController")])
+
+[node name="PartyAvatar3D" type="CharacterBody3D" parent="."]
+position = Vector3(1.0, 1.1, 52.2)
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("party")
+
+[node name="BardVisual3D" parent="PartyAvatar3D" instance=ExtResource("bard")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PartyAvatar3D"]
+shape = SubResource("PartyShape")
+
+[node name="PartyFollower3D" type="CharacterBody3D" parent="."]
+position = Vector3(2.2, 1.1, 53.2)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("follower")
+leader_path = NodePath("../PartyAvatar3D")
+
+[node name="BardVisual3D" parent="PartyFollower3D" instance=ExtResource("mage")]
+
+[node name="CameraRig" type="Node3D" parent="."]
+position = Vector3(1.0, 1.1, 52.2)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(0.70710677, -0.4731468, 0.5254827, 0, 0.7431448, 0.6691306, -0.70710677, -0.4731468, 0.5254827, 10, 12, 10)
+current = true
+fov = 48.0
+far = 160.0
+
+[node name="CombatSystem" type="Node3D" parent="."]
+
+[node name="WorldCombatController" type="Node" parent="."]
+script = ExtResource("combat_controller")
+combat_session_scene = ExtResource("combat_session")
 
 [node name="WorldHUD" parent="." instance=ExtResource("world_hud")]
-
-[node name="TallGrass3D" parent="." unique_id=1404444799 instance=ExtResource("13_07xni")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
-
-[node name="WorldControllerEnemy3D" parent="." unique_id=1060329441 instance=ExtResource("14_laq75")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6732216, 1.1999995, -12.688917)
-
-[node name="WorldMeleeEnemy3D" parent="." unique_id=1184523531 instance=ExtResource("15_csu5k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.061374, 1.2000004, -13.220009)

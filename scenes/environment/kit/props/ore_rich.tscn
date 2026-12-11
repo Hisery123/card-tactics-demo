@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/props/ore_rich.glb" id="1_2q5re"]
+
+[node name="OreRich" type="Node3D" unique_id=1518702714]
+
+[node name="Visual" type="Node3D" parent="." unique_id=667022383 instance=ExtResource("1_2q5re")]

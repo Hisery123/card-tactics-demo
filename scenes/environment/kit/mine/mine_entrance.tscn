@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/mine_entrance.glb" id="1_b8nwu"]
+[ext_resource type="Shader" path="res://shaders/environment/light_pool.gdshader" id="2_b4akw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0pms"]
+render_priority = 0
+shader = ExtResource("2_b4akw")
+shader_parameter/light_color = Color(1, 0.74, 0.36, 1)
+shader_parameter/intensity = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bfpwc"]
+size = Vector2(7.2, 7.2)
+
+[node name="MineEntrance" type="Node3D" unique_id=75264718]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1182904239 instance=ExtResource("1_b8nwu")]
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1835238858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+light_color = Color(1, 0.74, 0.36, 1)
+light_energy = 1.8
+omni_range = 8.0
+
+[node name="LightPool" type="MeshInstance3D" parent="." unique_id=2075254143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("ShaderMaterial_k0pms")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_bfpwc")

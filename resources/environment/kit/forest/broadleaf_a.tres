@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/broadleaf_a.tscn" id="1_3xj23"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_jq3p5"]
+
+[resource]
+script = ExtResource("2_jq3p5")
+prop_id = &"broadleaf_a"
+scene = ExtResource("1_3xj23")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/broadleaf_a.glb"
+tags = PackedStringArray("tree", "forest")
+footprint_cells = Vector2i(2, 2)
+blocks_movement = true
+collision_policy = 1

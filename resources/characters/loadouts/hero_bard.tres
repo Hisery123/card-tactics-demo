@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterLoadout" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/character_loadout.gd" id="loadout"]
+[ext_resource type="Script" path="res://scripts/visuals/character_attachment.gd" id="attachment"]
+[ext_resource type="PackedScene" path="res://art/characters/gear/lute.glb" id="lute"]
+[ext_resource type="PackedScene" path="res://art/characters/gear/sword_short.glb" id="sword_short"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("attachment")
+bone_name = &"hand.R"
+scene = ExtResource("sword_short")
+position = Vector3(0, 0.1, 0)
+rotation_degrees = Vector3(0, 0, 112)
+scale = 1.0
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("attachment")
+bone_name = &"chest"
+scene = ExtResource("lute")
+position = Vector3(0.05, 0.16, -0.2)
+rotation_degrees = Vector3(0, 180, 35)
+scale = 1.0
+
+[resource]
+script = ExtResource("loadout")
+display_name = "艾琳（吟游剑士）"
+tint = Color(1, 1, 1, 1)
+body_scale = Vector3(1, 1, 1)
+attachments = Array[ExtResource("attachment")]([SubResource("a0"), SubResource("a1")])

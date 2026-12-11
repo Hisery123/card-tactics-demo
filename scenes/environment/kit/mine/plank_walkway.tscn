@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/plank_walkway.glb" id="1_yhaip"]
+
+[node name="PlankWalkway" type="Node3D" unique_id=1625140982]
+
+[node name="Visual" type="Node3D" parent="." unique_id=363869263 instance=ExtResource("1_yhaip")]

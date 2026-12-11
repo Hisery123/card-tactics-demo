@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="CardTacticsPrototype"
-config/version="0.3.0"
+config/version="0.5.0"
 run/main_scene="res://scenes/ui/menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
+UIBootstrap="*res://scripts/core/ui_bootstrap.gd"
 WorldState="*res://scripts/world/world_state.gd"
 GameSettings="*res://scripts/core/game_settings.gd"
 
@@ -28,10 +29,6 @@ window/size/viewport_height=900
 window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[gui]
-
-theme/custom="res://resources/ui/fantasy_theme.tres"
 
 [input]
 
@@ -50,3 +47,11 @@ camera_focus_selected={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+limits/opengl/max_lights_per_object=16
+
+[shader_globals]
+
+light_pool_strength={
+"type": "float",
+"value": 1.0
+}

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/pine_sapling.tscn" id="1_j32pa"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_qvu87"]
+
+[resource]
+script = ExtResource("2_qvu87")
+prop_id = &"pine_sapling"
+scene = ExtResource("1_j32pa")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/pine_sapling.glb"
+tags = PackedStringArray("tree", "forest")

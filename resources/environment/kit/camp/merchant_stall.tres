@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/camp/merchant_stall.tscn" id="1_e1k22"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_4vsbe"]
+
+[resource]
+script = ExtResource("2_4vsbe")
+prop_id = &"merchant_stall"
+scene = ExtResource("1_e1k22")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/camp/merchant_stall.glb"
+tags = PackedStringArray("camp", "building")
+footprint_cells = Vector2i(2, 2)
+blocks_movement = true
+collision_policy = 1

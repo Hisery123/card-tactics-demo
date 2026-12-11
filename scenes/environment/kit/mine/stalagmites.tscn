@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/mine/stalagmites.glb" id="1_ekk8f"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ypher"]
+height = 1.8
+
+[node name="Stalagmites" type="Node3D" unique_id=102682597]
+
+[node name="Visual" type="Node3D" parent="." unique_id=1610616213 instance=ExtResource("1_ekk8f")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1486834945]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=1170288147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CylinderShape3D_ypher")

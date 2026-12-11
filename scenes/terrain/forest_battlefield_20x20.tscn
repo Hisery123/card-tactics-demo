@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bfqbyw7evsqnn" path="res://scripts/terrain/terrain_map_builder.gd" id="2_terrain_builder"]
 [ext_resource type="Resource" path="res://resources/terrain/maps/forest_battlefield_20x20.tres" id="3_map"]
 [ext_resource type="Resource" path="res://resources/terrain/terrain_kit_prototype.tres" id="4_tiles"]
-[ext_resource type="Resource" path="res://resources/terrain/materials/terrain_material_set_prototype.tres" id="5_materials"]
+[ext_resource type="Resource" path="res://resources/terrain/materials/forest/terrain_material_set_forest.tres" id="5_materials"]
 [ext_resource type="Script" uid="uid://c1nyo3gveqte6" path="res://scripts/terrain/terrain_edge_builder.gd" id="6_edge_builder"]
 [ext_resource type="Shader" uid="uid://pddr55pom2mt" path="res://shaders/terrain/terrain_pbr_blend.gdshader" id="6_nq2bk"]
 [ext_resource type="Texture2D" uid="uid://dsmthaqyds7nq" path="res://art/environments/terrain_kit/textures/shared/terrain_ao_white.svg" id="7_73bc4"]

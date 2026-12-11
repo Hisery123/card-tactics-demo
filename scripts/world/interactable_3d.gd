@@ -6,10 +6,16 @@ extends StaticBody3D
 
 var highlight_material := StandardMaterial3D.new()
 var model_mesh: MeshInstance3D
+## Optional child nodes shown while the interactable is available / used up
+## (e.g. closed and opened chest). Without them the legacy single mesh is used.
+var available_visual: Node3D
+var used_visual: Node3D
 
 
 func _ready() -> void:
 	model_mesh = get_node_or_null("MeshInstance3D") as MeshInstance3D
+	available_visual = get_node_or_null("AvailableVisual") as Node3D
+	used_visual = get_node_or_null("UsedVisual") as Node3D
 	highlight_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	highlight_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	highlight_material.albedo_color = Color(1.0, 0.9, 0.3, 0.28)
@@ -32,10 +38,22 @@ func get_interaction_prompt() -> String:
 
 
 func set_highlighted(enabled: bool) -> void:
+	var overlay: Material = highlight_material if enabled else null
 	if model_mesh != null:
-		model_mesh.material_overlay = highlight_material if enabled else null
+		model_mesh.material_overlay = overlay
+	for visual in [available_visual, used_visual]:
+		if visual == null:
+			continue
+		for mesh in visual.find_children("*", "MeshInstance3D", true, false):
+			(mesh as MeshInstance3D).material_overlay = overlay
 
 
 func _refresh_availability_visual() -> void:
+	var available := is_available()
+	if available_visual != null:
+		available_visual.visible = available
+		if used_visual != null:
+			used_visual.visible = not available
+		return
 	if model_mesh != null:
-		model_mesh.scale.y = 1.0 if is_available() else 0.55
+		model_mesh.scale.y = 1.0 if available else 0.55

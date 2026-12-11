@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/props/chest_closed.tscn" id="1_uedcv"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_r5fln"]
+
+[resource]
+script = ExtResource("2_r5fln")
+prop_id = &"chest_closed"
+scene = ExtResource("1_uedcv")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/props/chest_closed.glb"
+tags = PackedStringArray("interactable", "chest")

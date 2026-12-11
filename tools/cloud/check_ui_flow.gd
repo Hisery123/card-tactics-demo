@@ -134,5 +134,21 @@ func _run() -> void:
 	world.get_node("PauseMenu")._on_main_menu_pressed()
 	await frames(30)
 	expect(current_scene.scene_file_path == "res://scenes/ui/menu/main_menu.tscn" and not paused, "pause menu returns to the main menu")
+	# --- environment content: the valley and the mine build their three layers
+	change_scene_to_file("res://scenes/world/world_vertical_slice.tscn")
+	await frames(30)
+	var valley = current_scene
+	expect(valley.get_node_or_null("TerrainLayer/Surface/GeneratedTerrain/BlendedTerrainSurface") != null, "valley terrain surface is generated")
+	expect(valley.get_node("DecorationLayer/Props/GeneratedProps").get_child_count() > 500, "valley decoration props are placed")
+	expect(valley.get_node("DecorationLayer/GroundCover").get_child_count() == 1, "valley ground cover is scattered")
+	change_scene_to_file("res://scenes/world/dungeons/test_mine_dungeon.tscn")
+	await frames(30)
+	var mine = current_scene
+	expect(mine.get_node_or_null("TerrainLayer/Surface/GeneratedTerrain/BlendedTerrainSurface") != null, "mine terrain surface is generated")
+	expect(mine.get_node("DecorationLayer/Props/GeneratedProps").get_child_count() > 60, "mine decoration props are placed")
+	var mine_controller = mine.get_node("WorldCombatController")
+	mine_controller.start_combat(mine.get_node("GameplayLayer/EncounterTrigger"))
+	await frames(20)
+	expect(not mine.is_exploration_active() and mine_controller.combat_session.visible, "mine encounter starts in-place combat")
 	print("check_ui_flow: %s (%d failures)" % ["OK" if failures.is_empty() else "FAILED", failures.size()])
 	quit(1 if not failures.is_empty() else 0)

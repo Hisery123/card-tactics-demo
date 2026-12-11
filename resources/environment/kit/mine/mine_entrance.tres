@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/mine/mine_entrance.tscn" id="1_0ug71"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_nhpfr"]
+
+[resource]
+script = ExtResource("2_nhpfr")
+prop_id = &"mine_entrance"
+scene = ExtResource("1_0ug71")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/mine/mine_entrance.glb"
+tags = PackedStringArray("mine", "building", "interactable")
+footprint_cells = Vector2i(3, 2)

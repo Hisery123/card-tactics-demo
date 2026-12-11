@@ -1,22 +1,20 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/world_enemy_3d.gd" id="1"]
-[sub_resource type="StandardMaterial3D" id="Material"]
-albedo_color = Color(0.75, 0.13, 0.1, 1)
-[sub_resource type="CapsuleMesh" id="Mesh"]
-material = SubResource("Material")
-radius = 0.55
-height = 2.2
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_controller_visual_3d.tscn" id="2"]
 
 [node name="WorldControllerEnemy3D" type="Node3D" groups=["world_enemy"]]
 script = ExtResource("1")
 archetype = 2
 combatant_node_name = &"EnemyController"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("Mesh")
+[node name="VisualRoot" parent="." instance=ExtResource("2")]
 
 [node name="Label3D" type="Label3D" parent="."]
-position = Vector3(0, 1.6, 0)
+position = Vector3(0, 1.25, 0)
 billboard = 1
+no_depth_test = true
+pixel_size = 0.007
+modulate = Color(1, 0.78, 0.7, 1)
+outline_size = 10
 text = "织网术士"

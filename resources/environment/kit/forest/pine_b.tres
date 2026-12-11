@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/forest/pine_b.tscn" id="1_k4aje"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_dg778"]
+
+[resource]
+script = ExtResource("2_dg778")
+prop_id = &"pine_b"
+scene = ExtResource("1_k4aje")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/forest/pine_b.glb"
+tags = PackedStringArray("tree", "forest")
+footprint_cells = Vector2i(2, 2)
+blocks_movement = true
+collision_policy = 1

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TerrainPropDefinition" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/kit/mine/torch_stand.tscn" id="1_1oky8"]
+[ext_resource type="Script" path="res://scripts/terrain/terrain_prop_definition.gd" id="2_rg0x6"]
+
+[resource]
+script = ExtResource("2_rg0x6")
+prop_id = &"torch_stand"
+scene = ExtResource("1_1oky8")
+asset_status = 1
+source_asset_path = "res://art/environments/kit/models/mine/torch_stand.glb"
+tags = PackedStringArray("mine", "light")
+blocks_movement = true
+collision_policy = 1

@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/environments/kit/models/camp/banner_pole.glb" id="1_ccc4u"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xd035"]
+height = 3.5
+radius = 0.12
+
+[node name="BannerPole" type="Node3D" unique_id=14990024]
+
+[node name="Visual" type="Node3D" parent="." unique_id=496777926 instance=ExtResource("1_ccc4u")]
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=83564196]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=344160647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("CylinderShape3D_xd035")
