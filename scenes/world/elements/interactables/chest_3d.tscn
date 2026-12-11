@@ -11,6 +11,7 @@ size = Vector3(1.5, 1.2, 1.1)
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1")
+interact_sfx = &"chest_open"
 interaction_name = "宝箱"
 
 [node name="AvailableVisual" parent="." instance=ExtResource("v0")]

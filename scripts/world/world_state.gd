@@ -15,6 +15,16 @@ var return_scene_path: String = ""
 var return_spawn_id: StringName = &""
 var next_spawn_id: StringName = &""
 var return_context_stack: Array[Dictionary] = []
+## Free-form progress markers (tutorials seen, zones visited, demo finished).
+var story_flags: Dictionary = {}
+## Seconds spent in gameplay scenes since the current game started.
+var play_time_seconds: float = 0.0
+var play_time_running: bool = false
+
+
+func _process(delta: float) -> void:
+	if play_time_running and not get_tree().paused:
+		play_time_seconds += delta
 
 
 ## Restores the fresh-session state. Called when a new game starts.
@@ -32,6 +42,9 @@ func reset() -> void:
 	return_spawn_id = &""
 	next_spawn_id = &""
 	return_context_stack = []
+	story_flags = {}
+	play_time_seconds = 0.0
+	play_time_running = false
 	state_changed.emit()
 
 

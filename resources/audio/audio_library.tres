@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="AudioLibrary" load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/audio_library.gd" id="script"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/music/music_battle.ogg" id="a0"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/music/music_dungeon.ogg" id="a1"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/music/music_forest.ogg" id="a2"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/music/music_menu.ogg" id="a3"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/music/stinger_defeat.ogg" id="a4"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/music/stinger_demo_complete.ogg" id="a5"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/music/stinger_victory.ogg" id="a6"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/ambience/ambience_cave.ogg" id="a7"]
+[ext_resource type="AudioStreamOggVorbis" path="res://audio/ambience/ambience_forest.ogg" id="a8"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/attack_swing.wav" id="a9"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/blink.wav" id="a10"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/bow_shot.wav" id="a11"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/card_cancel.wav" id="a12"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/card_place.wav" id="a13"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/card_select.wav" id="a14"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/chest_open.wav" id="a15"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/coin.wav" id="a16"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/death.wav" id="a17"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/ui_deny.wav" id="a18"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/footstep.wav" id="a19"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/hit_impact.wav" id="a20"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/hurt.wav" id="a21"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/interact.wav" id="a22"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/magic_cast.wav" id="a23"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/objective.wav" id="a24"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/ore_mine.wav" id="a25"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/round_start.wav" id="a26"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/status_apply.wav" id="a27"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/teleport.wav" id="a28"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/ui_back.wav" id="a29"]
+[ext_resource type="AudioStreamWAV" path="res://audio/sfx/ui_click.wav" id="a30"]
+
+[resource]
+script = ExtResource("script")
+music = {
+&"music_battle": ExtResource("a0"),
+&"music_dungeon": ExtResource("a1"),
+&"music_forest": ExtResource("a2"),
+&"music_menu": ExtResource("a3"),
+&"stinger_defeat": ExtResource("a4"),
+&"stinger_demo_complete": ExtResource("a5"),
+&"stinger_victory": ExtResource("a6")
+}
+ambience = {
+&"ambience_cave": ExtResource("a7"),
+&"ambience_forest": ExtResource("a8")
+}
+sfx = {
+&"attack_swing": ExtResource("a9"),
+&"blink": ExtResource("a10"),
+&"bow_shot": ExtResource("a11"),
+&"card_cancel": ExtResource("a12"),
+&"card_place": ExtResource("a13"),
+&"card_select": ExtResource("a14"),
+&"chest_open": ExtResource("a15"),
+&"coin": ExtResource("a16"),
+&"death": ExtResource("a17"),
+&"ui_deny": ExtResource("a18"),
+&"footstep": ExtResource("a19"),
+&"hit_impact": ExtResource("a20"),
+&"hurt": ExtResource("a21"),
+&"interact": ExtResource("a22"),
+&"magic_cast": ExtResource("a23"),
+&"objective": ExtResource("a24"),
+&"ore_mine": ExtResource("a25"),
+&"round_start": ExtResource("a26"),
+&"status_apply": ExtResource("a27"),
+&"teleport": ExtResource("a28"),
+&"ui_back": ExtResource("a29"),
+&"ui_click": ExtResource("a30")
+}

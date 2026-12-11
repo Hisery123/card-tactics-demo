@@ -30,6 +30,8 @@ var game_mode: GameMode = GameMode.EXPLORATION
 func _ready() -> void:
 	if zone_data != null:
 		WorldState.current_zone_id = zone_data.zone_id
+		WorldState.story_flags[StringName("visited_%s" % zone_data.zone_id)] = true
+	WorldState.play_time_running = true
 	for path in waypoint_paths:
 		var waypoint := get_node(path) as Waypoint3D
 		if waypoint != null:
@@ -160,6 +162,7 @@ func _teleport_to_waypoint(index: int) -> void:
 	var target := waypoints[index]
 	if not WorldState.has_flag(WorldState.activated_waypoints, target.waypoint_id):
 		return
+	AudioManager.play_sfx(&"teleport")
 	party_avatar.global_position = target.get_spawn_position()
 	party_avatar.stop_movement()
 	_close_panels()

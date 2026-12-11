@@ -1,5 +1,6 @@
 [gd_scene load_steps=8 format=3]
 
+[ext_resource type="Script" path="res://scripts/audio/scene_audio.gd" id="scene_audio"]
 [ext_resource type="Theme" path="res://resources/ui/fantasy_theme.tres" id="1"]
 [ext_resource type="Script" path="res://scripts/ui/menu/main_menu.gd" id="2"]
 [ext_resource type="Shader" path="res://shaders/ui/menu_backdrop.gdshader" id="3"]
@@ -149,3 +150,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
+
+[node name="SceneAudio" type="Node" parent="."]
+script = ExtResource("scene_audio")
+music = &"music_menu"
+ambience = &""
+combat_music = &""

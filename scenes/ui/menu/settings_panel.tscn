@@ -97,6 +97,56 @@ layout_mode = 2
 text = "80%"
 horizontal_alignment = 2
 
+[node name="MusicRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Center/Panel/VBox/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "音乐音量"
+
+[node name="MusicSlider" type="HSlider" parent="Center/Panel/VBox/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 70.0
+
+[node name="MusicValue" type="Label" parent="Center/Panel/VBox/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "70%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Center/Panel/VBox/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "音效音量"
+
+[node name="SfxSlider" type="HSlider" parent="Center/Panel/VBox/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+step = 5.0
+value = 85.0
+
+[node name="SfxValue" type="Label" parent="Center/Panel/VBox/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "85%"
+horizontal_alignment = 2
+
 [node name="Separator2" type="HSeparator" parent="Center/Panel/VBox"]
 layout_mode = 2
 

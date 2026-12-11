@@ -8,6 +8,10 @@ signal closed
 @onready var vsync_toggle: CheckButton = %VsyncToggle
 @onready var volume_slider: HSlider = %VolumeSlider
 @onready var volume_value: Label = %VolumeValue
+@onready var music_slider: HSlider = %MusicSlider
+@onready var music_value: Label = %MusicValue
+@onready var sfx_slider: HSlider = %SfxSlider
+@onready var sfx_value: Label = %SfxValue
 @onready var back_button: Button = %BackButton
 
 
@@ -19,6 +23,9 @@ func _ready() -> void:
 	display_option.item_selected.connect(_on_display_selected)
 	vsync_toggle.toggled.connect(_on_vsync_toggled)
 	volume_slider.value_changed.connect(_on_volume_changed)
+	music_slider.value_changed.connect(_on_music_changed)
+	sfx_slider.value_changed.connect(_on_sfx_changed)
+	sfx_slider.drag_ended.connect(func(_changed: bool) -> void: AudioManager.play_sfx(&"hit_impact"))
 	back_button.pressed.connect(close)
 
 
@@ -26,6 +33,8 @@ func open() -> void:
 	display_option.select(display_option.get_item_index(GameSettings.display_mode))
 	vsync_toggle.set_pressed_no_signal(GameSettings.vsync_enabled)
 	volume_slider.set_value_no_signal(GameSettings.master_volume * 100.0)
+	music_slider.set_value_no_signal(GameSettings.music_volume * 100.0)
+	sfx_slider.set_value_no_signal(GameSettings.sfx_volume * 100.0)
 	_refresh_volume_label()
 	visible = true
 	back_button.grab_focus()
@@ -58,5 +67,17 @@ func _on_volume_changed(value: float) -> void:
 	_refresh_volume_label()
 
 
+func _on_music_changed(value: float) -> void:
+	GameSettings.music_volume = value / 100.0
+	_refresh_volume_label()
+
+
+func _on_sfx_changed(value: float) -> void:
+	GameSettings.sfx_volume = value / 100.0
+	_refresh_volume_label()
+
+
 func _refresh_volume_label() -> void:
 	volume_value.text = "%d%%" % roundi(volume_slider.value)
+	music_value.text = "%d%%" % roundi(music_slider.value)
+	sfx_value.text = "%d%%" % roundi(sfx_slider.value)

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/audio/scene_audio.gd" id="scene_audio"]
+[ext_resource type="Script" path="res://scripts/world/environment/occlusion_fader.gd" id="occlusion_fader"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menu/pause_menu.tscn" id="pause_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/world/world_hud.tscn" id="world_hud"]
 [ext_resource type="Script" path="res://scripts/world/world_scene_3d.gd" id="world"]
@@ -115,6 +117,8 @@ position = Vector3(1, 0, -33.8)
 interaction_name = "返回地面"
 stable_id = &"exit_test_mine"
 dungeon_id = &"dungeon_test_mine"
+completion_encounter_id = &"encounter_mine_01"
+completion_scene = "res://scenes/ui/menu/demo_complete.tscn"
 
 [node name="WorldEnemies" type="Node3D" parent="GameplayLayer"]
 
@@ -176,3 +180,13 @@ script = ExtResource("combat_controller")
 combat_session_scene = ExtResource("combat_session")
 
 [node name="WorldHUD" parent="." instance=ExtResource("world_hud")]
+
+[node name="SceneAudio" type="Node" parent="."]
+script = ExtResource("scene_audio")
+music = &"music_dungeon"
+ambience = &"ambience_cave"
+combat_music = &"music_battle"
+
+[node name="OcclusionFader" type="Node" parent="DecorationLayer"]
+script = ExtResource("occlusion_fader")
+target_path = NodePath("../../PartyAvatar3D")

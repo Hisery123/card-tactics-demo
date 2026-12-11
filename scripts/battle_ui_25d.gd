@@ -41,6 +41,7 @@ const COCOON_CARD: CardData = preload("res://cards/cocoon.tres")
 @onready var enemy_panel: VBoxContainer = %EnemyPanel
 @onready var feedback_layer: BattleFeedbackLayer = %FeedbackLayer
 @onready var result_overlay: BattleResultOverlay = %ResultOverlay
+@onready var battle_tutorial: TutorialHint = %BattleTutorial
 @onready var targeting_controller: TargetingController3D = get_node(targeting_controller_path)
 @onready var battle_manager: BattleManager25D = get_node(battle_manager_path)
 @onready var ghost_manager: PredictionGhostManager3D = get_node(ghost_manager_path)
@@ -193,6 +194,7 @@ func _on_targeting_cancelled() -> void:
 
 func _on_command_planned(beat_index: int, command: CardCommand, source: PlanningController3D) -> void:
 	if source == planning_controller:
+		AudioManager.play_sfx(&"card_place")
 		action_slots_manager.commit_command(beat_index, command)
 		hand_manager.clear_selection()
 		targeting_controller.cancel_targeting()
@@ -207,6 +209,7 @@ func _on_pop_requested(beat_index: int) -> void:
 
 func _on_command_removed(beat_index: int, _command: CardCommand, source: PlanningController3D) -> void:
 	if source == planning_controller:
+		AudioManager.play_sfx(&"card_cancel")
 		action_slots_manager.apply_card_pop(beat_index, true)
 	_refresh_world_plan_highlights()
 	_update_start_button()
@@ -241,6 +244,7 @@ func _on_battle_state_changed() -> void:
 
 
 func _on_round_rejected(reason: String) -> void:
+	AudioManager.play_sfx(&"ui_deny")
 	_set_status(reason, true)
 	_update_start_button()
 
@@ -334,6 +338,7 @@ func _announce_battle_start() -> void:
 	_result_shown = false
 	_refresh_phase_display()
 	feedback_layer.announce("战斗开始", "第 1 回合　·　规划你的行动", 1.0)
+	battle_tutorial.show_once()
 
 
 func _show_result() -> void:

@@ -123,11 +123,12 @@ func _finish_combat(player_victory: bool) -> void:
 	else:
 		active_encounter.reset_after_defeat()
 	_set_session_active(false)
-	if not player_victory:
-		combat_session.queue_free()
-		combat_session = null
-		battle_manager = null
-		call_deferred(&"_prepare_combat_session")
+	# Every battle starts from a fresh session (as it already did after a defeat
+	# and when entering another zone), so one scene can hold several encounters.
+	combat_session.queue_free()
+	combat_session = null
+	battle_manager = null
+	call_deferred(&"_prepare_combat_session")
 	party_avatar.global_position = party_return_position
 	party_avatar.set_exploration_enabled(true)
 	world_camera.current = true

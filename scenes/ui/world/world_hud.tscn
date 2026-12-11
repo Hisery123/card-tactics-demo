@@ -1,5 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/world/objective_tracker.gd" id="tracker"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_hint.tscn" id="hint"]
 [ext_resource type="Script" path="res://scripts/ui/world/world_hud.gd" id="1"]
 [ext_resource type="Theme" path="res://resources/ui/fantasy_theme.tres" id="2"]
 [ext_resource type="Texture2D" path="res://art/ui/icons/res_gold.svg" id="gold"]
@@ -203,6 +205,44 @@ grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
+[node name="ObjectiveTracker" type="PanelContainer" parent="Root"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 196.0
+offset_right = 348.0
+offset_bottom = 300.0
+mouse_filter = 2
+theme_type_variation = &"HudPlate"
+script = ExtResource("tracker")
+
+[node name="VBox" type="VBoxContainer" parent="Root/ObjectiveTracker"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ProgressLabel" type="Label" parent="Root/ObjectiveTracker/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TinyLabel"
+theme_override_colors/font_color = Color(0.91, 0.78, 0.47, 1)
+text = "主线目标"
+
+[node name="ObjectiveLabel" type="Label" parent="Root/ObjectiveTracker/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_type_variation = &"SmallLabel"
+text = "目标"
+autowrap_mode = 3
+
+[node name="SideLabel" type="Label" parent="Root/ObjectiveTracker/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TinyLabel"
+text = "宝箱 0 / 0"
+
 [node name="ModalDim" type="ColorRect" parent="Root"]
 unique_name_in_owner = true
 visible = false
@@ -348,3 +388,14 @@ custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "关闭"
+
+[node name="ExploreTutorial" parent="Root" instance=ExtResource("hint")]
+unique_name_in_owner = true
+layout_mode = 1
+flag = &"tutorial_explore"
+title = "探索指引"
+body = "· 右键点击地面移动队伍。
+· 右键点击宝箱、矿脉、商店、传送石等物体与之互动。
+· 屏幕左侧会显示当前的主线目标。
+· 走近敌人会进入战斗。
+· 按 Esc 打开菜单，可调整音量或重新开始。"

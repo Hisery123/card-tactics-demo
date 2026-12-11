@@ -67,6 +67,12 @@ custom_minimum_size = Vector2(320, 58)
 layout_mode = 2
 text = "设置"
 
+[node name="RestartButton" type="Button" parent="PauseRoot/Center/MenuPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 58)
+layout_mode = 2
+text = "重新开始"
+
 [node name="MainMenuButton" type="Button" parent="PauseRoot/Center/MenuPanel/VBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 58)

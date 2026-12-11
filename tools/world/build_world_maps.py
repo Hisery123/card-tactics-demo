@@ -186,6 +186,7 @@ def forest_valley():
     m.ellipse(7.5, 41, 3.6, 3.2, token="G", feature="o", wobble=0.08)       # treasure nook
     m.ellipse(36, 31, 4.6, 4.2, token="D", feature=".", wobble=0.08)        # ore quarry
     m.ellipse(36, 31, 2.2, 2.0, token="S")
+    m.ellipse(22, 21.5, 7.0, 5.2, token="D", feature=".", wobble=0.06)        # gate skirmish clearing
     m.ellipse(22, 14, 7.5, 4.6, token="D", feature=".", height=0.0, wobble=0.05)   # mine yard
     m.ellipse(22, 12, 4.0, 3.2, token="S", height=0.0)
     # Roads.
@@ -212,6 +213,7 @@ def forest_valley():
     # Keep the battle clearing and the camp centre free of scattered props.
     m.props = [p for p in m.props if not (math.hypot((p[1] - 22) / 8.0, (p[2] - 34) / 6.0) < 1.0 and p[0] != "flowers_blue")]
     m.props = [p for p in m.props if not (math.hypot((p[1] - 22) / 6.5, (p[2] - 55) / 3.6) < 1.0)]
+    m.props = [p for p in m.props if not (math.hypot((p[1] - 22) / 6.2, (p[2] - 21.5) / 4.4) < 1.0)]
     tall = ("pine_a", "pine_b", "broadleaf_a", "broadleaf_b")
     m.props = [p for p in m.props if not (p[0] in tall and m.feature[p[2]][p[1]] != "#" and blocks_view(m, p[1], p[2]))]
 
@@ -234,7 +236,7 @@ def forest_valley():
         m.place_at(rng.choice(["pine_a", "broadleaf_a", "pine_b"]), x, y, rng.uniform(0, 360), rng.uniform(0.9, 1.15))
 
     # --- Road dressing.
-    for x, y, yaw in ((23.6, 47.0, 0), (17.0, 42.6, 90), (23.8, 25.0, 0), (20.6, 19.0, 180)):
+    for x, y, yaw in ((23.6, 47.0, 0), (17.0, 42.6, 90), (25.2, 27.4, 0), (17.6, 17.2, 180)):
         m.place_at("lantern_post", x, y, yaw)
     m.place_at("signpost", 17.4, 40.6, -40)
     m.place_at("signpost", 29.8, 31.6, 60)
