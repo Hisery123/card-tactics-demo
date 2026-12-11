@@ -1,12 +1,14 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/visuals/enemy_visual_3d.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://art/characters/enemy/enemy_base_v01.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://art/characters/enemy/enemy_rigged_v01.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://art/characters/enemy/enemy_base_v01.glb" id="3_base"]
 
 [node name="VisualRoot" type="Node3D"]
 position = Vector3(0, -1.1, 0)
 rotation_degrees = Vector3(0, -90, 0)
 scale = Vector3(1.167437, 1.167437, 1.167437)
 script = ExtResource("1_script")
+material_source_scene = ExtResource("3_base")
 
 [node name="EnemyModel" parent="." instance=ExtResource("2_model")]

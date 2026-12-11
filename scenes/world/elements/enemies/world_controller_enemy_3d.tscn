@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/world_enemy_3d.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/characters/enemy_visual_3d.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_controller_visual_3d.tscn" id="2"]
 
 [node name="WorldControllerEnemy3D" type="Node3D" groups=["world_enemy"]]
 script = ExtResource("1")

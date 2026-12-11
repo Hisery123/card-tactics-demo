@@ -8,7 +8,8 @@
 [ext_resource type="Script" path="res://scripts/world/party_follower_3d.gd" id="follower"]
 [ext_resource type="Script" path="res://scripts/world/world_combat_controller.gd" id="combat_controller"]
 [ext_resource type="PackedScene" path="res://scenes/battlefield_25d.tscn" id="combat_session"]
-[ext_resource type="PackedScene" path="res://scenes/characters/bard_visual_3d.tscn" id="bard"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="bard"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="mage"]
 [ext_resource type="Script" path="res://scripts/terrain/terrain_map_builder.gd" id="map_builder"]
 [ext_resource type="Script" path="res://scripts/terrain/terrain_edge_builder.gd" id="edge_builder"]
 [ext_resource type="Script" path="res://scripts/terrain/terrain_prop_builder.gd" id="prop_builder"]
@@ -193,7 +194,7 @@ collision_mask = 0
 script = ExtResource("follower")
 leader_path = NodePath("../PartyAvatar3D")
 
-[node name="BardVisual3D" parent="PartyFollower3D" instance=ExtResource("bard")]
+[node name="BardVisual3D" parent="PartyFollower3D" instance=ExtResource("mage")]
 
 [node name="CameraRig" type="Node3D" parent="."]
 position = Vector3(1.0, 1.1, 52.2)

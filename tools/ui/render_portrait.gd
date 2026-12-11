@@ -39,10 +39,22 @@ func _initialize() -> void:
 		first = false
 	var top := bounds.position.y + bounds.size.y
 	var focus := Vector3(bounds.get_center().x, top - bounds.size.y * 0.15, bounds.get_center().z)
+	var frame_height := bounds.size.y
+	# Prefer the head bone, so hats and weapons do not push the face out of frame.
+	var skeletons := model.find_children("*", "Skeleton3D", true, false)
+	if not skeletons.is_empty():
+		var skeleton := skeletons[0] as Skeleton3D
+		var head := skeleton.find_bone("head")
+		var root_bone := skeleton.find_bone("root")
+		if head >= 0:
+			var head_position := skeleton.global_transform * skeleton.get_bone_global_pose(head).origin
+			var feet := skeleton.global_transform * skeleton.get_bone_global_pose(maxi(root_bone, 0)).origin
+			frame_height = (head_position.y - feet.y) * 1.2
+			focus = head_position + Vector3(0.0, frame_height * 0.06, 0.0)
 	var camera := Camera3D.new()
 	camera.fov = 28.0
 	world.add_child(camera)
-	camera.global_position = focus + Vector3(0.25, 0.05, 1.0).normalized() * bounds.size.y * 0.72
+	camera.global_position = focus + Vector3(0.25, 0.05, 1.0).normalized() * frame_height * 0.86
 	camera.look_at(focus)
 	camera.current = true
 	for i in 10:

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CharacterLoadout" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/character_loadout.gd" id="loadout"]
+[ext_resource type="Script" path="res://scripts/visuals/character_attachment.gd" id="attachment"]
+[ext_resource type="PackedScene" path="res://art/characters/gear/cloak_blue.glb" id="cloak_blue"]
+[ext_resource type="PackedScene" path="res://art/characters/gear/wizard_hat.glb" id="wizard_hat"]
+[ext_resource type="PackedScene" path="res://art/characters/gear/wizard_staff.glb" id="wizard_staff"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("attachment")
+bone_name = &"hand.R"
+scene = ExtResource("wizard_staff")
+position = Vector3(0, -0.04, 0)
+rotation_degrees = Vector3(180, 0, 0)
+scale = 1.0
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("attachment")
+bone_name = &"head"
+scene = ExtResource("wizard_hat")
+position = Vector3(0, 0.3, 0.0)
+rotation_degrees = Vector3(0, 0, 0)
+scale = 0.92
+
+[sub_resource type="Resource" id="a2"]
+script = ExtResource("attachment")
+bone_name = &"chest"
+scene = ExtResource("cloak_blue")
+position = Vector3(0, 0.36, -0.1)
+rotation_degrees = Vector3(0, 0, 0)
+scale = 1.0
+
+[resource]
+script = ExtResource("loadout")
+display_name = "罗文（秘术师）"
+tint = Color(0.74, 0.84, 1.0, 1)
+body_scale = Vector3(1, 1, 1)
+attachments = Array[ExtResource("attachment")]([SubResource("a0"), SubResource("a1"), SubResource("a2")])

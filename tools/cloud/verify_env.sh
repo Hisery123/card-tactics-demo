@@ -26,6 +26,7 @@ step blender_smoke_glb  blender --background --python tools/blender/smoke/genera
 step godot_import_glb   godot --headless --import
 step smoke_asset_check  godot --headless --script res://tools/cloud/check_smoke_asset.gd
 step ui_flow_check      godot --headless --script res://tools/cloud/check_ui_flow.gd
+step character_anim    godot --headless --script res://tools/cloud/check_character_animation.gd
 step vfx_regression     bash -c 'out="$(timeout 300 godot --headless --script res://tools/vfx_regression.gd 2>&1)"; echo "$out"; grep -q "VFX REGRESSION failures=0" <<<"$out"'
 step project_load_check godot --headless --script res://tools/cloud/check_project.gd
 if [ "${1:-}" = "--with-export" ]; then
@@ -34,5 +35,6 @@ if [ "${1:-}" = "--with-export" ]; then
   step packed_scene_run bash -c 'cd /tmp && out="$(timeout 180 godot --headless --main-pack "$OLDPWD/build/linux/card_tactics.pck" --quit-after 120 2>&1)"; echo "$out"; ! grep -q ERROR <<<"$out"'
 fi
 grep -h "^check_" "$LOG_DIR"/smoke_asset_check.log "$LOG_DIR"/ui_flow_check.log "$LOG_DIR"/project_load_check.log
+grep -h "^CHARACTER ANIMATION" "$LOG_DIR"/character_anim.log
 grep -h "^VFX REGRESSION" "$LOG_DIR"/vfx_regression.log 2>/dev/null
 exit $failed

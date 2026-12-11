@@ -1,7 +1,8 @@
 # PROJECT_STATE
 
 > 给新会话的交接文档。开始工作前先读 `AGENTS.md` 与 `docs/PROJECT_DEVELOPMENT_GUIDELINES.md`。
-> 最后更新：2026-12-10（完整地图与环境美术阶段，v0.4.0）
+> 最后更新：2026-12-11（角色模型与动画系统阶段，v0.5.0）
+> 资产来源、许可证与精修建议见根目录 `ASSET_REGISTRY.md`。
 > **正式仓库：`Hisery123/card-tactics-demo`。** 旧仓库 `card-tactics-prototype` 只作历史来源，不再修改。
 
 ## 最终目标
@@ -17,7 +18,7 @@
 | 用途 | 命令 |
 | --- | --- |
 | 安装工具链（幂等） | `bash tools/cloud/setup_env.sh` |
-| 全流程验证（应 14 步全过） | `bash tools/cloud/verify_env.sh --with-export` |
+| 全流程验证（应 15 步全过） | `bash tools/cloud/verify_env.sh --with-export` |
 | 导入资源 | `godot --headless --import` |
 | 无头运行游戏 / 场景 | `godot --headless --quit-after 120 [res://场景.tscn]` |
 | 截取真实画面（软件渲染） | `bash tools/cloud/screenshot.sh res://场景.tscn 输出.png [帧数]` |
@@ -26,6 +27,12 @@
 | UI 全流程截图（主要界面 9 张） | `bash tools/cloud/screenshot_ui_flow.sh <输出目录>` |
 | UI 流程自动检查（无头） | `godot --headless --script res://tools/cloud/check_ui_flow.gd` |
 | VFX 回归测试（新仓库自带） | `godot --headless --script res://tools/vfx_regression.gd` |
+| 角色动画检查（无头，27 项） | `godot --headless --script res://tools/cloud/check_character_animation.gd` |
+| 重新绑定敌人并生成全部角色动作 | `blender --background --python tools/blender/characters/build_character_animations.py` |
+| 重新生成角色装备（12 件） | `blender --background --python tools/blender/characters/build_character_gear.py` |
+| 新 GLB 首次导入后启用顶点色导入脚本 | `bash tools/art/set_kit_import_script.sh` 后再 `godot --headless --import` |
+| 重拍头像 | `xvfb-run -a godot --rendering-driver opengl3 --resolution 512x512 --script res://tools/ui/render_portrait.gd -- <变体场景> <输出.png> 0` |
+| 录制角色动画展示（MP4 + GIF） | `bash tools/cloud/record_character_showcase.sh <输出目录>` |
 | 重新生成环境模型（45 个） | `blender --background --python tools/blender/environment/build_environment_kit.py` |
 | 重新生成模型封装场景与道具定义 | `godot --headless --import` 后 `godot --headless --script res://tools/world/build_kit_scenes.gd` |
 | 重新生成地表贴图 | `~/.local/share/card-tactics-tools/blender-venv/bin/python tools/art/generate_terrain_textures.py` |
@@ -36,6 +43,45 @@
 
 - Godot 4.7-stable；Blender 5.2.5（`bpy` 模块 + `tools/cloud/blender_cli.py`，仅后台模式）。
 - 验证细节与限制见 `docs/CLOUD_ENV_VERIFICATION.md`。
+
+## 角色模型与动画系统（本阶段）
+
+### 角色
+
+五个单位共用两个基础模型，通过“装备方案”区分（详见 `ASSET_REGISTRY.md` 的角色一览）：
+
+- 英雄：艾琳（短剑 + 鲁特琴）、罗文（法师帽 + 蓝斗篷 + 发光法杖、偏冷色调）。
+- 敌人：裂牙掠夺者（绿色、放大、战斧 + 尖刺肩甲）、灰羽射手（浅灰、缩小、弓 + 箭袋 + 披风）、织网术士（紫色、蛛网法杖 + 披肩）。
+- 原有的高质量模型文件没有被覆盖：敌人的绑定版本是新文件 `enemy_rigged_v01.glb`，bard 的新动作在单独的 `bard_animations_v01.glb` 里。
+
+### 动画
+
+| 状态 | Bard | 敌人 | 触发 |
+| --- | --- | --- | --- |
+| Idle | 原有 | 新生成 | 不移动时 |
+| Run | 新生成 | 新生成 | 正常移动 |
+| Walk | 原有 | 新生成 | 移动且被减速（`current_move_speed_multiplier < 1`） |
+| Attack | 新生成 | 新生成 | 普通攻击触发（resolver 的 `attack` 阶段） |
+| Cast | 新生成 | 新生成 | 技能施放（`cast`、`blink_out` 阶段） |
+| Hit | 新生成 | 新生成 | 生命值减少且未死亡 |
+| Death | 新生成 | 新生成 | `died` 信号；播放一次并停在最后一帧 |
+
+Attack / Cast / Hit 播完后自动回到 Idle / Run / Walk。
+
+### 结构（逻辑与表现分离）
+
+- `scripts/visuals/character_visual_3d.gd`（`CharacterVisual3D`）：通用角色表现。只读取父节点已有的 `is_moving`、`velocity`、
+  `current_move_speed_multiplier`，负责动画状态、朝向、材质和装备。任何带同名动画的模型都能用；缺少的状态会被跳过。
+  `BardVisual3D` 与敌人脚本现在只是它的空子类（保留旧引用）。
+- `scripts/visuals/combat_animation_director.gd`（`CombatAnimationDirector`，挂在 `battlefield_25d.tscn`）：只**监听**
+  resolver 的表现阶段和单位的生命 / 死亡信号，再调用角色表现的 `play_attack()` 等方法；不向战斗逻辑回传任何东西。
+  战斗判定、移动速度、伤害、结算时序都没有改（自动检查里有“移动速度未变”“伤害数值未变”两项）。
+- 死亡：战斗逻辑会把死亡单位设为不可见，所以导演把它的视觉节点移到战场根节点下，让倒地动画和尸体保持可见。
+- `CharacterLoadout` / `CharacterAttachment`（`scripts/visuals/`）：色调、体型缩放、骨骼挂点装备。
+- 动画定义在 `build_character_animations.py` 的 `POSES` 里，用角色空间的关键姿势描述，同一套定义可驱动任何使用这套骨骼命名的骨架。
+- 替换方法：换模型 → 改变体场景里的模型引用；换某个动作 → 在 Blender 里导出同名动作；换装备 → 改装备方案资源。
+- 探索与战斗使用同一批变体场景；探索中的跟随者是罗文。
+- 展示场景：`scenes/characters/character_showcase.tscn`（五个单位循环播放全部状态）。
 
 ## 地图与环境美术（本阶段）
 
@@ -180,22 +226,20 @@
 ## 已知问题与待定事项
 
 1. 游戏标题、单位名、区域名仍是占位名。
-2. 新模型是程序化生成的低多边形风格（每个 40–700 三角面），低于 `ENVIRONMENT_ASSET_SPEC.md` 里树木 2k–6k 面的目标，
-   与现有手绘贴图的灌木、岩石并排时风格略有差异；需要用户视觉验收后决定是否精修。
-3. 崖壁是按格子生成的垂直墙面，轮廓呈阶梯状，靠岩石道具遮挡；地表材质按格子混合，石地与泥地交界处能看出方块感。
-4. 探索镜头是固定角度，靠近地图东南侧的高树仍可能遮挡角色（生成地图时已剔除道路和空地东南方向的高树，但没有做遮挡淡出）。
-5. 探索角色没有重力，地图的可行走区域是平的；高度只用于不可进入的山崖。没有做水面。
-6. 每张地图只有一场原地遭遇战：`WorldCombatController` 胜利后不会重建战斗会话，同一场景放第二场需要先决定“战斗之间是否回复生命”等规则，本阶段未改。
-7. 森林资产许可证仍未核实（见 `art/environments/forest/ASSET_PROVENANCE.md`）；用户提供的 4 张参考图只作为风格方向，没有放进仓库。
-8. `prepare_forest_vertical_slice_assets.py` 依赖本地 `D:\art\asset\` 源模型，云端无法运行；替代方案是上面的环境模型生成脚本。
-9. 敌人头像仍是图标；两位英雄共用同一个模型；单位头顶血条里的名字很小。
-10. 游戏内尚无音频。旧 2D 战斗场景未维护。
-11. 云端只能验证静态画面；帧率、动效、VFX 观感需要在真实 Windows 上验收（道具约 900 个、未做 LOD / 合批）。
-12. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块。
+2. 新动作是脚本写的关键姿势动画：没有手指、没有武器轨迹，攻击对所有单位都是右手挥击（弓手不会拉弓，法师用法杖挥击 / 双手前推施法）。
+3. 敌人蒙皮权重是按距离自动算的，肩部、髋部和披挂物在大动作下会有拉伸；装备是刚体，斗篷不会飘动，倒地时会穿插。
+4. 两名英雄仍是同一张脸和同一套衣服，靠帽子、斗篷、武器和色调区分；装备是低多边形顶点色风格，和写实贴图的角色本体有风格差。
+5. 死亡单位的尸体会留在战场上直到战斗会话结束；受击动画在单位移动中也会播放（会有短暂滑步）。
+6. 环境方面的遗留问题不变：模型面数偏低、崖壁阶梯状、地表混合有方块感、固定镜头下东南侧高树可能遮挡、无水面。
+7. 每张地图只有一场原地遭遇战（同一场景放第二场需要先定规则）。
+8. 资产许可证：bard、敌人、灌木、岩石等“用户提供”的资产来源未核实，见 `ASSET_REGISTRY.md`。
+9. 游戏内尚无音频。旧 2D 战斗场景未维护。单位头顶血条里的名字很小。
+10. 云端只能看静态画面和录制的低帧率视频；动作手感、帧率需要在真实 Windows 上验收。
+11. `download.blender.org` 被网络策略拒绝，只能用 `bpy` 模块；`prepare_forest_vertical_slice_assets.py` 依赖本地源模型，云端无法运行。
 
 ## 下一阶段任务
 
-1. 根据用户对 v0.4.0 画面的验收意见精修：模型细节、崖壁轮廓、地表混合、镜头遮挡淡出。
-2. 角色与敌人：攻击 / 受击 / 倒下动画，敌人头像，头顶血条重做。
-3. 更多遭遇战与规则决定（战斗间回复、多场遭遇），商人 NPC，水面等环境元素。
-4. 音频与性能优化（LOD、合批、MultiMesh 化的树木）。
+1. 根据用户对 v0.5.0 的验收意见，定向修改或替换模型与动作（优先：敌人蒙皮、攻击 / 施法动作、英雄 2 的专属外观）。
+2. 职业化动作：弓手拉弓、法师持杖施法等按单位区分的 Attack / Cast。
+3. 音频（脚步、攻击、技能、环境音、音乐）。
+4. 更多遭遇战与规则决定、商人 NPC、性能优化（LOD、合批）。

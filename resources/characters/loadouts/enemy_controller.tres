@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterLoadout" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/character_loadout.gd" id="loadout"]
+[ext_resource type="Script" path="res://scripts/visuals/character_attachment.gd" id="attachment"]
+[ext_resource type="PackedScene" path="res://art/characters/gear/mantle_purple.glb" id="mantle_purple"]
+[ext_resource type="PackedScene" path="res://art/characters/gear/web_staff.glb" id="web_staff"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("attachment")
+bone_name = &"hand.R"
+scene = ExtResource("web_staff")
+position = Vector3(0, -0.22, 0)
+rotation_degrees = Vector3(180, 0, 0)
+scale = 1.0
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("attachment")
+bone_name = &"chest"
+scene = ExtResource("mantle_purple")
+position = Vector3(0, 0.4, -0.2)
+rotation_degrees = Vector3(0, 0, 0)
+scale = 1.55
+
+[resource]
+script = ExtResource("loadout")
+display_name = "织网术士"
+tint = Color(0.86, 0.72, 1.05, 1)
+body_scale = Vector3(0.96, 1.02, 0.96)
+attachments = Array[ExtResource("attachment")]([SubResource("a0"), SubResource("a1")])
