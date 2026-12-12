@@ -17,6 +17,7 @@ damage = 10
 range_distance = 800.0
 projectile_width = 60.0
 ability_params = {
+"animation": "Volley",
 "archetype": "area",
 "damage_per_charge": 4.0,
 "farcast_damage": 4.0,

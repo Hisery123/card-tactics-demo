@@ -16,6 +16,7 @@ action_timing = 1
 cast_target_policy = 2
 move_distance = 200.0
 ability_params = {
+"animation": "none",
 "archetype": "move",
 "moves_caster": true,
 "tide_cost": 1.0

@@ -28,6 +28,7 @@ ability_params = {
 "origin": "predicted",
 "type": "direction"
 }],
+"animation": "PowerShot",
 "archetype": "projectile"
 }
 cast_vfx = &"cast_arrow"

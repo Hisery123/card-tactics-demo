@@ -18,6 +18,7 @@ move_distance = 220.0
 projectile_speed = 500.0
 cooldown_rounds = 2
 ability_params = {
+"animation": "none",
 "archetype": "move",
 "handler": "move",
 "moves_caster": true

@@ -17,6 +17,7 @@ cast_target_policy = 2
 shield = 5
 range_distance = 500.0
 ability_params = {
+"animation": "Guard",
 "archetype": "defense",
 "thread_cost": 1.0
 }

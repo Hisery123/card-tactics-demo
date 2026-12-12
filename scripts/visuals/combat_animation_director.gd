@@ -59,11 +59,17 @@ func _on_presentation(stage: StringName, command: CardCommand, target: Node3D, o
 				visual.face_direction(target.global_position - origin)
 			visual.play_attack()
 		&"cast":
+			# Ability cards may name a model-specific action; "none" keeps the
+			# locomotion animation (dashes, steps).
+			var action := str(command.extra_data.get("animation", ""))
+			if action == "none":
+				return
 			var direction := command.get_flat_direction_3d() if command.has_direction else Vector3.ZERO
 			if direction.length_squared() <= 0.0001 and command.has_target_position:
 				direction = command.get_target_position_3d() - origin
 			visual.face_direction(direction)
-			visual.play_cast()
+			if not visual.play_action(action):
+				visual.play_cast()
 		&"blink_out":
 			visual.play_cast()
 

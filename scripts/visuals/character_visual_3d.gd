@@ -125,6 +125,24 @@ func play_hit() -> bool:
 	return _play_one_shot(&"hit")
 
 
+## Plays a model-specific one-shot (e.g. "PowerShot", "Pounce") by animation
+## name. Returns false when this model has no such animation, so callers can
+## fall back to the generic attack / cast.
+func play_action(action: String) -> bool:
+	if action.is_empty() or _animation_player == null:
+		return false
+	var state := StringName("action:" + action.to_lower())
+	if not _resolved_animations.has(state):
+		var resolved := _find_exact_animation(action)
+		if resolved.is_empty():
+			return false
+		_resolved_animations[state] = StringName(resolved)
+		var animation := _animation_player.get_animation(resolved)
+		if animation != null:
+			animation.loop_mode = Animation.LOOP_NONE
+	return _play_one_shot(state)
+
+
 func play_death() -> bool:
 	if _dead:
 		return true
@@ -254,6 +272,16 @@ func _find_animation_name(hint: String) -> String:
 		if partial_match.is_empty() and (normalized_full.contains(normalized_hint) or normalized_leaf.contains(normalized_hint)):
 			partial_match = full_name
 	return partial_match
+
+
+func _find_exact_animation(action: String) -> String:
+	var wanted := _normalize_animation_name(action)
+	for animation_name in _animation_player.get_animation_list():
+		var full_name := String(animation_name)
+		var leaf_name := full_name.get_slice("/", full_name.get_slice_count("/") - 1)
+		if _normalize_animation_name(leaf_name) == wanted:
+			return full_name
+	return ""
 
 
 func _normalize_animation_name(value: String) -> String:

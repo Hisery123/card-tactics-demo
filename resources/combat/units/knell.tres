@@ -8,9 +8,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_silence.tres" id="6_11bhf"]
 [ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_whisper.tres" id="7_flgof"]
 [ext_resource type="Script" path="res://scripts/combat/kits/knell_kit.gd" id="8_oxn6s"]
-[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_mage.png" id="9_qmty0"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/deathknell_inquisitor.png" id="9_qmty0"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_gi2hc"]
-[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="11_7gnpd"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/deathknell_inquisitor_visual_3d.tscn" id="11_7gnpd"]
 
 [resource]
 script = ExtResource("10_gi2hc")

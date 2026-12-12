@@ -8,9 +8,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_shield.tres" id="6_nl76q"]
 [ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_split.tres" id="7_hvfdy"]
 [ext_resource type="Script" path="res://scripts/combat/kits/pact_kit.gd" id="8_ccvsb"]
-[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_mage.png" id="9_0jev4"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/pact_arbalest.png" id="9_0jev4"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_soxt0"]
-[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="11_ltesy"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/pact_arbalest_visual_3d.tscn" id="11_ltesy"]
 
 [resource]
 script = ExtResource("10_soxt0")

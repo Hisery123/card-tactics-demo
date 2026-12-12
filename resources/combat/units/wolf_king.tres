@@ -7,9 +7,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/wolf_king/king_hunt.tres" id="5_cp6oa"]
 [ext_resource type="Resource" path="res://resources/combat/units/wolf.tres" id="6_fifru"]
 [ext_resource type="Script" path="res://scripts/combat/kits/wolf_king_kit.gd" id="7_wi5hf"]
-[ext_resource type="Texture2D" path="res://art/ui/icons/unit_melee.svg" id="8_buqpc"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/wolf_alpha.png" id="8_buqpc"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="9_i4flw"]
-[ext_resource type="PackedScene" path="res://scenes/characters/placeholders/wolf_king_visual_3d.tscn" id="10_ynpu5"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/wolf_alpha_visual_3d.tscn" id="10_ynpu5"]
 
 [resource]
 script = ExtResource("9_i4flw")

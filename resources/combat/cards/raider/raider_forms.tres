@@ -16,9 +16,11 @@ cast_target_policy = 1
 damage = 6
 range_distance = 240.0
 ability_params = {
+"animation": "Attack",
 "archetype": "attack",
 "forms": [{
 "angle": 110.0,
+"animation": "Sweep",
 "damage": 6.0,
 "hint": "外侧 0.6 米为最佳区。",
 "kind": "sweep",
@@ -27,6 +29,7 @@ ability_params = {
 "sweet_depth": 60.0,
 "windup": 0.3
 }, {
+"animation": "Chop",
 "damage": 8.0,
 "hint": "中心 0.4 米宽为最佳区。",
 "kind": "chop",
@@ -36,6 +39,7 @@ ability_params = {
 "width": 100.0,
 "windup": 0.3
 }, {
+"animation": "Throw",
 "damage": 9.0,
 "hint": "飞行至少 4 米为最佳区。",
 "kind": "axe",

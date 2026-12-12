@@ -32,6 +32,12 @@ func is_offensive(command: CardCommand) -> bool:
 	return handler_of(command.card_data) != "move"
 
 
+func animation_for(command: CardCommand) -> String:
+	if handler_of(command.card_data) == "raider_forms":
+		return str(current_form(command.card_data).get("animation", "Attack"))
+	return super.animation_for(command)
+
+
 # ---------- 劫掠三式 ----------
 
 func cast_raider_forms(command: CardCommand) -> void:

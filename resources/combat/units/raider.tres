@@ -6,9 +6,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/raider/raider_rope.tres" id="4_ycxnp"]
 [ext_resource type="Resource" path="res://resources/combat/cards/raider/raider_charge.tres" id="5_6jj6v"]
 [ext_resource type="Script" path="res://scripts/combat/kits/raider_kit.gd" id="6_sa16l"]
-[ext_resource type="Texture2D" path="res://art/ui/portraits/enemy_melee.png" id="7_sk8rn"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/bandit_raider.png" id="7_sk8rn"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="8_f1aiy"]
-[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_melee_visual_3d.tscn" id="9_c18pd"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/bandit_raider_visual_3d.tscn" id="9_c18pd"]
 
 [resource]
 script = ExtResource("8_f1aiy")

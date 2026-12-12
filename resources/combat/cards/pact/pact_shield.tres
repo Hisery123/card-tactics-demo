@@ -18,6 +18,7 @@ range_distance = 160.0
 cooldown_rounds = 1
 ability_params = {
 "angle": 90.0,
+"animation": "Guard",
 "archetype": "defense",
 "reduction": 6.0
 }

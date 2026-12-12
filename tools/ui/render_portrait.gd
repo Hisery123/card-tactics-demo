@@ -46,6 +46,11 @@ func _initialize() -> void:
 		var skeleton := skeletons[0] as Skeleton3D
 		var head := skeleton.find_bone("head")
 		var root_bone := skeleton.find_bone("root")
+		if head < 0 and skeleton.find_bone("q_head") >= 0:
+			# Quadrupeds: frame the head and shoulders from the front quarter.
+			var muzzle := skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone("q_head")).origin
+			frame_height = bounds.size.y * 1.45
+			focus = muzzle + Vector3(0.0, -frame_height * 0.08, -frame_height * 0.12)
 		if head >= 0:
 			var head_position := skeleton.global_transform * skeleton.get_bone_global_pose(head).origin
 			var feet := skeleton.global_transform * skeleton.get_bone_global_pose(maxi(root_bone, 0)).origin

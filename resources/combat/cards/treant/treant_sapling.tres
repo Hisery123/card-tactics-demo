@@ -18,6 +18,7 @@ range_distance = 500.0
 cooldown_rounds = 1
 ability_params = {
 "alert_radius": 160.0,
+"animation": "Cast",
 "archetype": "control",
 "blast_radius": 90.0,
 "chase_beats": 1.0,

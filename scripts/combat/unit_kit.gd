@@ -247,6 +247,11 @@ func on_unit_died(_dead: CombatUnit3D) -> void:
 	pass
 
 
+## Presentation only: name of the character action played when the card starts.
+func animation_for(command: CardCommand) -> String:
+	return str(command.card_data.ability_params.get("animation", ""))
+
+
 # ---------- HUD ----------
 
 func status_entries() -> Array[Dictionary]:

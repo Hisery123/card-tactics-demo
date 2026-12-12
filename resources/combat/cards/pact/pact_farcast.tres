@@ -13,6 +13,7 @@ category = 4
 effect_type = 7
 action_timing = 1
 ability_params = {
+"animation": "Cast",
 "archetype": "support",
 "farcast": true
 }

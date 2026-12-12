@@ -24,6 +24,7 @@ ability_params = {
 "origin": "point",
 "type": "direction"
 }],
+"animation": "Place",
 "archetype": "control",
 "band_length": 500.0,
 "band_width": 200.0,

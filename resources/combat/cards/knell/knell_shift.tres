@@ -16,6 +16,7 @@ cast_target_policy = 1
 range_distance = 900.0
 move_distance = 150.0
 ability_params = {
+"animation": "Cast",
 "archetype": "skill"
 }
 cast_vfx = &"cast_arrow"

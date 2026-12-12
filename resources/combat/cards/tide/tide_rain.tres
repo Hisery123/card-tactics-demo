@@ -17,6 +17,7 @@ damage = 4
 range_distance = 500.0
 ability_params = {
 "angle": 55.0,
+"animation": "Volley",
 "archetype": "area",
 "shape": "cone",
 "windup": 0.25

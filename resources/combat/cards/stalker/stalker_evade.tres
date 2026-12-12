@@ -17,6 +17,7 @@ cast_target_policy = 2
 move_distance = 200.0
 cooldown_rounds = 1
 ability_params = {
+"animation": "none",
 "archetype": "move",
 "handler": "move",
 "moves_caster": true

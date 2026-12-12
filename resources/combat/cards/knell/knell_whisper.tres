@@ -18,6 +18,7 @@ damage = 4
 range_distance = 700.0
 projectile_width = 60.0
 ability_params = {
+"animation": "Attack",
 "archetype": "projectile",
 "band_bonus": 2.0,
 "shape": "line"

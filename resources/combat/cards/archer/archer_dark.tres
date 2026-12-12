@@ -19,7 +19,9 @@ projectile_speed = 1050.0
 projectile_width = 32.0
 cooldown_rounds = 2
 ability_params = {
+"animation": "PowerShot",
 "archetype": "projectile",
+"charge_animation": "Charge",
 "sector_angle": 90.0
 }
 cast_vfx = &"cast_arrow"

@@ -5,9 +5,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/wolf/wolf_pounce.tres" id="3_u2v17"]
 [ext_resource type="Resource" path="res://resources/combat/cards/wolf/wolf_sprint.tres" id="4_cpof2"]
 [ext_resource type="Script" path="res://scripts/combat/kits/wolf_kit.gd" id="5_fwwst"]
-[ext_resource type="Texture2D" path="res://art/ui/icons/unit_melee.svg" id="6_w2yn8"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/timber_wolf.png" id="6_w2yn8"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="7_s25wg"]
-[ext_resource type="PackedScene" path="res://scenes/characters/placeholders/wolf_visual_3d.tscn" id="8_vaubo"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/timber_wolf_visual_3d.tscn" id="8_vaubo"]
 
 [resource]
 script = ExtResource("7_s25wg")

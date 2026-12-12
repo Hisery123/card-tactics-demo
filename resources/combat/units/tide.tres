@@ -8,9 +8,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_counter.tres" id="6_8t2cf"]
 [ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_spin.tres" id="7_llp2f"]
 [ext_resource type="Script" path="res://scripts/combat/kits/tide_kit.gd" id="8_sfh75"]
-[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_bard.png" id="9_tlpbb"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/tide_ranger.png" id="9_tlpbb"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_ov0cr"]
-[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="11_uv61m"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/tide_ranger_visual_3d.tscn" id="11_uv61m"]
 
 [resource]
 script = ExtResource("10_ov0cr")

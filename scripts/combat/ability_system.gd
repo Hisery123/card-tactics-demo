@@ -249,6 +249,8 @@ func execute(command: CardCommand) -> void:
 	command.begin_resolving()
 	if card.cooldown_rounds > 0:
 		state.cooldown_until[card.card_id] = round_index + card.cooldown_rounds
+	# Presentation only: which character action accompanies this card.
+	command.extra_data["animation"] = state.kit.animation_for(command)
 	if not bool(card.ability_params.get("silent_cast", false)):
 		resolver.presentation_requested.emit(&"cast", command, command.caster, (command.caster as Node3D).global_position)
 	state_changed.emit()

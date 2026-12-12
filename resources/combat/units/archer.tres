@@ -6,9 +6,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/archer/archer_trap.tres" id="4_ox1j2"]
 [ext_resource type="Resource" path="res://resources/combat/cards/archer/archer_escape.tres" id="5_63p5a"]
 [ext_resource type="Script" path="res://scripts/combat/kits/archer_kit.gd" id="6_tbmwm"]
-[ext_resource type="Texture2D" path="res://art/ui/portraits/enemy_ranged.png" id="7_hvuxp"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/bandit_archer.png" id="7_hvuxp"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="8_6opc1"]
-[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_ranged_visual_3d.tscn" id="9_dsvk5"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/bandit_archer_visual_3d.tscn" id="9_dsvk5"]
 
 [resource]
 script = ExtResource("8_6opc1")

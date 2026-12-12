@@ -16,6 +16,7 @@ cast_target_policy = 2
 damage = 2
 range_distance = 600.0
 ability_params = {
+"animation": "Place",
 "archetype": "control",
 "offensive": true,
 "radius": 70.0,

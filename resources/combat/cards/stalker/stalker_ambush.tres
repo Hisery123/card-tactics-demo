@@ -21,6 +21,7 @@ ability_params = {
 "ambush_distance": 400.0,
 "angle_max": 120.0,
 "angle_min": 60.0,
+"animation": "PowerShot",
 "archetype": "projectile"
 }
 cast_vfx = &"cast_arrow"

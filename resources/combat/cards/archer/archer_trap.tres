@@ -17,6 +17,7 @@ damage = 3
 range_distance = 400.0
 cooldown_rounds = 2
 ability_params = {
+"animation": "Place",
 "archetype": "control",
 "lifetime_rounds": 3.0,
 "offensive": false,

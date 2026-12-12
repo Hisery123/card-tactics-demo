@@ -1,6 +1,6 @@
 {
  "version": "V0.1",
- "notes": "森林首批：五职业与五敌人。距离单位为卡牌单位（100 = 1 米），速度为卡牌单位/秒。修改后运行 tools/combat/build_combat_data.sh 重新生成 resources/combat 下的 .tres。",
+ "notes": "森林首批：五职业与五敌人。距离单位为卡牌单位（100 = 1 米），速度为卡牌单位/秒。修改后运行 tools/combat/build_combat_data.sh 重新生成 resources/combat 下的 .tres。 params.animation 仅用于表现：施放时播放的角色动作名（none 表示不打断移动动画）。",
  "units": [
   {
    "id": "weaver",
@@ -12,9 +12,9 @@
    "move": 260,
    "speed": 250,
    "kit": "weaver_kit",
-   "visual": "res://scenes/characters/variants/hero_bard_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/webweaver_ranger_visual_3d.tscn",
    "tint": "#8fd66a",
-   "portrait": "res://art/ui/portraits/hero_bard.png",
+   "portrait": "res://art/ui/portraits/forest/webweaver_ranger.png",
    "summary": "在不同地点钉线，把箭送过钉线回收线头，再把安全射路向前延伸。",
    "kit_params": {
     "max_pins": 2,
@@ -49,7 +49,8 @@
      "params": {
       "shape": "point_circle",
       "radius": 70,
-      "offensive": true
+      "offensive": true,
+      "animation": "Place"
      }
     },
     {
@@ -69,7 +70,8 @@
      "vfx": "arrow",
      "params": {
       "shape": "line",
-      "pierce_damage": 4
+      "pierce_damage": 4,
+      "animation": "PowerShot"
      }
     },
     {
@@ -88,7 +90,8 @@
      "width": 0,
      "vfx": "arrow",
      "params": {
-      "aim_range": 900
+      "aim_range": 900,
+      "animation": "Cast"
      }
     },
     {
@@ -107,7 +110,8 @@
      "width": 0,
      "vfx": "arrow",
      "params": {
-      "thread_cost": 1
+      "thread_cost": 1,
+      "animation": "Guard"
      }
     },
     {
@@ -125,7 +129,9 @@
      "speed": 0,
      "width": 60,
      "vfx": "arrow",
-     "params": {}
+     "params": {
+      "animation": "Cast"
+     }
     },
     {
      "id": "weaver_cowoven",
@@ -144,7 +150,8 @@
      "vfx": "arrow",
      "params": {
       "bonus_damage": 4,
-      "offensive": false
+      "offensive": false,
+      "animation": "Cast"
      }
     }
    ]
@@ -159,9 +166,9 @@
    "move": 260,
    "speed": 255,
    "kit": "tide_kit",
-   "visual": "res://scenes/characters/variants/hero_bard_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/tide_ranger_visual_3d.tscn",
    "tint": "#4fb6e8",
-   "portrait": "res://art/ui/portraits/hero_bard.png",
+   "portrait": "res://art/ui/portraits/forest/tide_ranger.png",
    "summary": "用潮力换位移，位移后的下一发射击更重。命中才会回潮。",
    "kit_params": {
     "tide_start": 1,
@@ -192,7 +199,8 @@
      "vfx": "arrow",
      "params": {
       "tide_cost": 1,
-      "moves_caster": true
+      "moves_caster": true,
+      "animation": "none"
      }
     },
     {
@@ -211,7 +219,8 @@
      "width": 60,
      "vfx": "arrow",
      "params": {
-      "empowered_width": 100
+      "empowered_width": 100,
+      "animation": "PowerShot"
      }
     },
     {
@@ -231,7 +240,8 @@
      "vfx": "arrow",
      "params": {
       "moves_caster": true,
-      "handler": "move"
+      "handler": "move",
+      "animation": "none"
      }
     },
     {
@@ -252,7 +262,8 @@
      "params": {
       "shape": "cone",
       "angle": 55,
-      "windup": 0.25
+      "windup": 0.25,
+      "animation": "Volley"
      }
     },
     {
@@ -272,7 +283,8 @@
      "vfx": "arrow",
      "params": {
       "shape": "line",
-      "move_cut": 100
+      "move_cut": 100,
+      "animation": "Attack"
      }
     },
     {
@@ -302,7 +314,8 @@
         "origin": "predicted",
         "hint": "选择射击方向"
        }
-      ]
+      ],
+      "animation": "PowerShot"
      }
     }
    ]
@@ -317,9 +330,9 @@
    "move": 260,
    "speed": 245,
    "kit": "pact_kit",
-   "visual": "res://scenes/characters/variants/hero_mage_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/pact_arbalest_visual_3d.tscn",
    "tint": "#c77dff",
-   "portrait": "res://art/ui/portraits/hero_mage.png",
+   "portrait": "res://art/ui/portraits/forest/pact_arbalest.png",
    "summary": "命中攒魔能，满格时一次齐射倾泻，随后停供一轮。",
    "kit_params": {
     "charge_start": 2,
@@ -353,7 +366,8 @@
      "vfx": "magic",
      "params": {
       "shape": "line",
-      "full_bonus": 2
+      "full_bonus": 2,
+      "animation": "PowerShot"
      }
     },
     {
@@ -372,7 +386,8 @@
      "width": 60,
      "vfx": "magic",
      "params": {
-      "shape": "line"
+      "shape": "line",
+      "animation": "Attack"
      }
     },
     {
@@ -395,7 +410,8 @@
       "wing_damage": 4,
       "spacing": 70,
       "farcast_range": 200,
-      "farcast_damage": 4
+      "farcast_damage": 4,
+      "animation": "Volley"
      }
     },
     {
@@ -414,7 +430,8 @@
      "width": 0,
      "vfx": "arrow",
      "params": {
-      "farcast": true
+      "farcast": true,
+      "animation": "Cast"
      }
     },
     {
@@ -434,7 +451,8 @@
      "vfx": "arrow",
      "params": {
       "angle": 90,
-      "reduction": 6
+      "reduction": 6,
+      "animation": "Guard"
      }
     },
     {
@@ -463,7 +481,8 @@
         "origin": "caster",
         "hint": "选择第二发方向"
        }
-      ]
+      ],
+      "animation": "Volley"
      }
     }
    ]
@@ -478,9 +497,9 @@
    "move": 260,
    "speed": 255,
    "kit": "stalker_kit",
-   "visual": "res://scenes/characters/variants/hero_bard_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/gloom_stalker_visual_3d.tscn",
    "tint": "#9d7bff",
-   "portrait": "res://art/ui/portraits/hero_bard.png",
+   "portrait": "res://art/ui/portraits/forest/gloom_stalker.png",
    "summary": "侧移留下退标，从侧面打出伏击，或沿退标回射。",
    "kit_params": {},
    "passives": [
@@ -511,7 +530,8 @@
      "vfx": "arrow",
      "params": {
       "min_move": 100,
-      "moves_caster": true
+      "moves_caster": true,
+      "animation": "none"
      }
     },
     {
@@ -533,7 +553,8 @@
       "ambush_damage": 22,
       "ambush_distance": 400,
       "angle_min": 60,
-      "angle_max": 120
+      "angle_max": 120,
+      "animation": "PowerShot"
      }
     },
     {
@@ -551,7 +572,9 @@
      "speed": 0,
      "width": 0,
      "vfx": "blink",
-     "params": {}
+     "params": {
+      "animation": "Cast"
+     }
     },
     {
      "id": "stalker_evade",
@@ -570,7 +593,8 @@
      "vfx": "arrow",
      "params": {
       "moves_caster": true,
-      "handler": "move"
+      "handler": "move",
+      "animation": "none"
      }
     },
     {
@@ -590,7 +614,8 @@
      "vfx": "arrow",
      "params": {
       "shape": "line",
-      "handler": "shot"
+      "handler": "shot",
+      "animation": "Attack"
      }
     },
     {
@@ -608,7 +633,9 @@
      "speed": 0,
      "width": 100,
      "vfx": "arrow",
-     "params": {}
+     "params": {
+      "animation": "Cast"
+     }
     }
    ]
   },
@@ -622,9 +649,9 @@
    "move": 260,
    "speed": 245,
    "kit": "knell_kit",
-   "visual": "res://scenes/characters/variants/hero_mage_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/deathknell_inquisitor_visual_3d.tscn",
    "tint": "#ffd166",
-   "portrait": "res://art/ui/portraits/hero_mage.png",
+   "portrait": "res://art/ui/portraits/forest/deathknell_inquisitor.png",
    "summary": "留在阵地布下钟带，等敌人在带内起手，再让丧钟落在它的起点。",
    "kit_params": {},
    "passives": [
@@ -664,7 +691,8 @@
         "origin": "point",
         "hint": "选择长轴方向"
        }
-      ]
+      ],
+      "animation": "Place"
      }
     },
     {
@@ -685,7 +713,8 @@
      "params": {
       "radius": 100,
       "delay": 0.2,
-      "offensive": false
+      "offensive": false,
+      "animation": "Toll"
      }
     },
     {
@@ -703,7 +732,9 @@
      "speed": 0,
      "width": 0,
      "vfx": "arrow",
-     "params": {}
+     "params": {
+      "animation": "Cast"
+     }
     },
     {
      "id": "knell_shatter",
@@ -721,7 +752,8 @@
      "width": 0,
      "vfx": "magic",
      "params": {
-      "delay": 0.15
+      "delay": 0.15,
+      "animation": "Toll"
      }
     },
     {
@@ -739,7 +771,9 @@
      "speed": 0,
      "width": 0,
      "vfx": "arrow",
-     "params": {}
+     "params": {
+      "animation": "Guard"
+     }
     },
     {
      "id": "knell_whisper",
@@ -758,7 +792,8 @@
      "vfx": "magic",
      "params": {
       "shape": "line",
-      "band_bonus": 2
+      "band_bonus": 2,
+      "animation": "Attack"
      }
     }
    ]
@@ -774,9 +809,9 @@
    "speed": 270,
    "kit": "wolf_kit",
    "brain": "wolf_brain",
-   "visual": "res://scenes/characters/placeholders/wolf_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/timber_wolf_visual_3d.tscn",
    "tint": "#b9b2a3",
-   "portrait": "res://art/ui/icons/unit_melee.svg",
+   "portrait": "res://art/ui/portraits/forest/timber_wolf.png",
    "summary": "成群扑咬的林狼。",
    "kit_params": {
     "bleed_damage": 1,
@@ -805,7 +840,8 @@
      "width": 65,
      "vfx": "arrow",
      "params": {
-      "slow": 20
+      "slow": 20,
+      "animation": "Pounce"
      }
     },
     {
@@ -825,7 +861,8 @@
      "vfx": "arrow",
      "params": {
       "moves_caster": true,
-      "handler": "move"
+      "handler": "move",
+      "animation": "none"
      }
     }
    ]
@@ -841,9 +878,9 @@
    "speed": 260,
    "kit": "wolf_king_kit",
    "brain": "wolf_king_brain",
-   "visual": "res://scenes/characters/placeholders/wolf_king_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/wolf_alpha_visual_3d.tscn",
    "tint": "#d9d2c0",
-   "portrait": "res://art/ui/icons/unit_melee.svg",
+   "portrait": "res://art/ui/portraits/forest/wolf_alpha.png",
    "summary": "号令狼群的头狼。",
    "kit_params": {
     "aura_radius": 400,
@@ -876,7 +913,8 @@
      "params": {
       "count": 2,
       "max_wolves": 2,
-      "offensive": false
+      "offensive": false,
+      "animation": "Cast"
      }
     },
     {
@@ -900,7 +938,8 @@
       "windup": 0.3,
       "bleed_damage": 1,
       "bleed_ticks": 2,
-      "slow": 20
+      "slow": 20,
+      "animation": "Rend"
      }
     },
     {
@@ -920,7 +959,8 @@
      "vfx": "arrow",
      "params": {
       "moves_caster": true,
-      "handler": "move"
+      "handler": "move",
+      "animation": "none"
      }
     }
    ]
@@ -936,9 +976,9 @@
    "speed": 245,
    "kit": "raider_kit",
    "brain": "raider_brain",
-   "visual": "res://scenes/characters/variants/enemy_melee_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/bandit_raider_visual_3d.tscn",
    "tint": "#ffffff",
-   "portrait": "res://art/ui/portraits/enemy_melee.png",
+   "portrait": "res://art/ui/portraits/forest/bandit_raider.png",
    "summary": "按固定节奏出招的近战强盗。",
    "kit_params": {
     "bleed_damage": 1,
@@ -976,7 +1016,8 @@
         "angle": 110,
         "sweet_depth": 60,
         "windup": 0.3,
-        "hint": "外侧 0.6 米为最佳区。"
+        "hint": "外侧 0.6 米为最佳区。",
+        "animation": "Sweep"
        },
        {
         "kind": "chop",
@@ -986,7 +1027,8 @@
         "width": 100,
         "sweet_width": 40,
         "windup": 0.3,
-        "hint": "中心 0.4 米宽为最佳区。"
+        "hint": "中心 0.4 米宽为最佳区。",
+        "animation": "Chop"
        },
        {
         "kind": "axe",
@@ -996,9 +1038,11 @@
         "speed": 720,
         "width": 35,
         "sweet_min_flight": 400,
-        "hint": "飞行至少 4 米为最佳区。"
+        "hint": "飞行至少 4 米为最佳区。",
+        "animation": "Throw"
        }
-      ]
+      ],
+      "animation": "Attack"
      }
     },
     {
@@ -1018,7 +1062,8 @@
      "vfx": "arrow",
      "params": {
       "ring_radius": 150,
-      "slow": 20
+      "slow": 20,
+      "animation": "Throw"
      }
     },
     {
@@ -1038,7 +1083,8 @@
      "vfx": "arrow",
      "params": {
       "moves_caster": true,
-      "handler": "move"
+      "handler": "move",
+      "animation": "none"
      }
     }
    ]
@@ -1054,9 +1100,9 @@
    "speed": 245,
    "kit": "archer_kit",
    "brain": "archer_brain",
-   "visual": "res://scenes/characters/variants/enemy_ranged_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/bandit_archer_visual_3d.tscn",
    "tint": "#ffffff",
-   "portrait": "res://art/ui/portraits/enemy_ranged.png",
+   "portrait": "res://art/ui/portraits/forest/bandit_archer.png",
    "summary": "保持距离的毒箭手。",
    "kit_params": {
     "poison_damage": 1,
@@ -1085,7 +1131,9 @@
      "width": 32,
      "vfx": "arrow",
      "params": {
-      "sector_angle": 90
+      "sector_angle": 90,
+      "animation": "PowerShot",
+      "charge_animation": "Charge"
      }
     },
     {
@@ -1107,7 +1155,8 @@
       "trigger_radius": 60,
       "lifetime_rounds": 3,
       "slow": 30,
-      "offensive": false
+      "offensive": false,
+      "animation": "Place"
      }
     },
     {
@@ -1127,7 +1176,8 @@
      "vfx": "arrow",
      "params": {
       "moves_caster": true,
-      "handler": "move"
+      "handler": "move",
+      "animation": "none"
      }
     }
    ]
@@ -1143,9 +1193,9 @@
    "speed": 245,
    "kit": "treant_kit",
    "brain": "treant_brain",
-   "visual": "res://scenes/characters/placeholders/treant_visual_3d.tscn",
+   "visual": "res://scenes/characters/forest/dryad_visual_3d.tscn",
    "tint": "#7fae5a",
-   "portrait": "res://art/ui/icons/unit_controller.svg",
+   "portrait": "res://art/ui/portraits/forest/dryad.png",
    "summary": "扎根远投的树妖，贴身时长矛无力。",
    "kit_params": {
     "affinity_radius": 350,
@@ -1176,7 +1226,8 @@
      "params": {
       "near_distance": 200,
       "scale_span": 600,
-      "far_bonus": 9
+      "far_bonus": 9,
+      "animation": "Throw"
      }
     },
     {
@@ -1200,7 +1251,8 @@
       "chase_beats": 1.0,
       "blast_radius": 90,
       "lifetime_rounds": 3,
-      "offensive": false
+      "offensive": false,
+      "animation": "Cast"
      }
     },
     {
@@ -1218,7 +1270,9 @@
      "speed": 520,
      "width": 65,
      "vfx": "arrow",
-     "params": {}
+     "params": {
+      "animation": "Root"
+     }
     }
    ]
   }

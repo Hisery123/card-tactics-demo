@@ -22,6 +22,8 @@ static func create_unit(definition: CombatantDefinition, is_player: bool, node_n
 		var visual := definition.visual_scene.instantiate() as Node3D
 		visual.name = "BardVisual3D" if is_player else "VisualRoot"
 		visual.scale *= definition.visual_scale
+		# Models face +Z; heroes start looking at the enemy side (+X), enemies at the heroes.
+		visual.rotation_degrees.y = 90.0 if is_player else -90.0
 		unit.add_child(visual)
 	var shape := CollisionShape3D.new()
 	shape.name = "CollisionShape3D"

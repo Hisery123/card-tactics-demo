@@ -6,9 +6,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/treant/treant_sapling.tres" id="4_hiapw"]
 [ext_resource type="Resource" path="res://resources/combat/cards/treant/treant_root.tres" id="5_dnin6"]
 [ext_resource type="Script" path="res://scripts/combat/kits/treant_kit.gd" id="6_pku40"]
-[ext_resource type="Texture2D" path="res://art/ui/icons/unit_controller.svg" id="7_nqp8v"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/dryad.png" id="7_nqp8v"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="8_yr8t6"]
-[ext_resource type="PackedScene" path="res://scenes/characters/placeholders/treant_visual_3d.tscn" id="9_ih1lr"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/dryad_visual_3d.tscn" id="9_ih1lr"]
 
 [resource]
 script = ExtResource("8_yr8t6")

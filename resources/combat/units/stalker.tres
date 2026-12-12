@@ -8,9 +8,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_snipe.tres" id="6_hx2pk"]
 [ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_echo.tres" id="7_41egc"]
 [ext_resource type="Script" path="res://scripts/combat/kits/stalker_kit.gd" id="8_3akki"]
-[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_bard.png" id="9_tk46n"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/gloom_stalker.png" id="9_tk46n"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_j0wlr"]
-[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="11_y25nx"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/gloom_stalker_visual_3d.tscn" id="11_y25nx"]
 
 [resource]
 script = ExtResource("10_j0wlr")

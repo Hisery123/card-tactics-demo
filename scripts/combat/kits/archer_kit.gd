@@ -34,6 +34,12 @@ func is_offensive(command: CardCommand) -> bool:
 	return super.is_offensive(command)
 
 
+func animation_for(command: CardCommand) -> String:
+	if handler_of(command.card_data) == "archer_dark" and not is_charged():
+		return str(P(command.card_data, "charge_animation", "Charge"))
+	return super.animation_for(command)
+
+
 func card_note(card: CardData) -> String:
 	if handler_of(card) == "archer_dark":
 		return "放箭" if is_charged() else "蓄势"

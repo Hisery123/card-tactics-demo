@@ -8,9 +8,9 @@
 [ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_reel.tres" id="6_lyrrd"]
 [ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_cowoven.tres" id="7_yyxcw"]
 [ext_resource type="Script" path="res://scripts/combat/kits/weaver_kit.gd" id="8_lw8x4"]
-[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_bard.png" id="9_bwlq0"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/forest/webweaver_ranger.png" id="9_bwlq0"]
 [ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_p34h8"]
-[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="11_mla1l"]
+[ext_resource type="PackedScene" path="res://scenes/characters/forest/webweaver_ranger_visual_3d.tscn" id="11_mla1l"]
 
 [resource]
 script = ExtResource("10_p34h8")

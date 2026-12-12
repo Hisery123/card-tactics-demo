@@ -15,6 +15,7 @@ effect_type = 7
 cast_target_policy = 2
 range_distance = 600.0
 ability_params = {
+"animation": "Cast",
 "archetype": "support",
 "bonus_damage": 4.0,
 "offensive": false

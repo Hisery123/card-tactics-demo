@@ -17,6 +17,7 @@ damage = 10
 range_distance = 900.0
 projectile_width = 60.0
 ability_params = {
+"animation": "PowerShot",
 "archetype": "projectile",
 "empowered_width": 100.0
 }

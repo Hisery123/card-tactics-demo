@@ -18,6 +18,7 @@ projectile_speed = 650.0
 projectile_width = 36.0
 cooldown_rounds = 3
 ability_params = {
+"animation": "Throw",
 "archetype": "control",
 "ring_radius": 150.0,
 "slow": 20.0

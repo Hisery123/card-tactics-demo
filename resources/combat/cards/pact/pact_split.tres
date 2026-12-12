@@ -25,6 +25,7 @@ ability_params = {
 "origin": "caster",
 "type": "direction"
 }],
+"animation": "Volley",
 "archetype": "projectile"
 }
 cast_vfx = &"cast_magic"

@@ -19,6 +19,7 @@ projectile_speed = 600.0
 projectile_width = 65.0
 cooldown_rounds = 2
 ability_params = {
+"animation": "Pounce",
 "archetype": "attack",
 "slow": 20.0
 }
