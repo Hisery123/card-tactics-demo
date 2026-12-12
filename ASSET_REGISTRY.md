@@ -24,6 +24,17 @@
 | 角色变体场景 | `scenes/characters/variants/*_visual_3d.tscn` | 继承 `bard_visual_3d.tscn` / `enemy_visual_3d.tscn` + 装备方案 | 战斗与探索共用的角色外观 | 项目自有 | — |
 | 头像 | `art/ui/portraits/*.png` | 脚本生成：`tools/ui/render_portrait.gd`（软件渲染角色变体场景） | HUD 队伍框与敌方面板 | 跟随所拍模型 | 可换成手绘立绘 |
 
+**首批职业与森林敌人的占位外观（v0.7.0）**
+
+| 资产 | 路径 | 来源 / 生成方式 | 用途 | 许可证 | 精修建议 |
+| --- | --- | --- | --- | --- | --- |
+| 野狼 / 狼王 / 树妖占位模型 | `scenes/characters/placeholders/*.tscn` + `scripts/visuals/placeholder_creature_visual_3d.gd` | 运行时用方块、圆柱、球体拼出，补间模拟攻击 / 受击 / 倒地 | 三种没有模型的敌人 | 项目自有 | 纯占位；需要正式的四足与树人模型和骨骼动画 |
+| 五职业外观 | 复用 `hero_bard_visual_3d.tscn` / `hero_mage_visual_3d.tscn` | 定义里的 `tint` 生成脚下色环，头顶文字显示职业名与资源 | 区分五个职业 | 跟随原模型 | 每个职业需要独立的装备方案或模型 |
+| 强盗劫掠者 / 强盗弓箭手外观 | 复用 `enemy_melee_visual_3d.tscn` / `enemy_ranged_visual_3d.tscn` | — | 两种强盗 | 跟随原模型 | 可沿用，建议换名字对应的装备 |
+| 专属牌图标 | 复用 `art/ui/icons/card_*.svg` | 按牌的类型（位移、弹道、范围、防御、控制、辅助、近战）自动指定 | 44 张能力牌的卡面 | 项目自有 | 每张牌需要独立图标 |
+| 场地物与范围预警 | `scripts/combat/shape_visual_3d.gd` | 运行时生成的地面色块、描边与文字 | 钉、退标、钟带、绳圈、捕兽夹、树苗、暗箭扇区、瞄准预览 | 项目自有 | 换成贴花或粒子特效 |
+| 职业 / 敌人数据 | `data/combat/forest_v01.json` → `resources/combat/**` | 手写数值表，由 `tools/combat/build_combat_data.sh` 生成资源 | 面板、专属牌、遭遇编组 | 项目自有 | 数值为 V0.1，待试玩后调整 |
+
 **角色一览**
 
 | 单位 | 基础模型 | 区分方式 |

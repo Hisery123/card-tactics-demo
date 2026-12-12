@@ -31,6 +31,11 @@ func bind_combatant(value: Node3D) -> void:
 	if portrait != null:
 		portrait_rect.texture = portrait
 	status_row.bind_combatant(combatant)
+	var parent := combatant.get_parent()
+	var ability_system := parent.get_node_or_null("AbilitySystem") if parent != null else null
+	if ability_system != null:
+		# 悬停显示职业 / 敌人的被动与资源规则。
+		tooltip_text = str(ability_system.call("get_rules_text", combatant))
 	if combatant.has_signal("health_changed"):
 		combatant.connect("health_changed", _on_health_changed)
 	if combatant.has_signal("died"):

@@ -12,10 +12,15 @@ signal card_selected(card_data: CardData)
 @export var card_slot_size: Vector2 = Vector2(180.0, 240.0)
 @export var card_base_offset: Vector2 = Vector2(5.0, 10.0)
 @export var card_display_scale: float = 1.0
+## Hands wider than this are compressed (narrower slots, smaller resting
+## cards). 0 keeps the fixed slot size.
+@export var max_hand_width: float = 0.0
 
 
 var card_views: Array[CardView] = []
 var selected_card_view: CardView = null
+var _slot_width: float = 180.0
+var _fit_scale: float = 1.0
 
 
 func _ready() -> void:
@@ -29,6 +34,12 @@ func build_starting_hand() -> void:
 	for child in get_children():
 		child.queue_free()
 
+	_slot_width = card_slot_size.x
+	_fit_scale = 1.0
+	var count := starting_cards.size()
+	if max_hand_width > 0.0 and count > 0 and card_slot_size.x * count > max_hand_width:
+		_slot_width = floorf(max_hand_width / float(count))
+		_fit_scale = clampf((_slot_width + 22.0) / card_slot_size.x, 0.7, 1.0)
 	for card_data in starting_cards:
 		add_card(card_data)
 
@@ -48,7 +59,7 @@ func add_card(card_data: CardData) -> void:
 
 	var card_slot := Control.new()
 	card_slot.name = "CardSlot"
-	card_slot.custom_minimum_size = card_slot_size
+	card_slot.custom_minimum_size = Vector2(_slot_width, card_slot_size.y)
 	card_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card_slot.clip_contents = false
 
@@ -66,10 +77,12 @@ func add_card(card_data: CardData) -> void:
 	if new_card.size.x <= 1.0 or new_card.size.y <= 1.0:
 		new_card.size = Vector2(170.0, 230.0)
 
-	new_card.position = card_base_offset
-	new_card.scale = Vector2.ONE * card_display_scale
+	var pose := card_base_offset + Vector2((_slot_width - card_slot_size.x) * 0.5, 0.0)
+	new_card.position = pose
+	new_card.base_scale = card_display_scale * _fit_scale
+	new_card.scale = Vector2.ONE * new_card.base_scale
 	new_card.setup(card_data)
-	new_card.configure_hand_pose(card_base_offset)
+	new_card.configure_hand_pose(pose)
 
 	card_views.append(new_card)
 

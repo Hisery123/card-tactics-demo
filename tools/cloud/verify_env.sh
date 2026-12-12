@@ -31,6 +31,10 @@ step ui_flow_check      godot --headless --script res://tools/cloud/check_ui_flo
 step character_anim    godot --headless --script res://tools/cloud/check_character_animation.gd
 step vfx_regression     bash -c 'out="$(timeout 300 godot --headless --script res://tools/vfx_regression.gd 2>&1)"; echo "$out"; grep -q "VFX REGRESSION failures=0" <<<"$out"'
 step project_load_check godot --headless --script res://tools/cloud/check_project.gd
+step trial_menu_boot    run_scene res://scenes/ui/menu/forest_trial_menu.tscn
+step trial_battle_boot  run_scene res://scenes/combat/forest_trial_battle.tscn
+step trial_flow_check   godot --headless --script res://tools/combat/check_trial_flow.gd
+step combat_tests       bash tools/combat/run_combat_tests.sh
 if [ "${1:-}" = "--with-export" ]; then
   step export_linux     bash tools/cloud/export_game.sh linux
   step export_windows   bash tools/cloud/export_game.sh windows

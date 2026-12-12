@@ -18,6 +18,13 @@ func setup() -> void:
 	pass
 
 
+## Called when the battle is torn down.
+func release() -> void:
+	sys = null
+	unit = null
+	state = null
+
+
 # ---------- Data access ----------
 
 func P(card: CardData, key: String, fallback: Variant = 0.0) -> Variant:

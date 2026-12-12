@@ -129,6 +129,8 @@ func _select_hero(index: int) -> void:
 	var cards := hero_1_cards if index == 0 else hero_2_cards
 	if ability_system != null and player_3d.definition != null:
 		cards = ability_system.get_hand(player_3d)
+		# 八张手牌：压缩到行动槽与结算按钮之间。
+		hand_manager.max_hand_width = 920.0
 	_cancel_ability_aim()
 	hand_manager.set_starting_cards(cards)
 	_refresh_card_notes()

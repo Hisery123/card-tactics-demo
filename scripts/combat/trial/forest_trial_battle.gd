@@ -175,15 +175,15 @@ func _build_trial_bar() -> void:
 	bar.theme = load("res://resources/ui/fantasy_theme.tres")
 	bar.anchor_left = 0.5
 	bar.anchor_right = 0.5
-	bar.offset_left = -170.0
-	bar.offset_right = 170.0
-	bar.offset_top = 8.0
+	bar.offset_left = 150.0
+	bar.offset_right = 450.0
+	bar.offset_top = 10.0
 	bar.add_theme_constant_override(&"separation", 12)
 	layer.add_child(bar)
 	for entry: Array in [["重新开始", restart], ["更换阵容", return_to_menu]]:
 		var button := Button.new()
 		button.text = entry[0]
-		button.custom_minimum_size = Vector2(150.0, 34.0)
+		button.custom_minimum_size = Vector2(140.0, 34.0)
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(entry[1])
 		bar.add_child(button)

@@ -8,6 +8,8 @@ extends Node
 ## primitives here: shots, dashes, area strikes, damage over time, cooldowns,
 ## cross-round battlefield objects and delayed events.
 
+const RANGED_ATTACK_MIN := 300.0
+
 signal state_changed
 signal unit_message(unit: Node3D, text: String, kind: StringName)
 signal roster_changed
@@ -52,6 +54,19 @@ func _ready() -> void:
 	add_child(_object_root)
 	state_changed.connect(_refresh_unit_labels)
 	_prepare_states.call_deferred()
+
+
+func _exit_tree() -> void:
+	# State and kit reference each other; break the cycle so nothing outlives
+	# the battle scene.
+	for state: CombatUnitState in states.values():
+		if state.kit != null:
+			state.kit.release()
+		state.kit = null
+		state.unit = null
+	states.clear()
+	objects.clear()
+	ai_notes.clear()
 
 
 func _prepare_states() -> void:
@@ -110,6 +125,9 @@ func get_state(unit: Node) -> CombatUnitState:
 		state.attack_card = basic_attack_card.duplicate() as CardData
 		state.attack_card.damage = state.definition.attack_damage
 		state.attack_card.range_distance = state.definition.attack_range
+		if state.definition.attack_range >= RANGED_ATTACK_MIN:
+			# 远程普攻不播放近战挥砍。
+			state.attack_card.cast_vfx = &""
 		state.attack_card.description = "锁定一名敌人。本拍内目标进入 %s 米射程即命中，造成 %d 点伤害。" % [
 			_meters(state.definition.attack_range), state.definition.attack_damage,
 		]
@@ -286,7 +304,7 @@ func _derive_tags(target: Node, command: CardCommand) -> Dictionary:
 	var card := command.card_data
 	if card.effect_type == CardData.EffectType.LOCKED_ATTACK:
 		tags["basic_attack"] = true
-		if card.range_distance >= 300.0 and is_instance_valid(command.caster):
+		if card.range_distance >= RANGED_ATTACK_MIN and is_instance_valid(command.caster):
 			tags["direct_shot"] = true
 			tags["shot_origin"] = (command.caster as Node3D).global_position
 			tags["direction"] = CombatGeometry.flat_direction(
@@ -606,6 +624,17 @@ func get_status_entries(unit: Node) -> Array[Dictionary]:
 		result.append({"id": &"root", "label": "缠绕", "text": "缠绕", "tooltip": "缠绕：本拍无法继续移动。"})
 	result.append_array(state.kit.status_entries())
 	return result
+
+
+## Passive and resource rules of a unit, for HUD tooltips.
+func get_rules_text(unit: Node) -> String:
+	var state := states.get(unit) as CombatUnitState
+	if state == null or state.definition == null:
+		return ""
+	var lines: PackedStringArray = [state.definition.summary]
+	for passive in state.definition.passives:
+		lines.append("【%s】%s" % [passive.get("name", ""), passive.get("text", "")])
+	return "\n".join(lines)
 
 
 func get_resource_text(unit: Node) -> String:

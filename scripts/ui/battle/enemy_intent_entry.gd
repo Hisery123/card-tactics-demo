@@ -25,6 +25,11 @@ func bind(enemy: Node3D, controller: EnemyAIController3D) -> void:
 	if portrait != null:
 		emblem.texture = portrait
 	status_row.bind_combatant(combatant)
+	var parent := combatant.get_parent()
+	var ability_system := parent.get_node_or_null("AbilitySystem") if parent != null else null
+	if ability_system != null:
+		# 悬停显示职业 / 敌人的被动与资源规则。
+		tooltip_text = str(ability_system.call("get_rules_text", combatant))
 	var fill := health_bar.get_theme_stylebox(&"fill").duplicate() as StyleBoxFlat
 	fill.bg_color = UIPalette.HEALTH_ENEMY
 	health_bar.add_theme_stylebox_override(&"fill", fill)

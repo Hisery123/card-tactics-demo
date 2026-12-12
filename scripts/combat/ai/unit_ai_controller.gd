@@ -23,6 +23,15 @@ func _ready() -> void:
 	rng.seed = hash(str(name)) + random_seed
 
 
+func _exit_tree() -> void:
+	if brain != null:
+		brain.ai = null
+		brain.state = null
+		brain.kit = null
+		brain.commands.clear()
+	brain = null
+
+
 func plan_round() -> void:
 	if plans_locked:
 		return

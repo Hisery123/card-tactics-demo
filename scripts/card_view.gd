@@ -40,6 +40,8 @@ var selection_tween: Tween
 var _frame_style: StyleBoxFlat
 var _header_style: StyleBoxFlat
 var _note_label: Label
+## Resting scale in a crowded hand; hovering restores the full size.
+var base_scale: float = 1.0
 
 
 func _ready() -> void:
@@ -75,7 +77,7 @@ func configure_hand_pose(base_position: Vector2) -> void:
 	normal_position = base_position
 	pivot_offset = size * 0.5
 	pose_initialized = true
-	scale = Vector2.ONE
+	scale = Vector2.ONE * base_scale
 	z_index = 0
 	is_selected = false
 	is_hovered = false
@@ -172,14 +174,14 @@ func _animate_pose(instant: bool) -> void:
 	if selection_tween != null and selection_tween.is_valid():
 		selection_tween.kill()
 	var target_position := normal_position
-	var target_scale := Vector2.ONE
+	var target_scale := Vector2.ONE * base_scale
 	if is_hovered:
 		target_position.y -= hover_raise
-		target_scale = Vector2.ONE * hover_scale
+		target_scale = Vector2.ONE * maxf(hover_scale, base_scale)
 		z_index = 20
 	elif is_selected:
 		target_position.y -= selected_raise
-		target_scale = Vector2.ONE * selected_scale
+		target_scale = Vector2.ONE * selected_scale * base_scale
 		z_index = 10
 	else:
 		z_index = 0

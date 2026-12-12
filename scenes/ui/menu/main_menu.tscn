@@ -102,6 +102,14 @@ size_flags_horizontal = 0
 theme_type_variation = &"MainMenuButton"
 text = "开始游戏"
 
+[node name="TrialButton" type="Button" parent="MenuColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 68)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"MainMenuButton"
+text = "森林试炼"
+
 [node name="SettingsButton" type="Button" parent="MenuColumn"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 68)
