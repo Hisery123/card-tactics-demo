@@ -1,7 +1,7 @@
 # PROJECT_STATE
 
 > 给新会话的交接文档。开始工作前先读 `AGENTS.md` 与 `docs/PROJECT_DEVELOPMENT_GUIDELINES.md`。
-> 最后更新：2026-12-12（首批五职业与五森林敌人、森林试炼入口，v0.7.0）
+> 最后更新：2026-12-13（forest_v1 十个角色模型的绑定、动画与接入，v0.8.0）
 > 资产来源、许可证与精修建议见根目录 `ASSET_REGISTRY.md`。
 > **正式仓库：`Hisery123/card-tactics-demo`。** 旧仓库 `card-tactics-prototype` 只作历史来源，不再修改。
 
@@ -18,7 +18,10 @@
 | 用途 | 命令 |
 | --- | --- |
 | 安装工具链（幂等） | `bash tools/cloud/setup_env.sh` |
-| 全流程验证（应 19 步全过） | `bash tools/cloud/verify_env.sh --with-export` |
+| 全流程验证（应 20 步全过） | `bash tools/cloud/verify_env.sh --with-export` |
+| 重建 forest_v1 十个角色（绑定、蒙皮、动作） | `blender --background --python tools/blender/characters/build_forest_characters.py [-- 名字…]` 后 `godot --headless --import` |
+| forest_v1 角色无头检查（255 项） | `godot --headless --script res://tools/characters/check_forest_characters.gd` |
+| forest_v1 姿势图 / 动作展示视频 / 实战截图 | `tools/characters/forest_pose_sheet.sh`、`record_forest_showcase.sh`、`screenshot_forest_battle.sh`，参数均为输出目录 |
 | 职业 / 敌人战斗测试（四组，约 3 分钟） | `bash tools/combat/run_combat_tests.sh` |
 | 森林试炼入口 UI 流程检查（无头） | `godot --headless --script res://tools/combat/check_trial_flow.gd` |
 | 修改职业 / 敌人数值后重新生成资源 | 编辑 `data/combat/forest_v01.json` → `bash tools/combat/build_combat_data.sh` |
@@ -49,7 +52,21 @@
 - Godot 4.7-stable；Blender 5.2.5（`bpy` 模块 + `tools/cloud/blender_cli.py`，仅后台模式）。
 - 验证细节与限制见 `docs/CLOUD_ENV_VERIFICATION.md`。
 
-## 职业与森林敌人系统（本阶段，v0.7.0）
+## forest_v1 角色模型接入（本阶段，v0.8.0）
+
+> 细节、扩展方法与已知不足见 `docs/FOREST_CHARACTER_PIPELINE.md`。截图在 `docs/screenshots/forest_characters/`。
+
+- 十个静态模型（用户提供）原样存放在 `art/characters/forest_v1/source/`；`build_forest_characters.py` 把它们焊接修复、绑定骨骼、蒙皮并写入动作，输出到 `art/characters/forest_v1/*.glb`。
+- 七个人形共用一套骨骼与姿势表（骨骼名与项目原有角色一致，多两根手持物骨头）；野狼和狼王共用四足骨骼；树妖是四足下身加人形上身，两套姿势表都复用。
+- 每个角色有 Idle、Walk、Run、Attack、Cast、Hit、Death，另有特色动作：PowerShot、Volley、Charge、Guard、Place、Toll、Sweep、Chop、Throw、Pounce、Rend、Root。
+- 44 张能力牌各自指定了施放动作（数据表 `params.animation`，纯表现）。位移类牌不再打断跑步动画。
+- 试炼里的五职业、五敌人全部换成新模型和新头像；上一阶段的方块占位模型与脚本已删除。原有流程（旧的两名英雄与三种旧敌人）没有改动。
+- `CharacterVisual3D` 新增 `play_action(动作名)` 与 `fill_light`（背光补亮）。战斗机制、数值、技能逻辑未改。
+
+验证结果（2026-12-13，云端实际运行）：角色无头检查 255 项通过；战斗测试四组 413 项断言通过（与换模型前相同）；试炼与旧流程的 UI 流程检查 0 失败；`verify_env.sh --with-export` 20 / 20 通过。
+画面只在软件渲染下检查过（姿势图、三组实战截图、23 秒动作展示视频），没有在真实显卡和真人操作下验收。
+
+## 职业与森林敌人系统（v0.7.0）
 
 > 详细的结构说明、扩展步骤与实现取舍见 `docs/COMBAT_ABILITY_SYSTEM.md`。
 > 设计依据：`docs/Forest-Implementation-01.md`（任务书）、`docs/Forest-Encounters-01.md`、`docs/Tactics-Roster-01.md`、`docs/Forest-Balance-v01.xlsx`。
@@ -331,6 +348,7 @@ Attack / Cast / Hit 播完后自动回到 Idle / Run / Walk。
 - 完整战斗 UI、探索 HUD、商店 / 传送面板、暂停菜单、伤害飘字、状态与回合提示、胜负界面。
 - UI 全流程自动检查（`check_ui_flow.gd`，已并入 `verify_env.sh`）。
 - 首批五职业（30 张专属牌）、五森林敌人（14 主动 + 5 被动 + AI）、森林试炼入口与配套无头测试（v0.7.0）。
+- forest_v1 十个角色的骨骼绑定、蒙皮、基础与特色动作、游戏内接入（v0.8.0）。
 
 ## 本阶段对既有内容的改动（均不涉及规则）
 
@@ -346,7 +364,7 @@ Attack / Cast / Hit 播完后自动回到 Idle / Run / Walk。
 
 1. **平衡未经人工试玩**：自动对战只验证“能打完、不卡死”，胜负由一个很简单的测试用英雄脚本打出，不代表平衡。V0.1 数值下单体敌人普遍偏弱（多数 2–5 轮结束），狼王与编组遭遇明显更难。
 2. **操作手感未经真人验证**：两步瞄准、选钉 / 选友军（取离光标最近的一个）、八张手牌的压缩排布只在软件渲染截图与无头流程里检查过。
-3. **占位表现**：五职业复用两套英雄模型，仅以脚下色环与头顶文字区分；野狼、狼王、树妖是代码拼出的方块模型；专属牌按类型复用现有 8 个图标；弹道只有箭与魔法弹两种外观；场地物与预警是地面色块加文字；没有新增音效。
+3. **表现仍有占位**：十个角色已换成 forest_v1 模型与程序关键帧动作（生硬处见 `docs/FOREST_CHARACTER_PIPELINE.md` 第 9 节）；专属牌按类型复用现有 8 个图标；弹道只有箭与魔法弹两种外观；场地物与预警是地面色块加文字；没有新增音效。
 4. **沉默术**：按原稿实现为免一次“跳过行动”控制，森林五敌没有这种控制（设计文档同样标注未定案），实战中暂时无用。
 5. **敌人不预判移动**：弹道与范围技能瞄准目标当前位置，横向移动较容易躲开；暗箭靠扇区和绳圈配合弥补。
 6. **敌人意图**：沿用原规则，结算开始才决定并显示；规划阶段只能看到公开的预警（扇区、三式当前段、绳圈、陷阱、树苗）。
@@ -372,5 +390,5 @@ Attack / Cast / Hit 播完后自动回到 Idle / Run / Walk。
 1. 在真实 Windows 上从「森林试炼」逐个职业试玩五个单体敌人与四个编组，记录手感、可读性与数值问题。
 2. 按试玩结果在 `data/combat/forest_v01.json` 调数值（改完运行生成脚本与 `run_combat_tests.sh`）。
 3. 决定沉默术的最终效果；决定是否给敌人加入移动预判。
-4. 替换占位表现：职业外观、狼与树妖模型、专属牌图标、弹道与场地物特效、技能音效。
+4. 角色精修：由动画师替换程序动作、手修关节权重、重绘侧面贴图；替换其余占位：专属牌图标、弹道与场地物特效、技能音效。
 5. 把森林敌人接入探索流程的遭遇；之后再扩展下一批职业（照 `docs/COMBAT_ABILITY_SYSTEM.md` 第 5 节）。

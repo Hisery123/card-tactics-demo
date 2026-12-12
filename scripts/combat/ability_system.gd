@@ -651,6 +651,7 @@ func _refresh_unit_labels() -> void:
 		var label := _labels.get(unit) as Label3D
 		if label == null:
 			label = ShapeVisual3D.label("", Color(1.0, 0.92, 0.6), 2.95, 30)
+			label.pixel_size = 0.0065
 			label.name = "CombatStateLabel3D"
 			unit.add_child(label)
 			_labels[unit] = label

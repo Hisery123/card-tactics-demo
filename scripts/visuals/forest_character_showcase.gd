@@ -33,10 +33,11 @@ func _ready() -> void:
 			visual.rotation_degrees.y = 24.0
 			var label := Label3D.new()
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			label.font_size = 44
+			label.font_size = 40
 			label.pixel_size = 0.0065
 			label.outline_size = 12
-			label.position = Vector3(0.0, -1.35, 1.25)
+			label.no_depth_test = true
+			label.position = Vector3(0.0, -0.95, 1.35)
 			holder.add_child(label)
 			_entries.append({"definition": definition, "visual": visual, "label": label, "features": _features(definition)})
 	_advance.call_deferred()

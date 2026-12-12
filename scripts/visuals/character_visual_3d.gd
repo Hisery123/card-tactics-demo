@@ -39,6 +39,9 @@ signal action_finished(state: StringName)
 @export var turn_speed_radians: float = 14.0
 ## Optional scene to borrow materials from (a rigged derivative exported
 ## without textures reuses the materials of its base model).
+## Lifts the shaded side of the model with a little of its own albedo, so it
+## stays readable under the steep battle camera when the sun is behind it.
+@export_range(0.0, 1.0, 0.05) var fill_light: float = 0.0
 @export var material_source_scene: PackedScene
 @export var loadout: CharacterLoadout
 
@@ -326,6 +329,12 @@ func _prepare_materials() -> void:
 				var material := base.duplicate() as BaseMaterial3D
 				material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 				material.albedo_color = material.albedo_color * tint
+				if fill_light > 0.0 and material.albedo_texture != null:
+					material.emission_enabled = true
+					material.emission = Color.WHITE
+					material.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+					material.emission_texture = material.albedo_texture
+					material.emission_energy_multiplier = fill_light
 				mesh_instance.set_surface_override_material(surface, material)
 
 

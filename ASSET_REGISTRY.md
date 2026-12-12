@@ -24,16 +24,31 @@
 | 角色变体场景 | `scenes/characters/variants/*_visual_3d.tscn` | 继承 `bard_visual_3d.tscn` / `enemy_visual_3d.tscn` + 装备方案 | 战斗与探索共用的角色外观 | 项目自有 | — |
 | 头像 | `art/ui/portraits/*.png` | 脚本生成：`tools/ui/render_portrait.gd`（软件渲染角色变体场景） | HUD 队伍框与敌方面板 | 跟随所拍模型 | 可换成手绘立绘 |
 
-**首批职业与森林敌人的占位外观（v0.7.0）**
+**首批职业与森林敌人：forest_v1 角色（v0.8.0）**
 
 | 资产 | 路径 | 来源 / 生成方式 | 用途 | 许可证 | 精修建议 |
 | --- | --- | --- | --- | --- | --- |
-| 野狼 / 狼王 / 树妖占位模型 | `scenes/characters/placeholders/*.tscn` + `scripts/visuals/placeholder_creature_visual_3d.gd` | 运行时用方块、圆柱、球体拼出，补间模拟攻击 / 受击 / 倒地 | 三种没有模型的敌人 | 项目自有 | 纯占位；需要正式的四足与树人模型和骨骼动画 |
-| 五职业外观 | 复用 `hero_bard_visual_3d.tscn` / `hero_mage_visual_3d.tscn` | 定义里的 `tint` 生成脚下色环，头顶文字显示职业名与资源 | 区分五个职业 | 跟随原模型 | 每个职业需要独立的装备方案或模型 |
-| 强盗劫掠者 / 强盗弓箭手外观 | 复用 `enemy_melee_visual_3d.tscn` / `enemy_ranged_visual_3d.tscn` | — | 两种强盗 | 跟随原模型 | 可沿用，建议换名字对应的装备 |
-| 专属牌图标 | 复用 `art/ui/icons/card_*.svg` | 按牌的类型（位移、弹道、范围、防御、控制、辅助、近战）自动指定 | 44 张能力牌的卡面 | 项目自有 | 每张牌需要独立图标 |
+| 十个静态角色模型（源） | `art/characters/forest_v1/source/`（models、textures、previews、README；带 `.gdignore`） | 用户提供，Codex 制作：按设定图用 Python 截面构网、投射 UV，Blender 导出 | 绑定的输入，不直接进游戏 | 项目自有（用户提供，设定图来源未核实） | 见源包 README：侧面 UV 拉伸、部件穿插、单一粗糙度，近景需重拓扑与重绘 |
+| 十个绑定角色 | `art/characters/forest_v1/<名字>.glb` | 脚本生成：`tools/blender/characters/build_forest_characters.py`（焊接顶点、按部件测量关节与蒙皮、写入动作） | 五职业与五森林敌人的游戏内模型 | 跟随源模型 | 蒙皮是规则生成的线性混合，关节大角度弯曲有塌陷；可在 Blender 里手修权重后导出覆盖 |
+| 角色动作 | 内嵌于上述 GLB；姿势表 `tools/blender/characters/forest_poses.py` | 程序关键帧；人形复用项目原有的行走 / 奔跑 / 受击 / 死亡姿势 | 七种基础状态 + 各自的特色动作（共 16 种动作名） | 项目自有 | 建议由动画师替换同名动作；弓弦、手指、面部无动画 |
+| 角色场景 | `scenes/characters/forest/*_visual_3d.tscn` | 手工配置（`CharacterVisual3D`，放大 1.167，`fill_light` 0.45） | 战斗单位外观 | 项目自有 | — |
+| 头像（10 张） | `art/ui/portraits/forest/*.png` | 脚本生成：`tools/ui/render_portrait.gd` | 队伍框与敌方面板 | 跟随模型 | 可换手绘立绘 |
+| 专属牌图标 | 复用 `art/ui/icons/card_*.svg` | 按牌的类型自动指定 | 44 张能力牌的卡面 | 项目自有 | 每张牌需要独立图标 |
 | 场地物与范围预警 | `scripts/combat/shape_visual_3d.gd` | 运行时生成的地面色块、描边与文字 | 钉、退标、钟带、绳圈、捕兽夹、树苗、暗箭扇区、瞄准预览 | 项目自有 | 换成贴花或粒子特效 |
-| 职业 / 敌人数据 | `data/combat/forest_v01.json` → `resources/combat/**` | 手写数值表，由 `tools/combat/build_combat_data.sh` 生成资源 | 面板、专属牌、遭遇编组 | 项目自有 | 数值为 V0.1，待试玩后调整 |
+| 职业 / 敌人数据 | `data/combat/forest_v01.json` → `resources/combat/**` | 手写数值表，由 `tools/combat/build_combat_data.sh` 生成资源 | 面板、专属牌、遭遇编组、技能动作映射 | 项目自有 | 数值为 V0.1，待试玩后调整 |
+
+| 单位 | 模型 | 骨骼 | 手持物 |
+| --- | --- | --- | --- |
+| 织网游侠 | webweaver_ranger | 人形 | 左手弓 |
+| 海潮游侠 | tide_ranger | 人形 | 左手弓 |
+| 魔契弩手 | pact_arbalest | 人形 | 左手弩 |
+| 幽域追猎者 | gloom_stalker | 人形 | 左手弓 |
+| 丧钟审判官 | deathknell_inquisitor | 人形 | 无 |
+| 强盗劫掠者 | bandit_raider | 人形 | 右手斧、左臂盾 |
+| 强盗弓箭手 | bandit_archer | 人形 | 左手弓 |
+| 野狼 | timber_wolf | 四足 | — |
+| 狼王 | wolf_alpha | 四足（与野狼共用） | — |
+| 树妖 | dryad | 四足下身 + 人形上身 | 右手长杖 |
 
 **角色一览**
 
