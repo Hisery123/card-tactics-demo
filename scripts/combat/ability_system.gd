@@ -309,14 +309,20 @@ func apply_dot(target: CombatUnit3D, id: StringName, label: String, damage: int,
 	var state := get_state(target)
 	if state == null or not target.is_alive():
 		return
-	state.dots[id] = {"damage": damage, "ticks": ticks, "fresh": true, "label": label, "source": source}
+	var entry := {"damage": damage, "ticks": ticks, "fresh": true, "label": label, "source": source}
+	var existing: Dictionary = state.dots.get(id, {})
+	if not existing.is_empty() and not bool(existing["fresh"]):
+		# 同名刷新：旧效果本拍末照常跳一次，之后按新的持续时间计算。
+		entry["ticks"] = ticks + 1
+		entry["fresh"] = false
+	state.dots[id] = entry
 	unit_message.emit(target, label, &"status")
 	state_changed.emit()
 
 
 func apply_slow(target: CombatUnit3D, percent: float) -> void:
 	if is_instance_valid(target):
-		target.apply_beat_move_speed_multiplier(1.0 - clampf(percent, 0.0, 0.99) / 100.0)
+		target.apply_beat_move_speed_multiplier(1.0 - clampf(percent / 100.0, 0.0, 0.99))
 		state_changed.emit()
 
 
@@ -519,6 +525,7 @@ func begin_round() -> void:
 		state.round_flags.clear()
 		if is_instance_valid(state.unit):
 			state.unit.move_speed_bonus_multiplier = 1.0
+	for state: CombatUnitState in states.values():
 		if is_instance_valid(state.unit) and state.unit.is_alive():
 			state.kit.on_round_start()
 	state_changed.emit()

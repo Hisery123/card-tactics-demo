@@ -41,7 +41,8 @@ func cast_stalker_ambush(command: CardCommand) -> void:
 		var angle := rad_to_deg(tangent.angle_to(direction))
 		flanking = angle >= float(P(card, "angle_min", 60.0)) - 0.01 and angle <= float(P(card, "angle_max", 120.0)) + 0.01
 	shoot(command, direction, {}, func(target: CombatUnit3D, info: Dictionary) -> void:
-		var close := float(info["distance"]) <= W(float(P(card, "ambush_distance", 400.0))) + sys.body_pad()
+		# 命中距离取发射点到目标中心的实际距离。
+		var close := CombatGeometry.flat_distance(info["origin"], target.global_position) <= W(float(P(card, "ambush_distance", 400.0))) + 0.01
 		var ambush := flanking and close
 		hit(target, int(P(card, "ambush_damage", 22)) if ambush else card.damage, command, info)
 		if ambush:

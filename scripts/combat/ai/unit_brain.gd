@@ -145,6 +145,8 @@ func use_none(card_data: CardData) -> bool:
 		command.set_aim_intent_3d(cursor, facing.global_position)
 		command.set_direction_target_3d(toward(facing.global_position))
 	commands.append(command)
+	if command.extra_data.has("predicted_end"):
+		cursor = command.extra_data["predicted_end"]
 	return true
 
 

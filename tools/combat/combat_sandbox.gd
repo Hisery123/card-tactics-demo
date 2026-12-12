@@ -21,6 +21,11 @@ var failures: int = 0
 var checks: int = 0
 var label: String = ""
 var _hero_brains: Array = []
+## Optional probe called every physics frame while a round resolves.
+var on_tick: Callable
+## Optional hook run once after the heroes' cards were submitted and before
+## the round starts (to change state between planning and execution).
+var after_submit: Callable
 
 
 func _init(scene_tree: SceneTree) -> void:
@@ -166,17 +171,49 @@ func run_round(max_seconds: float = 40.0) -> bool:
 		if int(controller.call("get_planned_command_count")) == 0:
 			var wait_card: CardData = state(unit).get("move_card")
 			controller.call("add_prepared_command", AbilityCommands.move_command(wait_card, unit, unit.global_position, unit.global_position))
+	if after_submit.is_valid():
+		after_submit.call()
+		after_submit = Callable()
 	if not bool(manager.call("start_round")):
 		begin_plan()
 		return false
 	var deadline := Time.get_ticks_msec() + int(max_seconds * 1000.0)
 	while bool(manager.call("get_is_resolving")):
 		await tree.physics_frame
+		if on_tick.is_valid():
+			on_tick.call()
 		if Time.get_ticks_msec() > deadline:
 			check(false, "round did not finish within %.0f s (deadlock?)" % max_seconds)
 			return false
 	begin_plan()
 	return true
+
+
+## Runs `count` rounds in which every hero waits.
+func idle_rounds(count: int) -> void:
+	for index in range(count):
+		begin_plan()
+		await run_round()
+
+
+func objects(kind: String) -> Array:
+	return sys.call("objects_of_kind", StringName(kind))
+
+
+func resource(unit: Node, id: String) -> int:
+	return int(state(unit).call("get_resource", StringName(id)))
+
+
+func near(a: Vector2, b: Vector2, tolerance: float = 0.3) -> bool:
+	return a.distance_to(b) <= tolerance
+
+
+func dir_aim(direction: Vector3) -> Dictionary:
+	return {"type": "direction", "direction": direction.normalized()}
+
+
+func point_aim(point: Vector3) -> Dictionary:
+	return {"type": "position", "point": point, "raw": point}
 
 
 func check(condition: bool, message: String) -> bool:

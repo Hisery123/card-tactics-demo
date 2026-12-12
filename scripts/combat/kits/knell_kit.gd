@@ -105,8 +105,12 @@ func blocks_skip(source: Node) -> bool:
 
 func cast_knell_whisper(command: CardCommand) -> void:
 	var card := command.card_data
+	# 钟带以出手时为准（之后撤带不追溯），目标位置以命中时为准。
+	var placed := band()
+	var area := band_shape(placed) if placed != null else {}
 	shoot(command, aim_dir(command), {}, func(target: CombatUnit3D, info: Dictionary) -> void:
-		var bonus := int(P(card, "band_bonus", 2)) if in_band(target.global_position) else 0
+		var inside := not area.is_empty() and CombatGeometry.contains(area, target.global_position)
+		var bonus := int(P(card, "band_bonus", 2)) if inside else 0
 		hit(target, card.damage + bonus, command, info)
 	)
 
