@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_skill.svg" id="1_8sxrs"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_n2i13"]
+
+[resource]
+script = ExtResource("2_n2i13")
+card_id = "weaver_pull"
+display_name = "操丝术"
+description = "选择 7 米内自己的一枚钉（离光标最近），朝光标移动至多 2 米。不延长寿命。"
+icon = ExtResource("1_8sxrs")
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+range_distance = 700.0
+move_distance = 200.0
+ability_params = {
+"aim_range": 900.0,
+"archetype": "skill"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

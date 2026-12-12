@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_volley.svg" id="1_nnmb2"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_xe0jq"]
+
+[resource]
+script = ExtResource("2_xe0jq")
+card_id = "knell_shatter"
+display_name = "粉碎音波"
+description = "撤除 9 米内的钟带，0.15 拍后带内所有敌人各受 10 点伤害。"
+icon = ExtResource("1_nnmb2")
+category = 1
+effect_type = 7
+damage = 10
+range_distance = 900.0
+ability_params = {
+"archetype": "area",
+"delay": 0.15
+}
+cast_vfx = &"cast_magic"
+impact_vfx = &"hit_magic"

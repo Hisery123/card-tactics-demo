@@ -33,6 +33,11 @@ func _ready() -> void:
 	call_deferred(&"_sync_selected_from_ui")
 
 
+func register_combatant(combatant: Node3D) -> void:
+	if combatant != null and not combatants.has(combatant):
+		combatants.append(combatant)
+
+
 func _process(_delta: float) -> void:
 	if targeting_controller.is_targeting():
 		_clear_hover()

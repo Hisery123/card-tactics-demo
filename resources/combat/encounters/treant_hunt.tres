@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="1_b81eb"]
+[ext_resource type="Resource" path="res://resources/combat/units/treant.tres" id="2_vws0j"]
+[ext_resource type="Resource" path="res://resources/combat/units/wolf.tres" id="3_qplca"]
+[ext_resource type="Script" path="res://scripts/combat/encounter_definition.gd" id="4_p3ccr"]
+
+[resource]
+script = ExtResource("4_p3ccr")
+encounter_id = &"treant_hunt"
+display_name = "树妖与追击者"
+summary = "树妖远投，两只野狼追击。"
+enemies = Array[ExtResource("1_b81eb")]([ExtResource("2_vws0j"), ExtResource("3_qplca"), ExtResource("3_qplca")])

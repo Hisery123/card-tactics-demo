@@ -115,7 +115,10 @@ func begin_targeting(
 	range_distance = _get_world_range(card_data)
 
 	_draw_range_circle(range_distance)
-	if card_data.targeting_type == CardData.TargetingType.DIRECTION:
+	if (
+		card_data.targeting_type == CardData.TargetingType.DIRECTION
+		and card_data.effect_type != CardData.EffectType.ABILITY
+	):
 		direction_indicator.mesh = PLAYER_VISUAL.lanes(card_data)
 		direction_indicator.material_override = PLAYER_VISUAL.lane_material()
 	range_indicator.visible = (
@@ -123,8 +126,10 @@ func begin_targeting(
 		or card_data.targeting_type == CardData.TargetingType.UNIT
 		or card_data.targeting_type == CardData.TargetingType.AREA
 	)
+	# 能力牌的形状由 AbilityPreview3D 按职业规则绘制。
 	direction_indicator.visible = (
 		card_data.targeting_type == CardData.TargetingType.DIRECTION
+		and card_data.effect_type != CardData.EffectType.ABILITY
 	)
 	_update_targeting_state()
 

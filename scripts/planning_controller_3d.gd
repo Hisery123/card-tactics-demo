@@ -12,6 +12,9 @@ const ACTIVE_BEAT_COUNT: int = 1
 
 var beat_plans: Array[ActionBeatPlan] = []
 var planning_locked: bool = false
+## Set by the UI / tests so ability rules (cooldowns, resources) can reject cards.
+var planning_caster: Node3D
+var ability_system: AbilitySystem
 
 
 func _ready() -> void:
@@ -105,7 +108,24 @@ func get_planning_rejection_reason(card_data: CardData) -> String:
 			return "本行动拍已经包含一张主行动牌。"
 	if commands.size() >= ActionBeatPlan.MAX_PLANNED_COMMANDS:
 		return "本行动拍已经达到规划上限。"
+	if ability_system != null and is_instance_valid(planning_caster):
+		return ability_system.get_plan_rejection(planning_caster, card_data, commands)
 	return ""
+
+
+## Adds a command built elsewhere (ability aiming flow, tests). Same rules as
+## confirm_targeting.
+func add_prepared_command(command: CardCommand) -> bool:
+	if command == null or command.card_data == null or planning_locked:
+		return false
+	if not can_plan_card(command.card_data):
+		return false
+	command.commit()
+	if not beat_plans[0].add_command(command):
+		return false
+	command_planned.emit(0, command)
+	_emit_validity()
+	return true
 
 
 func get_predicted_origin_before_command(
@@ -147,7 +167,13 @@ func _apply_displacements(
 			command == null
 			or command.card_data == null
 			or command.caster != caster
-			or not command.has_target_position
+		):
+			continue
+		if command.extra_data.has("predicted_end"):
+			predicted_origin = command.extra_data["predicted_end"]
+			continue
+		if (
+			not command.has_target_position
 			or command.spatial_mode != CardCommand.SpatialMode.SPACE_3D
 		):
 			continue

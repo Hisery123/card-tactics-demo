@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_volley.svg" id="1_jsjly"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_wl4i7"]
+
+[resource]
+script = ExtResource("2_wl4i7")
+card_id = "pact_volley"
+display_name = "魔能齐射"
+description = "耗尽全部魔能（至少 1 格）。三条 8 米平行线，间隔 0.7 米：中央 10 + 每格 4，两翼各 4，同一敌人只吃最高一线。下一轮停供。"
+icon = ExtResource("1_jsjly")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 10
+range_distance = 800.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "area",
+"damage_per_charge": 4.0,
+"farcast_damage": 4.0,
+"farcast_range": 200.0,
+"spacing": 70.0,
+"wing_damage": 4.0
+}
+cast_vfx = &"cast_magic"
+impact_vfx = &"hit_magic"

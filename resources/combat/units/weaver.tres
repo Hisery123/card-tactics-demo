@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_dfomt"]
+[ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_web.tres" id="2_tooer"]
+[ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_pierce.tres" id="3_g4dx3"]
+[ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_pull.tres" id="4_a58t0"]
+[ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_guard.tres" id="5_f0x71"]
+[ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_reel.tres" id="6_lyrrd"]
+[ext_resource type="Resource" path="res://resources/combat/cards/weaver/weaver_cowoven.tres" id="7_yyxcw"]
+[ext_resource type="Script" path="res://scripts/combat/kits/weaver_kit.gd" id="8_lw8x4"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_bard.png" id="9_bwlq0"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_p34h8"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="11_mla1l"]
+
+[resource]
+script = ExtResource("10_p34h8")
+unit_id = &"weaver"
+display_name = "织网游侠"
+summary = "在不同地点钉线，把箭送过钉线回收线头，再把安全射路向前延伸。"
+is_player_class = true
+max_health = 62
+attack_damage = 6
+attack_range = 500.0
+kit_script = ExtResource("8_lw8x4")
+cards = Array[ExtResource("1_dfomt")]([ExtResource("2_tooer"), ExtResource("3_g4dx3"), ExtResource("4_a58t0"), ExtResource("5_f0x71"), ExtResource("6_lyrrd"), ExtResource("7_yyxcw")])
+passives = Array[Dictionary]([{
+"name": "钉线",
+"text": "最多两枚钉，第三枚替换最早一枚；每枚存至下轮末。两钉之间为可见虚线。"
+}, {
+"name": "线头",
+"text": "每轮首次穿线命中获得一枚线头（上限 2）并把两钉续至下轮末。"
+}])
+kit_params = {
+"max_pins": 2.0,
+"max_threads": 2.0
+}
+visual_scene = ExtResource("11_mla1l")
+portrait = ExtResource("9_bwlq0")
+tint = Color(0.56078434, 0.8392157, 0.41568628, 1)

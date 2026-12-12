@@ -28,6 +28,14 @@ static func read(combatant: Node) -> Array[Dictionary]:
 			"icon": ICON_SLOW,
 			"tooltip": "减速：本行动拍内移动速度降低 %d%%。" % roundi((1.0 - speed) * 100.0),
 		})
+	# Class / enemy statuses (bleed, protection, charge states ...).
+	var parent := combatant.get_parent()
+	var ability_system := parent.get_node_or_null("AbilitySystem") if parent != null else null
+	if ability_system != null:
+		for entry: Dictionary in ability_system.call("get_status_entries", combatant):
+			var shown := entry.duplicate()
+			shown["icon"] = ICON_BOUND
+			result.append(shown)
 	return result
 
 

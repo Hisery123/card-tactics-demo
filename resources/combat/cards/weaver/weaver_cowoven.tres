@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_skill.svg" id="1_umfi7"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_673ig"]
+
+[resource]
+script = ExtResource("2_673ig")
+card_id = "weaver_cowoven"
+display_name = "共织魔网"
+description = "需要两枚钉。指定 6 米内的自己或友军：至下轮末，其首发穿过钉线的直射命中追加 4 点伤害一次。"
+icon = ExtResource("1_umfi7")
+category = 4
+targeting_type = 1
+effect_type = 7
+cast_target_policy = 2
+range_distance = 600.0
+ability_params = {
+"archetype": "support",
+"bonus_damage": 4.0,
+"offensive": false
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

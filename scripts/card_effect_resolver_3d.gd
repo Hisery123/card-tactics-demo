@@ -13,6 +13,9 @@ var active_projectiles: Array[Projectile3D] = []
 var projectile_counts_by_command: Dictionary = {}
 var hit_targets_by_command: Dictionary = {}
 
+## Optional class / enemy rules. Absent in legacy battles.
+@onready var ability_system: AbilitySystem = get_node_or_null("../AbilitySystem") as AbilitySystem
+
 
 func _physics_process(_delta: float) -> void:
 	_check_locked_attacks()
@@ -21,6 +24,8 @@ func _physics_process(_delta: float) -> void:
 func supports_command(command: CardCommand) -> bool:
 	if command == null or command.card_data == null:
 		return false
+	if command.card_data.effect_type == CardData.EffectType.ABILITY:
+		return ability_system != null and ability_system.supports(command)
 	return command.card_data.effect_type in [
 		CardData.EffectType.MOVE,
 		CardData.EffectType.LOCKED_ATTACK,
@@ -42,7 +47,11 @@ func execute_command(command: CardCommand) -> void:
 			command.cancel()
 		return
 
+	if ability_system != null:
+		ability_system.notify_command_started(command)
 	match command.card_data.effect_type:
+		CardData.EffectType.ABILITY:
+			await ability_system.execute(command)
 		CardData.EffectType.MOVE:
 			await _execute_move(command)
 		CardData.EffectType.LOCKED_ATTACK:
@@ -241,7 +250,8 @@ func _on_projectile_hit(target: Node, command: CardCommand) -> void:
 		== CardData.ControlEffect.SKIP_NEXT_COMMAND
 		and target.has_method("add_skip_next_command")
 	):
-		target.call("add_skip_next_command", 1)
+		if ability_system == null or not ability_system.try_block_skip(target, command.caster):
+			target.call("add_skip_next_command", 1)
 
 
 func _on_projectile_finished(

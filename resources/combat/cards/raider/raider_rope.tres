@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="1_rrhbp"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_amst4"]
+
+[resource]
+script = ExtResource("2_amst4")
+card_id = "raider_rope"
+display_name = "捕猎绳索"
+description = "直线 5.5 米，3 点伤害。命中点形成半径 1.5 米的绳圈：圈内减速 20%，首次出圈即解脱，次轮结束仍在圈内则被拉回圈心。"
+icon = ExtResource("1_rrhbp")
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 3
+range_distance = 550.0
+projectile_speed = 650.0
+projectile_width = 36.0
+cooldown_rounds = 3
+ability_params = {
+"archetype": "control",
+"ring_radius": 150.0,
+"slow": 20.0
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

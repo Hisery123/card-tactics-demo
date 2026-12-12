@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_ol0xs"]
+[ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_rune.tres" id="2_044t4"]
+[ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_toll.tres" id="3_s2ud5"]
+[ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_shift.tres" id="4_jfy3e"]
+[ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_shatter.tres" id="5_lpd4f"]
+[ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_silence.tres" id="6_11bhf"]
+[ext_resource type="Resource" path="res://resources/combat/cards/knell/knell_whisper.tres" id="7_flgof"]
+[ext_resource type="Script" path="res://scripts/combat/kits/knell_kit.gd" id="8_oxn6s"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_mage.png" id="9_qmty0"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_gi2hc"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="11_7gnpd"]
+
+[resource]
+script = ExtResource("10_gi2hc")
+unit_id = &"knell"
+display_name = "丧钟审判官"
+summary = "留在阵地布下钟带，等敌人在带内起手，再让丧钟落在它的起点。"
+is_player_class = true
+max_health = 60
+attack_damage = 6
+attack_range = 550.0
+move_speed = 245.0
+kit_script = ExtResource("8_oxn6s")
+cards = Array[ExtResource("1_ol0xs")]([ExtResource("2_044t4"), ExtResource("3_s2ud5"), ExtResource("4_jfy3e"), ExtResource("5_lpd4f"), ExtResource("6_11bhf"), ExtResource("7_flgof")])
+passives = Array[Dictionary]([{
+"name": "钟带",
+"text": "守卫刻文布下 5 × 2 米的钟带，存至下轮末，再次布置会替换旧带。"
+}])
+visual_scene = ExtResource("11_7gnpd")
+portrait = ExtResource("9_qmty0")
+tint = Color(1, 0.81960785, 0.4, 1)

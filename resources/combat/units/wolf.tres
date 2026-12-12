@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/ai/brains/wolf_brain.gd" id="1_830te"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_eueem"]
+[ext_resource type="Resource" path="res://resources/combat/cards/wolf/wolf_pounce.tres" id="3_u2v17"]
+[ext_resource type="Resource" path="res://resources/combat/cards/wolf/wolf_sprint.tres" id="4_cpof2"]
+[ext_resource type="Script" path="res://scripts/combat/kits/wolf_kit.gd" id="5_fwwst"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/unit_melee.svg" id="6_w2yn8"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="7_s25wg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/placeholders/wolf_visual_3d.tscn" id="8_vaubo"]
+
+[resource]
+script = ExtResource("7_s25wg")
+unit_id = &"wolf"
+display_name = "野狼"
+summary = "成群扑咬的林狼。"
+max_health = 18
+attack_damage = 3
+attack_range = 130.0
+move_distance = 280.0
+move_speed = 270.0
+kit_script = ExtResource("5_fwwst")
+brain_script = ExtResource("1_830te")
+cards = Array[ExtResource("2_eueem")]([ExtResource("3_u2v17"), ExtResource("4_cpof2")])
+passives = Array[Dictionary]([{
+"name": "撕咬",
+"text": "普攻附带流血：接下来 2 个拍末各 1 点伤害。"
+}])
+kit_params = {
+"bleed_damage": 1.0,
+"bleed_ticks": 2.0
+}
+visual_scene = ExtResource("8_vaubo")
+portrait = ExtResource("6_w2yn8")
+tint = Color(0.7254902, 0.69803923, 0.6392157, 1)

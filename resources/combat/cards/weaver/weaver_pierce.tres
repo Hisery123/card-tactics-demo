@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_3q2pa"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_8it6v"]
+
+[resource]
+script = ExtResource("2_8it6v")
+card_id = "weaver_pierce"
+display_name = "穿心箭"
+description = "直线 9 米，首个敌人受 10 点伤害。穿过钉线后变为贯穿，其后每名敌人受 4 点。每轮首次穿线命中得一线头并续钉。"
+icon = ExtResource("1_3q2pa")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 10
+range_distance = 900.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "projectile",
+"pierce_damage": 4.0,
+"shape": "line"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

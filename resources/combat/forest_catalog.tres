@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CombatCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="1_xia8q"]
+[ext_resource type="Resource" path="res://resources/combat/units/weaver.tres" id="2_jf27i"]
+[ext_resource type="Resource" path="res://resources/combat/units/tide.tres" id="3_q8hjf"]
+[ext_resource type="Resource" path="res://resources/combat/units/pact.tres" id="4_ex67h"]
+[ext_resource type="Resource" path="res://resources/combat/units/stalker.tres" id="5_q26rb"]
+[ext_resource type="Resource" path="res://resources/combat/units/knell.tres" id="6_cu4hm"]
+[ext_resource type="Script" path="res://scripts/combat/encounter_definition.gd" id="7_6o70m"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/solo_wolf.tres" id="8_pm670"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/solo_wolf_king.tres" id="9_0vlgb"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/solo_raider.tres" id="10_460se"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/solo_archer.tres" id="11_cjxx4"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/solo_treant.tres" id="12_gh0wy"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/wolf_pack.tres" id="13_ou4ja"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/bandit_duo.tres" id="14_7c52w"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/treant_hunt.tres" id="15_cg4f5"]
+[ext_resource type="Resource" path="res://resources/combat/encounters/forest_mixed.tres" id="16_pc7r8"]
+[ext_resource type="Resource" path="res://resources/combat/units/wolf.tres" id="17_x06i7"]
+[ext_resource type="Resource" path="res://resources/combat/units/wolf_king.tres" id="18_h8jlx"]
+[ext_resource type="Resource" path="res://resources/combat/units/raider.tres" id="19_1t32g"]
+[ext_resource type="Resource" path="res://resources/combat/units/archer.tres" id="20_qtxuv"]
+[ext_resource type="Resource" path="res://resources/combat/units/treant.tres" id="21_ew3ud"]
+[ext_resource type="Script" path="res://scripts/combat/combat_catalog.gd" id="22_ew5qk"]
+
+[resource]
+script = ExtResource("22_ew5qk")
+version = "V0.1"
+classes = Array[ExtResource("1_xia8q")]([ExtResource("2_jf27i"), ExtResource("3_q8hjf"), ExtResource("4_ex67h"), ExtResource("5_q26rb"), ExtResource("6_cu4hm")])
+enemies = Array[ExtResource("1_xia8q")]([ExtResource("17_x06i7"), ExtResource("18_h8jlx"), ExtResource("19_1t32g"), ExtResource("20_qtxuv"), ExtResource("21_ew3ud")])
+encounters = Array[ExtResource("7_6o70m")]([ExtResource("8_pm670"), ExtResource("9_0vlgb"), ExtResource("10_460se"), ExtResource("11_cjxx4"), ExtResource("12_gh0wy"), ExtResource("13_ou4ja"), ExtResource("14_7c52w"), ExtResource("15_cg4f5"), ExtResource("16_pc7r8")])

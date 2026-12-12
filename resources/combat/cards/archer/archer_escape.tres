@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="1_4grlc"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_kb3uf"]
+
+[resource]
+script = ExtResource("2_kb3uf")
+card_id = "archer_escape"
+display_name = "逃脱"
+description = "后跳至多 1.9 米。蓄势后移动会取消暗箭。"
+icon = ExtResource("1_4grlc")
+category = 0
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+move_distance = 190.0
+projectile_speed = 480.0
+cooldown_rounds = 3
+ability_params = {
+"archetype": "move",
+"handler": "move",
+"moves_caster": true
+}
+projectile_vfx = &"arrow"

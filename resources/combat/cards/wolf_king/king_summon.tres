@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_skill.svg" id="1_rn6fk"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_85dje"]
+
+[resource]
+script = ExtResource("2_85dje")
+card_id = "king_summon"
+display_name = "召唤狼群"
+description = "在身边召唤两只野狼，次轮开始行动。每位狼王同时最多维持两只。"
+icon = ExtResource("1_rn6fk")
+category = 4
+effect_type = 7
+range_distance = 180.0
+cooldown_rounds = 4
+ability_params = {
+"archetype": "support",
+"count": 2.0,
+"max_wolves": 2.0,
+"offensive": false
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

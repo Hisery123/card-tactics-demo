@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="1_0tox1"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_jkwwd"]
+
+[resource]
+script = ExtResource("2_jkwwd")
+card_id = "archer_trap"
+display_name = "捕兽夹"
+description = "在 4 米内布置捕兽夹，次轮起生效，存在 3 轮。踩中者受 3 点伤害并在本拍减速 30%。"
+icon = ExtResource("1_0tox1")
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+damage = 3
+range_distance = 400.0
+cooldown_rounds = 2
+ability_params = {
+"archetype": "control",
+"lifetime_rounds": 3.0,
+"offensive": false,
+"slow": 30.0,
+"trigger_radius": 60.0
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

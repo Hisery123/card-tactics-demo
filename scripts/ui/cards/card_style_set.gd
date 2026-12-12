@@ -18,6 +18,8 @@ func get_style(card: CardData) -> CardFrameStyle:
 static func get_archetype_id(card: CardData) -> StringName:
 	if card == null:
 		return &"skill"
+	if card.effect_type == CardData.EffectType.ABILITY:
+		return StringName(str(card.ability_params.get("archetype", "skill")))
 	if card.control_effect != CardData.ControlEffect.NONE:
 		return &"control"
 	match card.effect_type:

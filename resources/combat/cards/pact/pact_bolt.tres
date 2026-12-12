@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_66tvv"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_imvwy"]
+
+[resource]
+script = ExtResource("2_imvwy")
+card_id = "pact_bolt"
+display_name = "魔契飞矢"
+description = "直线 5 米，4 点伤害。"
+icon = ExtResource("1_66tvv")
+category = 1
+targeting_type = 3
+effect_type = 7
+action_timing = 1
+cast_target_policy = 1
+damage = 4
+range_distance = 500.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "projectile",
+"shape": "line"
+}
+cast_vfx = &"cast_magic"
+impact_vfx = &"hit_magic"

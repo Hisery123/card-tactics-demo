@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_a3vq1"]
+[ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_walk.tres" id="2_bi05f"]
+[ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_arrow.tres" id="3_d5pjm"]
+[ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_step.tres" id="4_o0wl4"]
+[ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_rain.tres" id="5_0lpl2"]
+[ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_counter.tres" id="6_8t2cf"]
+[ext_resource type="Resource" path="res://resources/combat/cards/tide/tide_spin.tres" id="7_llp2f"]
+[ext_resource type="Script" path="res://scripts/combat/kits/tide_kit.gd" id="8_sfh75"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_bard.png" id="9_tlpbb"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_ov0cr"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="11_uv61m"]
+
+[resource]
+script = ExtResource("10_ov0cr")
+unit_id = &"tide"
+display_name = "海潮游侠"
+summary = "用潮力换位移，位移后的下一发射击更重。命中才会回潮。"
+is_player_class = true
+max_health = 58
+attack_damage = 6
+attack_range = 500.0
+move_speed = 255.0
+kit_script = ExtResource("8_sfh75")
+cards = Array[ExtResource("1_a3vq1")]([ExtResource("2_bi05f"), ExtResource("3_d5pjm"), ExtResource("4_o0wl4"), ExtResource("5_0lpl2"), ExtResource("6_8t2cf"), ExtResource("7_llp2f")])
+passives = Array[Dictionary]([{
+"name": "潮力",
+"text": "初始与上限均为 1。每轮首次专属射击命中回复 1 点。"
+}])
+kit_params = {
+"empower_bonus": 4.0,
+"tide_max": 1.0,
+"tide_start": 1.0
+}
+visual_scene = ExtResource("11_uv61m")
+portrait = ExtResource("9_tlpbb")
+tint = Color(0.30980393, 0.7137255, 0.9098039, 1)

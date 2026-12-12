@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_volley.svg" id="1_4l65c"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_xus4l"]
+
+[resource]
+script = ExtResource("2_xus4l")
+card_id = "knell_toll"
+display_name = "丧钟"
+description = "本拍内，钟带内首个起手攻击或控制的敌人：0.2 拍后在其起点落下半径 1 米的圆，18 点伤害。只响应一次。"
+icon = ExtResource("1_4l65c")
+category = 1
+effect_type = 7
+damage = 18
+cooldown_rounds = 1
+ability_params = {
+"archetype": "area",
+"delay": 0.2,
+"offensive": false,
+"radius": 100.0
+}
+cast_vfx = &"cast_magic"
+impact_vfx = &"hit_magic"

@@ -101,6 +101,15 @@ func refresh_from_plan() -> void:
 		if command == null or command.card_data == null:
 			continue
 		match command.card_data.effect_type:
+			CardData.EffectType.ABILITY:
+				if command.extra_data.has("predicted_end"):
+					var ability_origin := predicted_position
+					predicted_position = command.extra_data["predicted_end"]
+					_show_route(
+						command_index,
+						PackedVector3Array([ability_origin, predicted_position])
+					)
+					_show_ghost(command_index, predicted_position)
 			CardData.EffectType.MOVE:
 				if command.has_target_position:
 					var route_origin := predicted_position

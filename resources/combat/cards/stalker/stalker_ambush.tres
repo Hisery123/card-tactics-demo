@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_815eg"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_5q8s1"]
+
+[resource]
+script = ExtResource("2_5q8s1")
+card_id = "stalker_ambush"
+display_name = "伏击突袭"
+description = "消耗退标。直线 6 米，10 点伤害；切向夹角 60°–120° 且命中距离 ≤4 米时改为 22 点。没有退标则落空。"
+icon = ExtResource("1_815eg")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 10
+range_distance = 600.0
+projectile_width = 60.0
+ability_params = {
+"ambush_damage": 22.0,
+"ambush_distance": 400.0,
+"angle_max": 120.0,
+"angle_min": 60.0,
+"archetype": "projectile"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

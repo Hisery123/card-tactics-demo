@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_flash.svg" id="1_ak340"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_bvh2w"]
+
+[resource]
+script = ExtResource("2_bvh2w")
+card_id = "stalker_return"
+display_name = "暗影归途"
+description = "消耗 4 米内的退标，瞬间返回退标位置。"
+icon = ExtResource("1_ak340")
+category = 0
+effect_type = 7
+action_timing = 1
+range_distance = 400.0
+ability_params = {
+"archetype": "blink"
+}
+cast_vfx = &"blink_depart"
+impact_vfx = &"blink_arrive"

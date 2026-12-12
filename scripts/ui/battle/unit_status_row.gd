@@ -19,13 +19,22 @@ func _process(_delta: float) -> void:
 	var statuses := CombatantStatus.read(combatant) if CombatantStatus.is_alive(combatant) else ([] as Array[Dictionary])
 	var ids: Array[StringName] = []
 	for status in statuses:
-		ids.append(status["id"])
+		ids.append(StringName("%s|%s" % [status["id"], status.get("text", "")]))
 	if ids == _shown_ids:
 		return
 	_shown_ids = ids
 	for child in get_children():
 		child.queue_free()
 	for status in statuses:
+		if status.has("text"):
+			var chip := Label.new()
+			chip.text = str(status["text"])
+			chip.add_theme_font_size_override(&"font_size", 12)
+			chip.add_theme_color_override(&"font_color", UIPalette.STATUS)
+			chip.tooltip_text = status["tooltip"]
+			chip.mouse_filter = Control.MOUSE_FILTER_STOP
+			add_child(chip)
+			continue
 		var icon := TextureRect.new()
 		icon.texture = status["icon"]
 		icon.custom_minimum_size = Vector2(icon_size, icon_size)

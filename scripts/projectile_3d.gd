@@ -20,6 +20,11 @@ var has_launched: bool = false
 var has_finished: bool = false
 var presentation_style: StringName = &"magic_bolt"
 var presentation: Node3D
+## Piercing shots keep flying and report every body once.
+var pierce: bool = false
+## World distance after which the shot becomes piercing (-1 = never).
+var pierce_after_distance: float = -1.0
+var hit_bodies: Array[Node] = []
 
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var visual: MeshInstance3D = $MeshInstance3D
@@ -78,8 +83,20 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	if body.has_method("is_alive") and not bool(body.call("is_alive")):
 		return
+	if hit_bodies.has(body):
+		return
+	hit_bodies.append(body)
+	var keeps_flying := pierce or (
+		pierce_after_distance >= 0.0
+		and get_travelled_distance() >= pierce_after_distance
+	)
 	hit.emit(body)
-	_finish()
+	if not keeps_flying:
+		_finish()
+
+
+func get_travelled_distance() -> float:
+	return global_position.distance_to(start_position)
 
 
 func _update_width() -> void:

@@ -1,0 +1,1307 @@
+{
+ "version": "V0.1",
+ "notes": "森林首批：五职业与五敌人。距离单位为卡牌单位（100 = 1 米），速度为卡牌单位/秒。修改后运行 tools/combat/build_combat_data.sh 重新生成 resources/combat 下的 .tres。",
+ "units": [
+  {
+   "id": "weaver",
+   "name": "织网游侠",
+   "player": true,
+   "hp": 62,
+   "attack": 6,
+   "attack_range": 500,
+   "move": 260,
+   "speed": 250,
+   "kit": "weaver_kit",
+   "visual": "res://scenes/characters/variants/hero_bard_visual_3d.tscn",
+   "tint": "#8fd66a",
+   "portrait": "res://art/ui/portraits/hero_bard.png",
+   "summary": "在不同地点钉线，把箭送过钉线回收线头，再把安全射路向前延伸。",
+   "kit_params": {
+    "max_pins": 2,
+    "max_threads": 2
+   },
+   "passives": [
+    {
+     "name": "钉线",
+     "text": "最多两枚钉，第三枚替换最早一枚；每枚存至下轮末。两钉之间为可见虚线。"
+    },
+    {
+     "name": "线头",
+     "text": "每轮首次穿线命中获得一枚线头（上限 2）并把两钉续至下轮末。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "weaver_web",
+     "name": "蛛网术",
+     "timing": "instant",
+     "target": "position",
+     "description": "在 6 米内钉下一枚钉，钉点 0.7 米内的敌人受 2 点伤害。",
+     "archetype": "control",
+     "cooldown": 0,
+     "range": 600,
+     "move": 0,
+     "damage": 2,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "shape": "point_circle",
+      "radius": 70,
+      "offensive": true
+     }
+    },
+    {
+     "id": "weaver_pierce",
+     "name": "穿心箭",
+     "timing": "normal",
+     "target": "direction",
+     "description": "直线 9 米，首个敌人受 10 点伤害。穿过钉线后变为贯穿，其后每名敌人受 4 点。每轮首次穿线命中得一线头并续钉。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 900,
+     "move": 0,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "arrow",
+     "params": {
+      "shape": "line",
+      "pierce_damage": 4
+     }
+    },
+    {
+     "id": "weaver_pull",
+     "name": "操丝术",
+     "timing": "instant",
+     "target": "position",
+     "description": "选择 7 米内自己的一枚钉（离光标最近），朝光标移动至多 2 米。不延长寿命。",
+     "archetype": "skill",
+     "cooldown": 0,
+     "range": 700,
+     "move": 200,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "aim_range": 900
+     }
+    },
+    {
+     "id": "weaver_guard",
+     "name": "防护之网",
+     "timing": "instant",
+     "target": "position",
+     "description": "消耗 1 线头，为 5 米内的自己或友军（离光标最近）抵消接下来 5 点伤害，至下轮末。",
+     "archetype": "defense",
+     "cooldown": 0,
+     "range": 500,
+     "move": 0,
+     "damage": 0,
+     "shield": 5,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "thread_cost": 1
+     }
+    },
+    {
+     "id": "weaver_reel",
+     "name": "收网",
+     "timing": "instant",
+     "target": "position",
+     "description": "拆除 8 米内自己的一枚钉（离光标最近），钉到自己连线上的首个敌人受 4 点伤害。",
+     "archetype": "control",
+     "cooldown": 0,
+     "range": 800,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "arrow",
+     "params": {}
+    },
+    {
+     "id": "weaver_cowoven",
+     "name": "共织魔网",
+     "timing": "normal",
+     "target": "position",
+     "description": "需要两枚钉。指定 6 米内的自己或友军：至下轮末，其首发穿过钉线的直射命中追加 4 点伤害一次。",
+     "archetype": "support",
+     "cooldown": 0,
+     "range": 600,
+     "move": 0,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "bonus_damage": 4,
+      "offensive": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "tide",
+   "name": "海潮游侠",
+   "player": true,
+   "hp": 58,
+   "attack": 6,
+   "attack_range": 500,
+   "move": 260,
+   "speed": 255,
+   "kit": "tide_kit",
+   "visual": "res://scenes/characters/variants/hero_bard_visual_3d.tscn",
+   "tint": "#4fb6e8",
+   "portrait": "res://art/ui/portraits/hero_bard.png",
+   "summary": "用潮力换位移，位移后的下一发射击更重。命中才会回潮。",
+   "kit_params": {
+    "tide_start": 1,
+    "tide_max": 1,
+    "empower_bonus": 4
+   },
+   "passives": [
+    {
+     "name": "潮力",
+     "text": "初始与上限均为 1。每轮首次专属射击命中回复 1 点。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "tide_walk",
+     "name": "水上行走",
+     "timing": "instant",
+     "target": "position",
+     "description": "消耗 1 潮力，移动至多 2 米。抵达后强化本拍下一发专属射击：伤害 +4。",
+     "archetype": "move",
+     "cooldown": 0,
+     "range": 0,
+     "move": 200,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "tide_cost": 1,
+      "moves_caster": true
+     }
+    },
+    {
+     "id": "tide_arrow",
+     "name": "潮汐箭",
+     "timing": "normal",
+     "target": "direction",
+     "description": "直线 9 米，10 点伤害。被强化时弹道宽度由 0.6 米增至 1 米。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 900,
+     "move": 0,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "arrow",
+     "params": {
+      "empowered_width": 100
+     }
+    },
+    {
+     "id": "tide_step",
+     "name": "迅捷步",
+     "timing": "instant",
+     "target": "position",
+     "description": "移动 1 米。不耗潮力，也不强化射击。",
+     "archetype": "move",
+     "cooldown": 1,
+     "range": 0,
+     "move": 100,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "moves_caster": true,
+      "handler": "move"
+     }
+    },
+    {
+     "id": "tide_rain",
+     "name": "雨幕齐射",
+     "timing": "normal",
+     "target": "direction",
+     "description": "长 5 米、55° 扇形内所有敌人各受 4 点伤害。只有最近的敌人享受强化。",
+     "archetype": "area",
+     "cooldown": 0,
+     "range": 500,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "shape": "cone",
+      "angle": 55,
+      "windup": 0.25
+     }
+    },
+    {
+     "id": "tide_counter",
+     "name": "逆流箭",
+     "timing": "instant",
+     "target": "direction",
+     "description": "直线 5 米，4 点伤害。若目标正在逼近你，其剩余移动距离减少 1 米。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 500,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "arrow",
+     "params": {
+      "shape": "line",
+      "move_cut": 100
+     }
+    },
+    {
+     "id": "tide_spin",
+     "name": "回旋射击",
+     "timing": "normal",
+     "target": "position",
+     "description": "选择 5 米内一点，朝它移动至多 2 米，然后沿预定方向射出 7 米直线，10 点伤害。",
+     "archetype": "projectile",
+     "cooldown": 1,
+     "range": 700,
+     "move": 200,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "arrow",
+     "params": {
+      "aim": [
+       {
+        "type": "position",
+        "range": 500,
+        "hint": "选择移动落点"
+       },
+       {
+        "type": "direction",
+        "origin": "predicted",
+        "hint": "选择射击方向"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pact",
+   "name": "魔契弩手",
+   "player": true,
+   "hp": 60,
+   "attack": 6,
+   "attack_range": 525,
+   "move": 260,
+   "speed": 245,
+   "kit": "pact_kit",
+   "visual": "res://scenes/characters/variants/hero_mage_visual_3d.tscn",
+   "tint": "#c77dff",
+   "portrait": "res://art/ui/portraits/hero_mage.png",
+   "summary": "命中攒魔能，满格时一次齐射倾泻，随后停供一轮。",
+   "kit_params": {
+    "charge_start": 2,
+    "charge_max": 3
+   },
+   "passives": [
+    {
+     "name": "魔能",
+     "text": "初始 2 格，上限 3。非停供轮首次非齐射专属攻击命中补 1 格。"
+    },
+    {
+     "name": "停供",
+     "text": "齐射后的下一轮不能补格，也不能齐射，其他牌仍可用。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "pact_burst",
+     "name": "魔能爆",
+     "timing": "normal",
+     "target": "direction",
+     "description": "直线 9 米，10 点伤害。魔能满格时再 +2。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 900,
+     "move": 0,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "magic",
+     "params": {
+      "shape": "line",
+      "full_bonus": 2
+     }
+    },
+    {
+     "id": "pact_bolt",
+     "name": "魔契飞矢",
+     "timing": "instant",
+     "target": "direction",
+     "description": "直线 5 米，4 点伤害。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 500,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "magic",
+     "params": {
+      "shape": "line"
+     }
+    },
+    {
+     "id": "pact_volley",
+     "name": "魔能齐射",
+     "timing": "normal",
+     "target": "direction",
+     "description": "耗尽全部魔能（至少 1 格）。三条 8 米平行线，间隔 0.7 米：中央 10 + 每格 4，两翼各 4，同一敌人只吃最高一线。下一轮停供。",
+     "archetype": "area",
+     "cooldown": 0,
+     "range": 800,
+     "move": 0,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "magic",
+     "params": {
+      "damage_per_charge": 4,
+      "wing_damage": 4,
+      "spacing": 70,
+      "farcast_range": 200,
+      "farcast_damage": 4
+     }
+    },
+    {
+     "id": "pact_farcast",
+     "name": "远距魔咒",
+     "timing": "instant",
+     "target": "none",
+     "description": "本拍下一次齐射取消两翼，中央射程 +2 米、伤害 +4。",
+     "archetype": "support",
+     "cooldown": 0,
+     "range": 0,
+     "move": 0,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "farcast": true
+     }
+    },
+    {
+     "id": "pact_shield",
+     "name": "反应护盾",
+     "timing": "instant",
+     "target": "direction",
+     "description": "指定 90° 朝向。本拍首个来自该方向的直射伤害 -6。",
+     "archetype": "defense",
+     "cooldown": 1,
+     "range": 160,
+     "move": 0,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "angle": 90,
+      "reduction": 6
+     }
+    },
+    {
+     "id": "pact_split",
+     "name": "分裂射击",
+     "timing": "normal",
+     "target": "direction",
+     "description": "向两个方向各射出 7 米直线，各 4 点伤害，可命中同一敌人两次。只补 1 格魔能。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 700,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "magic",
+     "params": {
+      "aim": [
+       {
+        "type": "direction",
+        "hint": "选择第一发方向"
+       },
+       {
+        "type": "direction",
+        "origin": "caster",
+        "hint": "选择第二发方向"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "stalker",
+   "name": "幽域追猎者",
+   "player": true,
+   "hp": 58,
+   "attack": 6,
+   "attack_range": 450,
+   "move": 260,
+   "speed": 255,
+   "kit": "stalker_kit",
+   "visual": "res://scenes/characters/variants/hero_bard_visual_3d.tscn",
+   "tint": "#9d7bff",
+   "portrait": "res://art/ui/portraits/hero_bard.png",
+   "summary": "侧移留下退标，从侧面打出伏击，或沿退标回射。",
+   "kit_params": {},
+   "passives": [
+    {
+     "name": "退标",
+     "text": "迷踪步在起点留下退标，存至下轮末。伏击突袭、暗影归途、回影箭都会消耗它。"
+    },
+    {
+     "name": "切向",
+     "text": "迷踪步的移动方向只在本拍有效：射击方向与它夹角 60°–120° 且命中距离不超过 4 米时，伏击突袭造成 22 点。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "stalker_step",
+     "name": "迷踪步",
+     "timing": "instant",
+     "target": "position",
+     "description": "移动 1–3 米，在起点留下退标（至下轮末），并记录本拍切向。",
+     "archetype": "move",
+     "cooldown": 1,
+     "range": 0,
+     "move": 300,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "min_move": 100,
+      "moves_caster": true
+     }
+    },
+    {
+     "id": "stalker_ambush",
+     "name": "伏击突袭",
+     "timing": "normal",
+     "target": "direction",
+     "description": "消耗退标。直线 6 米，10 点伤害；切向夹角 60°–120° 且命中距离 ≤4 米时改为 22 点。没有退标则落空。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 600,
+     "move": 0,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "arrow",
+     "params": {
+      "ambush_damage": 22,
+      "ambush_distance": 400,
+      "angle_min": 60,
+      "angle_max": 120
+     }
+    },
+    {
+     "id": "stalker_return",
+     "name": "暗影归途",
+     "timing": "instant",
+     "target": "none",
+     "description": "消耗 4 米内的退标，瞬间返回退标位置。",
+     "archetype": "blink",
+     "cooldown": 0,
+     "range": 400,
+     "move": 0,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "blink",
+     "params": {}
+    },
+    {
+     "id": "stalker_evade",
+     "name": "狡诈动作·撤离",
+     "timing": "instant",
+     "target": "position",
+     "description": "移动至多 2 米。不留退标，也没有切向收益。",
+     "archetype": "move",
+     "cooldown": 1,
+     "range": 0,
+     "move": 200,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "moves_caster": true,
+      "handler": "move"
+     }
+    },
+    {
+     "id": "stalker_snipe",
+     "name": "暗袭箭",
+     "timing": "instant",
+     "target": "direction",
+     "description": "直线 6 米，4 点伤害。不消耗退标。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 600,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "arrow",
+     "params": {
+      "shape": "line",
+      "handler": "shot"
+     }
+    },
+    {
+     "id": "stalker_echo",
+     "name": "回影箭",
+     "timing": "normal",
+     "target": "none",
+     "description": "消耗 5 米内的退标，从退标向自己射出宽 1 米的贯穿箭，沿途敌人各受 10 点伤害。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 500,
+     "move": 0,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 100,
+     "vfx": "arrow",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "knell",
+   "name": "丧钟审判官",
+   "player": true,
+   "hp": 60,
+   "attack": 6,
+   "attack_range": 550,
+   "move": 260,
+   "speed": 245,
+   "kit": "knell_kit",
+   "visual": "res://scenes/characters/variants/hero_mage_visual_3d.tscn",
+   "tint": "#ffd166",
+   "portrait": "res://art/ui/portraits/hero_mage.png",
+   "summary": "留在阵地布下钟带，等敌人在带内起手，再让丧钟落在它的起点。",
+   "kit_params": {},
+   "passives": [
+    {
+     "name": "钟带",
+     "text": "守卫刻文布下 5 × 2 米的钟带，存至下轮末，再次布置会替换旧带。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "knell_rune",
+     "name": "守卫刻文",
+     "timing": "instant",
+     "target": "position",
+     "description": "在 8 米内布下 5 × 2 米的钟带并指定长轴方向，存至下轮末。",
+     "archetype": "control",
+     "cooldown": 0,
+     "range": 800,
+     "move": 0,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "band_length": 500,
+      "band_width": 200,
+      "offensive": false,
+      "aim": [
+       {
+        "type": "position",
+        "range": 800,
+        "hint": "选择钟带中心"
+       },
+       {
+        "type": "direction",
+        "origin": "point",
+        "hint": "选择长轴方向"
+       }
+      ]
+     }
+    },
+    {
+     "id": "knell_toll",
+     "name": "丧钟",
+     "timing": "normal",
+     "target": "none",
+     "description": "本拍内，钟带内首个起手攻击或控制的敌人：0.2 拍后在其起点落下半径 1 米的圆，18 点伤害。只响应一次。",
+     "archetype": "area",
+     "cooldown": 1,
+     "range": 0,
+     "move": 0,
+     "damage": 18,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "magic",
+     "params": {
+      "radius": 100,
+      "delay": 0.2,
+      "offensive": false
+     }
+    },
+    {
+     "id": "knell_shift",
+     "name": "圣域迁移",
+     "timing": "instant",
+     "target": "direction",
+     "description": "把 9 米内的钟带沿法线朝所选一侧平移 1.5 米。",
+     "archetype": "skill",
+     "cooldown": 0,
+     "range": 900,
+     "move": 150,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {}
+    },
+    {
+     "id": "knell_shatter",
+     "name": "粉碎音波",
+     "timing": "normal",
+     "target": "none",
+     "description": "撤除 9 米内的钟带，0.15 拍后带内所有敌人各受 10 点伤害。",
+     "archetype": "area",
+     "cooldown": 0,
+     "range": 900,
+     "move": 0,
+     "damage": 10,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "magic",
+     "params": {
+      "delay": 0.15
+     }
+    },
+    {
+     "id": "knell_silence",
+     "name": "沉默术",
+     "timing": "instant",
+     "target": "none",
+     "description": "本轮免疫一次来自钟带内敌人的“跳过行动”控制。",
+     "archetype": "defense",
+     "cooldown": 1,
+     "range": 0,
+     "move": 0,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {}
+    },
+    {
+     "id": "knell_whisper",
+     "name": "亡者低语",
+     "timing": "instant",
+     "target": "direction",
+     "description": "直线 7 米，4 点伤害；目标在钟带内时再 +2。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 700,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 0,
+     "width": 60,
+     "vfx": "magic",
+     "params": {
+      "shape": "line",
+      "band_bonus": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "wolf",
+   "name": "野狼",
+   "player": false,
+   "hp": 18,
+   "attack": 3,
+   "attack_range": 130,
+   "move": 280,
+   "speed": 270,
+   "kit": "wolf_kit",
+   "brain": "wolf_brain",
+   "visual": "res://scenes/characters/placeholders/wolf_visual_3d.tscn",
+   "tint": "#b9b2a3",
+   "portrait": "res://art/ui/icons/unit_melee.svg",
+   "summary": "成群扑咬的林狼。",
+   "kit_params": {
+    "bleed_damage": 1,
+    "bleed_ticks": 2
+   },
+   "passives": [
+    {
+     "name": "撕咬",
+     "text": "普攻附带流血：接下来 2 个拍末各 1 点伤害。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "wolf_pounce",
+     "name": "飞扑",
+     "timing": "normal",
+     "target": "direction",
+     "description": "沿直线扑出 3 米，撞到首个敌人停下，造成 4 点伤害并使其本拍减速 20%。",
+     "archetype": "attack",
+     "cooldown": 2,
+     "range": 300,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 600,
+     "width": 65,
+     "vfx": "arrow",
+     "params": {
+      "slow": 20
+     }
+    },
+    {
+     "id": "wolf_sprint",
+     "name": "疾奔",
+     "timing": "instant",
+     "target": "position",
+     "description": "快速移动至多 2 米。",
+     "archetype": "move",
+     "cooldown": 2,
+     "range": 0,
+     "move": 200,
+     "damage": 0,
+     "shield": 0,
+     "speed": 500,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "moves_caster": true,
+      "handler": "move"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wolf_king",
+   "name": "狼王",
+   "player": false,
+   "hp": 36,
+   "attack": 5,
+   "attack_range": 175,
+   "move": 270,
+   "speed": 260,
+   "kit": "wolf_king_kit",
+   "brain": "wolf_king_brain",
+   "visual": "res://scenes/characters/placeholders/wolf_king_visual_3d.tscn",
+   "tint": "#d9d2c0",
+   "portrait": "res://art/ui/icons/unit_melee.svg",
+   "summary": "号令狼群的头狼。",
+   "kit_params": {
+    "aura_radius": 400,
+    "aura_heal": 1,
+    "aura_speed_percent": 8,
+    "wolf_definition": "@unit:wolf"
+   },
+   "passives": [
+    {
+     "name": "野性之心",
+     "text": "4 米内的狼群拍末各回复 1 点，行进速度 +8%（不提高移动上限，同类光环取最高）。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "king_summon",
+     "name": "召唤狼群",
+     "timing": "normal",
+     "target": "none",
+     "description": "在身边召唤两只野狼，次轮开始行动。每位狼王同时最多维持两只。",
+     "archetype": "support",
+     "cooldown": 4,
+     "range": 180,
+     "move": 0,
+     "damage": 0,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "count": 2,
+      "max_wolves": 2,
+      "offensive": false
+     }
+    },
+    {
+     "id": "king_rend",
+     "name": "撕裂",
+     "timing": "normal",
+     "target": "direction",
+     "description": "2.2 米、90° 扇形内的敌人各受 7 点伤害，流血 1 × 2，本拍减速 20%。",
+     "archetype": "area",
+     "cooldown": 1,
+     "range": 220,
+     "move": 0,
+     "damage": 7,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "shape": "cone",
+      "angle": 90,
+      "windup": 0.3,
+      "bleed_damage": 1,
+      "bleed_ticks": 2,
+      "slow": 20
+     }
+    },
+    {
+     "id": "king_hunt",
+     "name": "狩猎疾奔",
+     "timing": "instant",
+     "target": "position",
+     "description": "按预定方向突进或撤离至多 2.4 米。",
+     "archetype": "move",
+     "cooldown": 2,
+     "range": 0,
+     "move": 240,
+     "damage": 0,
+     "shield": 0,
+     "speed": 550,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "moves_caster": true,
+      "handler": "move"
+     }
+    }
+   ]
+  },
+  {
+   "id": "raider",
+   "name": "强盗劫掠者",
+   "player": false,
+   "hp": 42,
+   "attack": 5,
+   "attack_range": 175,
+   "move": 250,
+   "speed": 245,
+   "kit": "raider_kit",
+   "brain": "raider_brain",
+   "visual": "res://scenes/characters/variants/enemy_melee_visual_3d.tscn",
+   "tint": "#ffffff",
+   "portrait": "res://art/ui/portraits/enemy_melee.png",
+   "summary": "按固定节奏出招的近战强盗。",
+   "kit_params": {
+    "bleed_damage": 1,
+    "bleed_ticks": 2
+   },
+   "passives": [
+    {
+     "name": "残忍",
+     "text": "劫掠三式命中最佳区时附带流血 1 × 2。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "raider_forms",
+     "name": "劫掠三式",
+     "timing": "normal",
+     "target": "direction",
+     "description": "依次轮换：横扫（2.4 米 110°，6 点）→ 竖劈（2.9 × 1 米，8 点）→ 飞斧（6.5 米，9 点）。命中各自最佳区附带流血。",
+     "archetype": "attack",
+     "cooldown": 0,
+     "range": 240,
+     "move": 0,
+     "damage": 6,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "forms": [
+       {
+        "kind": "sweep",
+        "name": "横扫",
+        "damage": 6,
+        "range": 240,
+        "angle": 110,
+        "sweet_depth": 60,
+        "windup": 0.3,
+        "hint": "外侧 0.6 米为最佳区。"
+       },
+       {
+        "kind": "chop",
+        "name": "竖劈",
+        "damage": 8,
+        "range": 290,
+        "width": 100,
+        "sweet_width": 40,
+        "windup": 0.3,
+        "hint": "中心 0.4 米宽为最佳区。"
+       },
+       {
+        "kind": "axe",
+        "name": "飞斧",
+        "damage": 9,
+        "range": 650,
+        "speed": 720,
+        "width": 35,
+        "sweet_min_flight": 400,
+        "hint": "飞行至少 4 米为最佳区。"
+       }
+      ]
+     }
+    },
+    {
+     "id": "raider_rope",
+     "name": "捕猎绳索",
+     "timing": "normal",
+     "target": "direction",
+     "description": "直线 5.5 米，3 点伤害。命中点形成半径 1.5 米的绳圈：圈内减速 20%，首次出圈即解脱，次轮结束仍在圈内则被拉回圈心。",
+     "archetype": "control",
+     "cooldown": 3,
+     "range": 550,
+     "move": 0,
+     "damage": 3,
+     "shield": 0,
+     "speed": 650,
+     "width": 36,
+     "vfx": "arrow",
+     "params": {
+      "ring_radius": 150,
+      "slow": 20
+     }
+    },
+    {
+     "id": "raider_charge",
+     "name": "冲锋",
+     "timing": "instant",
+     "target": "position",
+     "description": "冲锋至多 2.2 米。",
+     "archetype": "move",
+     "cooldown": 2,
+     "range": 0,
+     "move": 220,
+     "damage": 0,
+     "shield": 0,
+     "speed": 500,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "moves_caster": true,
+      "handler": "move"
+     }
+    }
+   ]
+  },
+  {
+   "id": "archer",
+   "name": "强盗弓箭手",
+   "player": false,
+   "hp": 30,
+   "attack": 4,
+   "attack_range": 525,
+   "move": 250,
+   "speed": 245,
+   "kit": "archer_kit",
+   "brain": "archer_brain",
+   "visual": "res://scenes/characters/variants/enemy_ranged_visual_3d.tscn",
+   "tint": "#ffffff",
+   "portrait": "res://art/ui/portraits/enemy_ranged.png",
+   "summary": "保持距离的毒箭手。",
+   "kit_params": {
+    "poison_damage": 1,
+    "poison_ticks": 2
+   },
+   "passives": [
+    {
+     "name": "淬毒箭矢",
+     "text": "普攻附带中毒：接下来 2 个拍末各 1 点伤害。暗箭不附毒。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "archer_dark",
+     "name": "暗箭",
+     "timing": "normal",
+     "target": "direction",
+     "description": "首轮蓄势并公开 90° 扇区；次轮在扇区内放出 9.5 米的暗箭，16 点伤害。蓄势后移动、被打断或不放箭都会弃射。",
+     "archetype": "projectile",
+     "cooldown": 2,
+     "range": 950,
+     "move": 0,
+     "damage": 16,
+     "shield": 0,
+     "speed": 1050,
+     "width": 32,
+     "vfx": "arrow",
+     "params": {
+      "sector_angle": 90
+     }
+    },
+    {
+     "id": "archer_trap",
+     "name": "捕兽夹",
+     "timing": "instant",
+     "target": "position",
+     "description": "在 4 米内布置捕兽夹，次轮起生效，存在 3 轮。踩中者受 3 点伤害并在本拍减速 30%。",
+     "archetype": "control",
+     "cooldown": 2,
+     "range": 400,
+     "move": 0,
+     "damage": 3,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "trigger_radius": 60,
+      "lifetime_rounds": 3,
+      "slow": 30,
+      "offensive": false
+     }
+    },
+    {
+     "id": "archer_escape",
+     "name": "逃脱",
+     "timing": "instant",
+     "target": "position",
+     "description": "后跳至多 1.9 米。蓄势后移动会取消暗箭。",
+     "archetype": "move",
+     "cooldown": 3,
+     "range": 0,
+     "move": 190,
+     "damage": 0,
+     "shield": 0,
+     "speed": 480,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "moves_caster": true,
+      "handler": "move"
+     }
+    }
+   ]
+  },
+  {
+   "id": "treant",
+   "name": "树妖",
+   "player": false,
+   "hp": 32,
+   "attack": 4,
+   "attack_range": 475,
+   "move": 250,
+   "speed": 245,
+   "kit": "treant_kit",
+   "brain": "treant_brain",
+   "visual": "res://scenes/characters/placeholders/treant_visual_3d.tscn",
+   "tint": "#7fae5a",
+   "portrait": "res://art/ui/icons/unit_controller.svg",
+   "summary": "扎根远投的树妖，贴身时长矛无力。",
+   "kit_params": {
+    "affinity_radius": 350,
+    "affinity_heal": 1
+   },
+   "passives": [
+    {
+     "name": "自然亲和",
+     "text": "3.5 米内至少有一枚未激活的自有树苗时，拍末回复 1 点（不叠加）。"
+    }
+   ],
+   "cards": [
+    {
+     "id": "treant_spear",
+     "name": "穿刺之矛",
+     "timing": "normal",
+     "target": "direction",
+     "description": "直线 9 米。伤害随飞行距离提高：2 米内 4 点，5 米 9 点，8 米起 13 点。",
+     "archetype": "projectile",
+     "cooldown": 0,
+     "range": 900,
+     "move": 0,
+     "damage": 4,
+     "shield": 0,
+     "speed": 760,
+     "width": 28,
+     "vfx": "arrow",
+     "params": {
+      "near_distance": 200,
+      "scale_span": 600,
+      "far_bonus": 9
+     }
+    },
+    {
+     "id": "treant_sapling",
+     "name": "投掷树苗",
+     "timing": "instant",
+     "target": "position",
+     "description": "在 5 米内种下树苗，次轮起警戒，存在 3 轮。敌人进入 1.6 米会被追击（最多 1 拍或 2.2 米），随后在 0.9 米内爆炸造成 5 点伤害。",
+     "archetype": "control",
+     "cooldown": 1,
+     "range": 500,
+     "move": 0,
+     "damage": 5,
+     "shield": 0,
+     "speed": 0,
+     "width": 0,
+     "vfx": "arrow",
+     "params": {
+      "alert_radius": 160,
+      "chase_distance": 220,
+      "chase_beats": 1.0,
+      "blast_radius": 90,
+      "lifetime_rounds": 3,
+      "offensive": false
+     }
+    },
+    {
+     "id": "treant_root",
+     "name": "纠缠根须",
+     "timing": "normal",
+     "target": "direction",
+     "description": "直线 5.2 米，3 点伤害。命中者本拍剩余移动被停止。",
+     "archetype": "control",
+     "cooldown": 3,
+     "range": 520,
+     "move": 0,
+     "damage": 3,
+     "shield": 0,
+     "speed": 520,
+     "width": 65,
+     "vfx": "arrow",
+     "params": {}
+    }
+   ]
+  }
+ ],
+ "encounters": [
+  {
+   "id": "solo_wolf",
+   "name": "野狼 ×1",
+   "summary": "单体对练：扑咬与流血。",
+   "enemies": [
+    "wolf"
+   ]
+  },
+  {
+   "id": "solo_wolf_king",
+   "name": "狼王 ×1",
+   "summary": "单体对练：召唤、光环与撕裂。",
+   "enemies": [
+    "wolf_king"
+   ]
+  },
+  {
+   "id": "solo_raider",
+   "name": "强盗劫掠者 ×1",
+   "summary": "单体对练：三式轮换与绳圈。",
+   "enemies": [
+    "raider"
+   ]
+  },
+  {
+   "id": "solo_archer",
+   "name": "强盗弓箭手 ×1",
+   "summary": "单体对练：暗箭蓄势与捕兽夹。",
+   "enemies": [
+    "archer"
+   ]
+  },
+  {
+   "id": "solo_treant",
+   "name": "树妖 ×1",
+   "summary": "单体对练：投矛距离与树苗。",
+   "enemies": [
+    "treant"
+   ]
+  },
+  {
+   "id": "wolf_pack",
+   "name": "狼群",
+   "summary": "狼王带两只野狼。",
+   "enemies": [
+    "wolf_king",
+    "wolf",
+    "wolf"
+   ]
+  },
+  {
+   "id": "bandit_duo",
+   "name": "双强盗",
+   "summary": "劫掠者牵制，弓箭手蓄暗箭。",
+   "enemies": [
+    "raider",
+    "archer"
+   ]
+  },
+  {
+   "id": "treant_hunt",
+   "name": "树妖与追击者",
+   "summary": "树妖远投，两只野狼追击。",
+   "enemies": [
+    "treant",
+    "wolf",
+    "wolf"
+   ]
+  },
+  {
+   "id": "forest_mixed",
+   "name": "森林混编",
+   "summary": "劫掠者、弓箭手与树妖混编。",
+   "enemies": [
+    "raider",
+    "archer",
+    "treant"
+   ]
+  }
+ ]
+}

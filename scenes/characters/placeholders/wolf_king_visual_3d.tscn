@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visuals/placeholder_creature_visual_3d.gd" id="1"]
+
+[node name="VisualRoot" type="Node3D"]
+script = ExtResource("1")
+creature = 0
+body_color = Color(0.86, 0.84, 0.78, 1)
+accent_color = Color(0.42, 0.36, 0.3, 1)
+size = 1.45

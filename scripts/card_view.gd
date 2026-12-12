@@ -39,6 +39,7 @@ var pose_initialized: bool = false
 var selection_tween: Tween
 var _frame_style: StyleBoxFlat
 var _header_style: StyleBoxFlat
+var _note_label: Label
 
 
 func _ready() -> void:
@@ -119,6 +120,21 @@ func refresh_card() -> void:
 	_header_style.border_color = style.accent.lightened(0.1)
 	for entry in build_stat_entries():
 		stats_row.add_child(_make_chip(str(entry["text"]), entry["color"] as Color))
+
+
+## Small badge over the art: cooldown ("休 1") or a class note ("竖劈").
+func set_note(note: String, blocked: bool = false) -> void:
+	if _note_label == null:
+		if note.is_empty():
+			return
+		_note_label = _make_chip("", UIPalette.GOLD_BRIGHT)
+		_note_label.add_theme_font_size_override(&"font_size", 15)
+		add_child(_note_label)
+		_note_label.position = Vector2(8.0, 44.0)
+	_note_label.text = note
+	_note_label.visible = not note.is_empty()
+	_note_label.add_theme_color_override(&"font_color", UIPalette.DANGER if blocked else UIPalette.GOLD_BRIGHT)
+	icon_rect.modulate = Color(0.45, 0.45, 0.5) if blocked else Color.WHITE
 
 
 func _on_pressed() -> void:

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_attack.svg" id="1_0jghj"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_fovhl"]
+
+[resource]
+script = ExtResource("2_fovhl")
+card_id = "wolf_pounce"
+display_name = "飞扑"
+description = "沿直线扑出 3 米，撞到首个敌人停下，造成 4 点伤害并使其本拍减速 20%。"
+icon = ExtResource("1_0jghj")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 4
+range_distance = 300.0
+projectile_speed = 600.0
+projectile_width = 65.0
+cooldown_rounds = 2
+ability_params = {
+"archetype": "attack",
+"slow": 20.0
+}
+cast_vfx = &"slash_basic"
+projectile_vfx = &"arrow"
+impact_vfx = &"hit_heavy"

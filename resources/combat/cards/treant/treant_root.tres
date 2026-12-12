@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="1_6ujkt"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_saw1t"]
+
+[resource]
+script = ExtResource("2_saw1t")
+card_id = "treant_root"
+display_name = "纠缠根须"
+description = "直线 5.2 米，3 点伤害。命中者本拍剩余移动被停止。"
+icon = ExtResource("1_6ujkt")
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 3
+range_distance = 520.0
+projectile_speed = 520.0
+projectile_width = 65.0
+cooldown_rounds = 3
+ability_params = {
+"archetype": "control"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

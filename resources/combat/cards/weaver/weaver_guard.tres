@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_shield.svg" id="1_ccyey"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_i0785"]
+
+[resource]
+script = ExtResource("2_i0785")
+card_id = "weaver_guard"
+display_name = "防护之网"
+description = "消耗 1 线头，为 5 米内的自己或友军（离光标最近）抵消接下来 5 点伤害，至下轮末。"
+icon = ExtResource("1_ccyey")
+category = 3
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+shield = 5
+range_distance = 500.0
+ability_params = {
+"archetype": "defense",
+"thread_cost": 1.0
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

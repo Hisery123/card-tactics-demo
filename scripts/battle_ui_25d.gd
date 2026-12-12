@@ -9,6 +9,10 @@ const ENEMY_ENTRY_SCENE: PackedScene = preload("res://scenes/ui/battle/enemy_int
 const HINT_IDLE := "点击卡牌进行规划　·　右键行动槽撤回"
 const HINT_TARGETING := "右键确认目标　·　Esc 取消"
 const HINT_RESOLVING := "行动结算中……"
+const MESSAGE_COLORS := {
+	&"miss": Color(0.75, 0.78, 0.82), &"gain": Color(1.0, 0.86, 0.4),
+	&"shield": Color(0.62, 0.78, 1.0), &"info": Color(0.9, 0.9, 0.9),
+}
 
 const MOVE_CARD: CardData = preload("res://cards/basic_move.tres")
 const ATTACK_CARD: CardData = preload("res://cards/basic_attack.tres")
@@ -45,6 +49,9 @@ const COCOON_CARD: CardData = preload("res://cards/cocoon.tres")
 @onready var targeting_controller: TargetingController3D = get_node(targeting_controller_path)
 @onready var battle_manager: BattleManager25D = get_node(battle_manager_path)
 @onready var ghost_manager: PredictionGhostManager3D = get_node(ghost_manager_path)
+## Optional class / enemy rules and their aiming preview. Absent in legacy battles.
+@onready var ability_system: AbilitySystem = get_node_or_null("../AbilitySystem") as AbilitySystem
+@onready var ability_preview: AbilityPreview3D = get_node_or_null("../AbilityPreview3D") as AbilityPreview3D
 
 var players: Array[Player25D] = []
 var planning_controllers: Array[PlanningController3D] = []
@@ -57,6 +64,12 @@ var round_number: int = 1
 var _was_resolving: bool = false
 var _result_shown: bool = false
 var _status_tween: Tween
+# Multi-stage aiming of the ability card being planned.
+var _aim_card: CardData
+var _aim_stages: Array[Dictionary] = []
+var _aim_results: Array[Dictionary] = []
+var _aim_origin: Vector3 = Vector3.ZERO
+var _aim_last_state: Dictionary = {}
 
 
 func _ready() -> void:
@@ -76,6 +89,13 @@ func _ready() -> void:
 			controller.command_removed.connect(_on_command_removed.bind(controller))
 			controller.planning_cleared.connect(_on_planning_cleared.bind(controller))
 			controller.plan_validity_changed.connect(_on_plan_validity_changed)
+			controller.ability_system = ability_system
+			if planning_controllers.size() <= players.size():
+				controller.planning_caster = players[planning_controllers.size() - 1]
+	if ability_system != null:
+		ability_system.state_changed.connect(_refresh_card_notes)
+		ability_system.unit_message.connect(_on_unit_message)
+		battle_manager.roster_changed.connect(_on_roster_changed)
 	_build_enemy_panel()
 	feedback_layer.bind_combatants(battle_manager.player_combatants)
 	feedback_layer.bind_combatants(battle_manager.enemy_combatants)
@@ -107,7 +127,11 @@ func _select_hero(index: int) -> void:
 	player_3d = players[index]
 	planning_controller = planning_controllers[index]
 	var cards := hero_1_cards if index == 0 else hero_2_cards
+	if ability_system != null and player_3d.definition != null:
+		cards = ability_system.get_hand(player_3d)
+	_cancel_ability_aim()
 	hand_manager.set_starting_cards(cards)
+	_refresh_card_notes()
 	_rebuild_action_slot()
 	ghost_manager.bind_sources(player_3d, planning_controller)
 	var world_interaction := get_node_or_null(world_unit_interaction_path) as WorldUnitInteraction3D
@@ -166,6 +190,9 @@ func _on_card_selected(_card_data: CardData) -> void:
 		return
 	var command_index := planning_controller.get_beat_plan(0).get_command_count()
 	var origin := planning_controller.get_predicted_origin_before_command(0, command_index, player_3d)
+	if card_data.effect_type == CardData.EffectType.ABILITY:
+		_begin_ability_aim(card_data, origin)
+		return
 	targeting_controller.begin_targeting(card_data, player_3d, origin)
 	_set_status("%s　瞄准：%s" % [player_3d.combatant_label, card_data.display_name])
 	hint_label.text = HINT_TARGETING
@@ -176,6 +203,10 @@ func _try_confirm_targeting(screen_position: Vector2) -> void:
 	if card_data == null or not targeting_controller.is_targeting() or not planning_controller.can_plan_card(card_data):
 		return
 	targeting_controller.refresh_targeting(screen_position)
+	if _aim_card != null:
+		_confirm_ability_stage()
+		get_viewport().set_input_as_handled()
+		return
 	var command := planning_controller.confirm_targeting(card_data, player_3d, targeting_controller)
 	if command != null:
 		get_viewport().set_input_as_handled()
@@ -183,9 +214,14 @@ func _try_confirm_targeting(screen_position: Vector2) -> void:
 
 func _on_aim_state_changed(state: Dictionary) -> void:
 	hand_manager.update_selected_aim_preview(state)
+	if bool(state.get("active", false)):
+		_aim_last_state = state
 
 
 func _on_targeting_cancelled() -> void:
+	if _aim_card != null and _aim_switching:
+		return
+	_cancel_ability_aim()
 	hand_manager.clear_selection()
 	if not battle_manager.get_is_resolving():
 		hint_label.text = HINT_IDLE
@@ -196,8 +232,10 @@ func _on_command_planned(beat_index: int, command: CardCommand, source: Planning
 	if source == planning_controller:
 		AudioManager.play_sfx(&"card_place")
 		action_slots_manager.commit_command(beat_index, command)
+		_cancel_ability_aim()
 		hand_manager.clear_selection()
 		targeting_controller.cancel_targeting()
+	_refresh_planned_preview()
 	_refresh_world_plan_highlights()
 	_update_start_button()
 
@@ -211,6 +249,7 @@ func _on_command_removed(beat_index: int, _command: CardCommand, source: Plannin
 	if source == planning_controller:
 		AudioManager.play_sfx(&"card_cancel")
 		action_slots_manager.apply_card_pop(beat_index, true)
+	_refresh_planned_preview()
 	_refresh_world_plan_highlights()
 	_update_start_button()
 
@@ -218,6 +257,7 @@ func _on_command_removed(beat_index: int, _command: CardCommand, source: Plannin
 func _on_planning_cleared(source: PlanningController3D) -> void:
 	if source == planning_controller:
 		action_slots_manager.clear_all(false)
+	_refresh_planned_preview()
 	_refresh_world_plan_highlights()
 	_update_start_button()
 
@@ -247,6 +287,135 @@ func _on_round_rejected(reason: String) -> void:
 	AudioManager.play_sfx(&"ui_deny")
 	_set_status(reason, true)
 	_update_start_button()
+
+
+# ---------- 能力牌：分段瞄准、提示与状态 ----------
+
+var _aim_switching: bool = false
+
+
+func _begin_ability_aim(card_data: CardData, origin: Vector3) -> void:
+	_aim_card = card_data
+	_aim_stages = AbilityCommands.stages_of(card_data)
+	_aim_results = []
+	_aim_origin = origin
+	_aim_last_state = {}
+	if _aim_stages.is_empty():
+		# 无需瞄准的牌直接进入行动槽。
+		_finish_ability_aim()
+		return
+	_begin_ability_stage()
+
+
+func _begin_ability_stage() -> void:
+	var stage := _aim_stages[_aim_results.size()]
+	var stage_card := _aim_card.duplicate() as CardData
+	var stage_origin := _aim_origin
+	if _aim_results.size() > 0:
+		var previous := _aim_results[_aim_results.size() - 1]
+		match str(stage.get("origin", "caster")):
+			"point":
+				stage_origin = previous.get("point", _aim_origin)
+			"predicted":
+				var kit := ability_system.get_kit(player_3d)
+				var predicted: Variant = kit.predict_end(_aim_card, _aim_origin, AbilityCommands.to_aim(_aim_results))
+				if predicted != null:
+					stage_origin = predicted
+	if str(stage.get("type", "direction")) == "position":
+		stage_card.targeting_type = CardData.TargetingType.POSITION
+		stage_card.cast_target_policy = CardData.CastTargetPolicy.POSITION_CLAMPED
+		stage_card.move_distance = 0.0
+		stage_card.range_distance = float(stage.get("range", _aim_card.range_distance))
+	else:
+		stage_card.targeting_type = CardData.TargetingType.DIRECTION
+	if ability_preview != null:
+		ability_preview.begin(_aim_card, player_3d, _aim_origin, _aim_results, stage, {"planned_ids": _planned_card_ids()})
+	_aim_switching = true
+	targeting_controller.begin_targeting(stage_card, player_3d, stage_origin)
+	_aim_switching = false
+	var hint := str(stage.get("hint", "瞄准"))
+	_set_status("%s　%s：%s" % [player_3d.combatant_label, _aim_card.display_name, hint])
+	hint_label.text = HINT_TARGETING if _aim_stages.size() == 1 else "%s　（第 %d / %d 步）" % [HINT_TARGETING, _aim_results.size() + 1, _aim_stages.size()]
+
+
+func _confirm_ability_stage() -> void:
+	var state := targeting_controller.get_aim_state()
+	if not bool(state.get("active", false)):
+		return
+	_aim_last_state = state
+	var stage := _aim_stages[_aim_results.size()]
+	var result := AbilityPreview3D.stage_result(stage, state)
+	if (result.get("direction", Vector3.ZERO) as Vector3).length() <= 0.001 and result["type"] != "position":
+		return
+	_aim_results.append(result)
+	if _aim_results.size() < _aim_stages.size():
+		_begin_ability_stage()
+	else:
+		_finish_ability_aim()
+
+
+func _finish_ability_aim() -> void:
+	var card_data := _aim_card
+	var command := AbilityCommands.build(ability_system, card_data, player_3d, _aim_origin, _aim_results)
+	var preview_aim := AbilityCommands.to_aim(_aim_results)
+	preview_aim["planned_ids"] = _planned_card_ids()
+	command.extra_data["preview_aim"] = preview_aim
+	command.set_frozen_aim(_aim_last_state if not _aim_last_state.is_empty() else {"active": false})
+	_aim_card = null
+	if not planning_controller.add_prepared_command(command):
+		hand_manager.clear_selection()
+		targeting_controller.cancel_targeting()
+		_set_status(planning_controller.get_planning_rejection_reason(card_data), true)
+
+
+func _cancel_ability_aim() -> void:
+	_aim_card = null
+	_aim_results = []
+	if ability_preview != null:
+		ability_preview.clear_aim()
+
+
+func _planned_card_ids() -> Array:
+	var ids := []
+	if planning_controller != null:
+		for command in planning_controller.get_beat_commands(0):
+			ids.append(command.card_data.card_id)
+	return ids
+
+
+func _refresh_planned_preview() -> void:
+	if ability_preview != null and planning_controller != null:
+		ability_preview.show_planned(player_3d, planning_controller.get_beat_commands(0))
+
+
+## Cooldown / resource badges on the selected hero's hand.
+func _refresh_card_notes() -> void:
+	if ability_system == null or not is_instance_valid(player_3d) or planning_controller == null:
+		return
+	for card_data in hand_manager.starting_cards:
+		if card_data == null or card_data.effect_type != CardData.EffectType.ABILITY:
+			continue
+		var blocked := not ability_system.get_plan_rejection(player_3d, card_data, [] as Array[CardCommand]).is_empty()
+		hand_manager.set_card_note(card_data, ability_system.get_card_note(player_3d, card_data), blocked)
+
+
+func _on_unit_message(unit: Node3D, text: String, kind: StringName) -> void:
+	if kind == &"status":
+		return
+	feedback_layer.spawn_floating_text(unit, text, MESSAGE_COLORS.get(kind, Color.WHITE), 22)
+
+
+func _on_roster_changed() -> void:
+	_build_enemy_panel()
+	feedback_layer.bind_combatants(battle_manager.enemy_combatants)
+	var world_interaction := get_node_or_null(world_unit_interaction_path) as WorldUnitInteraction3D
+	for enemy in battle_manager.enemy_combatants:
+		if world_interaction != null:
+			world_interaction.register_combatant(enemy)
+		for listener_name: String in ["VFXManager", "CombatAnimationDirector"]:
+			var listener := get_node_or_null("../" + listener_name)
+			if listener != null and listener.has_method("register_unit"):
+				listener.call("register_unit", enemy)
 
 
 func _update_cards_enabled() -> void:

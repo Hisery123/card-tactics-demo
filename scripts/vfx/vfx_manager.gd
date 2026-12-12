@@ -12,8 +12,14 @@ func _ready() -> void:
 	if resolver != null:
 		resolver.presentation_requested.connect(_on_presentation)
 	for unit in get_parent().get_children():
-		if unit.has_signal("health_changed"):
-			unit.health_changed.connect(_on_health_changed.bind(unit, [int(unit.get("current_health"))]))
+		register_unit(unit)
+
+
+## Also called for units that join mid-battle (summons).
+func register_unit(unit: Node) -> void:
+	if unit.has_signal("health_changed") and not unit.has_meta(&"vfx_registered"):
+		unit.set_meta(&"vfx_registered", true)
+		unit.health_changed.connect(_on_health_changed.bind(unit, [int(unit.get("current_health"))]))
 
 func spawn(id: StringName, world_position: Vector3) -> Node3D:
 	if not enabled or id.is_empty() or get_child_count() >= max_instances:

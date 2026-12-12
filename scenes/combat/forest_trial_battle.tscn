@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/terrain/forest_battlefield_20x20.tscn" id="1_battlefield"]
+[ext_resource type="Script" path="res://scripts/combat/trial/forest_trial_battle.gd" id="2_trial"]
+
+[node name="ForestTrialBattle" instance=ExtResource("1_battlefield")]
+script = ExtResource("2_trial")

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_058mq"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_0jkui"]
+
+[resource]
+script = ExtResource("2_0jkui")
+card_id = "treant_spear"
+display_name = "穿刺之矛"
+description = "直线 9 米。伤害随飞行距离提高：2 米内 4 点，5 米 9 点，8 米起 13 点。"
+icon = ExtResource("1_058mq")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 4
+range_distance = 900.0
+projectile_speed = 760.0
+projectile_width = 28.0
+ability_params = {
+"archetype": "projectile",
+"far_bonus": 9.0,
+"near_distance": 200.0,
+"scale_span": 600.0
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

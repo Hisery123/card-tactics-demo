@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_3je3d"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_c7kxr"]
+
+[resource]
+script = ExtResource("2_c7kxr")
+card_id = "knell_whisper"
+display_name = "亡者低语"
+description = "直线 7 米，4 点伤害；目标在钟带内时再 +2。"
+icon = ExtResource("1_3je3d")
+category = 1
+targeting_type = 3
+effect_type = 7
+action_timing = 1
+cast_target_policy = 1
+damage = 4
+range_distance = 700.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "projectile",
+"band_bonus": 2.0,
+"shape": "line"
+}
+cast_vfx = &"cast_magic"
+impact_vfx = &"hit_magic"

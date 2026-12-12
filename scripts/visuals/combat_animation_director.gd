@@ -26,9 +26,16 @@ func _ready() -> void:
 	combatants.append_array(manager.get("player_combatants"))
 	combatants.append_array(manager.get("enemy_combatants"))
 	for combatant: Node3D in combatants:
-		_last_health[combatant] = int(combatant.call("get_current_hp"))
-		combatant.connect("health_changed", _on_health_changed.bind(combatant))
-		combatant.connect("died", _on_died.bind(combatant))
+		register_unit(combatant)
+
+
+## Also called for units that join mid-battle (summons).
+func register_unit(combatant: Node3D) -> void:
+	if _last_health.has(combatant):
+		return
+	_last_health[combatant] = int(combatant.call("get_current_hp"))
+	combatant.connect("health_changed", _on_health_changed.bind(combatant))
+	combatant.connect("died", _on_died.bind(combatant))
 
 
 static func find_visual(actor: Node) -> CharacterVisual3D:

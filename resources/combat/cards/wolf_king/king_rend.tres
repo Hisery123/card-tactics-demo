@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_volley.svg" id="1_p76kv"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_fq78q"]
+
+[resource]
+script = ExtResource("2_fq78q")
+card_id = "king_rend"
+display_name = "撕裂"
+description = "2.2 米、90° 扇形内的敌人各受 7 点伤害，流血 1 × 2，本拍减速 20%。"
+icon = ExtResource("1_p76kv")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 7
+range_distance = 220.0
+cooldown_rounds = 1
+ability_params = {
+"angle": 90.0,
+"archetype": "area",
+"bleed_damage": 1.0,
+"bleed_ticks": 2.0,
+"shape": "cone",
+"slow": 20.0,
+"windup": 0.3
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

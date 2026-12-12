@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="1_0w8pi"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_wq337"]
+
+[resource]
+script = ExtResource("2_wq337")
+card_id = "weaver_reel"
+display_name = "收网"
+description = "拆除 8 米内自己的一枚钉（离光标最近），钉到自己连线上的首个敌人受 4 点伤害。"
+icon = ExtResource("1_0w8pi")
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+damage = 4
+range_distance = 800.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "control"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

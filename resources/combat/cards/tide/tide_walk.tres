@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="1_q06ee"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_mdswj"]
+
+[resource]
+script = ExtResource("2_mdswj")
+card_id = "tide_walk"
+display_name = "水上行走"
+description = "消耗 1 潮力，移动至多 2 米。抵达后强化本拍下一发专属射击：伤害 +4。"
+icon = ExtResource("1_q06ee")
+category = 0
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+move_distance = 200.0
+ability_params = {
+"archetype": "move",
+"moves_caster": true,
+"tide_cost": 1.0
+}
+projectile_vfx = &"arrow"

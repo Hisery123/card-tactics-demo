@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_skill.svg" id="1_l1xcs"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ym5go"]
+
+[resource]
+script = ExtResource("2_ym5go")
+card_id = "knell_shift"
+display_name = "圣域迁移"
+description = "把 9 米内的钟带沿法线朝所选一侧平移 1.5 米。"
+icon = ExtResource("1_l1xcs")
+targeting_type = 3
+effect_type = 7
+action_timing = 1
+cast_target_policy = 1
+range_distance = 900.0
+move_distance = 150.0
+ability_params = {
+"archetype": "skill"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

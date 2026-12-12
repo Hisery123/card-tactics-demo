@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="1_bfyv4"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_lvbu6"]
+
+[resource]
+script = ExtResource("2_lvbu6")
+card_id = "knell_rune"
+display_name = "守卫刻文"
+description = "在 8 米内布下 5 × 2 米的钟带并指定长轴方向，存至下轮末。"
+icon = ExtResource("1_bfyv4")
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+range_distance = 800.0
+ability_params = {
+"aim": [{
+"hint": "选择钟带中心",
+"range": 800.0,
+"type": "position"
+}, {
+"hint": "选择长轴方向",
+"origin": "point",
+"type": "direction"
+}],
+"archetype": "control",
+"band_length": 500.0,
+"band_width": 200.0,
+"offensive": false
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

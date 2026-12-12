@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_xo4ro"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_kyepj"]
+
+[resource]
+script = ExtResource("2_kyepj")
+card_id = "tide_counter"
+display_name = "逆流箭"
+description = "直线 5 米，4 点伤害。若目标正在逼近你，其剩余移动距离减少 1 米。"
+icon = ExtResource("1_xo4ro")
+category = 1
+targeting_type = 3
+effect_type = 7
+action_timing = 1
+cast_target_policy = 1
+damage = 4
+range_distance = 500.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "projectile",
+"move_cut": 100.0,
+"shape": "line"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

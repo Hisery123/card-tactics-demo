@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_shield.svg" id="1_u6uom"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_42mjb"]
+
+[resource]
+script = ExtResource("2_42mjb")
+card_id = "knell_silence"
+display_name = "沉默术"
+description = "本轮免疫一次来自钟带内敌人的“跳过行动”控制。"
+icon = ExtResource("1_u6uom")
+category = 3
+effect_type = 7
+action_timing = 1
+cooldown_rounds = 1
+ability_params = {
+"archetype": "defense"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

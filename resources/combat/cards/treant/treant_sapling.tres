@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="1_lhy6k"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_wfl0d"]
+
+[resource]
+script = ExtResource("2_wfl0d")
+card_id = "treant_sapling"
+display_name = "投掷树苗"
+description = "在 5 米内种下树苗，次轮起警戒，存在 3 轮。敌人进入 1.6 米会被追击（最多 1 拍或 2.2 米），随后在 0.9 米内爆炸造成 5 点伤害。"
+icon = ExtResource("1_lhy6k")
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+damage = 5
+range_distance = 500.0
+cooldown_rounds = 1
+ability_params = {
+"alert_radius": 160.0,
+"archetype": "control",
+"blast_radius": 90.0,
+"chase_beats": 1.0,
+"chase_distance": 220.0,
+"lifetime_rounds": 3.0,
+"offensive": false
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_j8cdr"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_yeeca"]
+
+[resource]
+script = ExtResource("2_yeeca")
+card_id = "archer_dark"
+display_name = "暗箭"
+description = "首轮蓄势并公开 90° 扇区；次轮在扇区内放出 9.5 米的暗箭，16 点伤害。蓄势后移动、被打断或不放箭都会弃射。"
+icon = ExtResource("1_j8cdr")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 16
+range_distance = 950.0
+projectile_speed = 1050.0
+projectile_width = 32.0
+cooldown_rounds = 2
+ability_params = {
+"archetype": "projectile",
+"sector_angle": 90.0
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

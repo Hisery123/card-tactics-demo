@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_387dm"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_5m0ni"]
+
+[resource]
+script = ExtResource("2_5m0ni")
+card_id = "stalker_echo"
+display_name = "回影箭"
+description = "消耗 5 米内的退标，从退标向自己射出宽 1 米的贯穿箭，沿途敌人各受 10 点伤害。"
+icon = ExtResource("1_387dm")
+category = 1
+effect_type = 7
+damage = 10
+range_distance = 500.0
+projectile_width = 100.0
+ability_params = {
+"archetype": "projectile"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

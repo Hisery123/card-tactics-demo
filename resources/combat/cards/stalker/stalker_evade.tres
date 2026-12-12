@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="1_6vncd"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_uuveg"]
+
+[resource]
+script = ExtResource("2_uuveg")
+card_id = "stalker_evade"
+display_name = "狡诈动作·撤离"
+description = "移动至多 2 米。不留退标，也没有切向收益。"
+icon = ExtResource("1_6vncd")
+category = 0
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+move_distance = 200.0
+cooldown_rounds = 1
+ability_params = {
+"archetype": "move",
+"handler": "move",
+"moves_caster": true
+}
+projectile_vfx = &"arrow"

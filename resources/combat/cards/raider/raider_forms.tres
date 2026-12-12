@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_attack.svg" id="1_3m323"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_xykqi"]
+
+[resource]
+script = ExtResource("2_xykqi")
+card_id = "raider_forms"
+display_name = "劫掠三式"
+description = "依次轮换：横扫（2.4 米 110°，6 点）→ 竖劈（2.9 × 1 米，8 点）→ 飞斧（6.5 米，9 点）。命中各自最佳区附带流血。"
+icon = ExtResource("1_3m323")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 6
+range_distance = 240.0
+ability_params = {
+"archetype": "attack",
+"forms": [{
+"angle": 110.0,
+"damage": 6.0,
+"hint": "外侧 0.6 米为最佳区。",
+"kind": "sweep",
+"name": "横扫",
+"range": 240.0,
+"sweet_depth": 60.0,
+"windup": 0.3
+}, {
+"damage": 8.0,
+"hint": "中心 0.4 米宽为最佳区。",
+"kind": "chop",
+"name": "竖劈",
+"range": 290.0,
+"sweet_width": 40.0,
+"width": 100.0,
+"windup": 0.3
+}, {
+"damage": 9.0,
+"hint": "飞行至少 4 米为最佳区。",
+"kind": "axe",
+"name": "飞斧",
+"range": 650.0,
+"speed": 720.0,
+"sweet_min_flight": 400.0,
+"width": 35.0
+}]
+}
+cast_vfx = &"slash_basic"
+projectile_vfx = &"arrow"
+impact_vfx = &"hit_heavy"

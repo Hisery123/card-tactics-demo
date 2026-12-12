@@ -4,6 +4,8 @@ extends Node
 signal battle_state_changed
 signal round_rejected(reason: String)
 signal all_combatant_commands_completed
+## A combatant joined mid-battle (summon).
+signal roster_changed
 
 enum BattlePhase { PLANNING, RESOLVING_BEAT_1, RESOLVING_BEAT_2, BATTLE_ENDED }
 
@@ -14,6 +16,8 @@ enum BattlePhase { PLANNING, RESOLVING_BEAT_1, RESOLVING_BEAT_2, BATTLE_ENDED }
 @export var enemy_ai_controller_paths: Array[NodePath] = []
 
 @onready var resolver: CardEffectResolver3D = get_node(resolver_path)
+## Optional class / enemy rules. Absent in legacy battles.
+@onready var ability_system: AbilitySystem = get_node_or_null("../AbilitySystem") as AbilitySystem
 
 var player_combatants: Array[Player25D] = []
 var enemy_combatants: Array[Enemy25D] = []
@@ -63,6 +67,8 @@ func start_round() -> bool:
 		controller.set_planning_locked(true)
 	for ai in enemy_ai_controllers:
 		ai.set_plans_locked(true)
+	if ability_system != null:
+		ability_system.begin_round()
 	is_resolving = true
 	current_beat_index = 0
 	current_phase = BattlePhase.RESOLVING_BEAT_1
@@ -111,11 +117,36 @@ func _resolve_beat(beat_index: int) -> void:
 				chain.get("commands", []) as Array[CardCommand]
 			)
 	await all_combatant_commands_completed
-	await resolver.wait_for_active_blocking_effects()
+	await _wait_for_effects()
 	await get_tree().physics_frame
+	# 锁定攻击可能在最后一帧命中并触发延迟事件，再等一次。
 	resolver.end_beat()
+	await _wait_for_effects()
+	if ability_system != null:
+		ability_system.beat_end_before_damage()
 	_apply_pending_damage()
+	if ability_system != null:
+		# 拍末先扣伤，存活者才回复。
+		ability_system.beat_end_after_damage()
 	_clear_beat_temporary_effects()
+
+
+func _wait_for_effects() -> void:
+	await resolver.wait_for_active_blocking_effects()
+	while ability_system != null and (
+		not ability_system.is_idle() or not resolver.active_projectiles.is_empty()
+	):
+		await ability_system.wait_until_idle()
+		await resolver.wait_for_active_blocking_effects()
+
+
+## Adds a combatant created during the battle. It plans from the next round.
+func register_enemy(combatant: Enemy25D, ai: EnemyAIController3D) -> void:
+	if combatant != null and not enemy_combatants.has(combatant):
+		enemy_combatants.append(combatant)
+	if ai != null and not enemy_ai_controllers.has(ai):
+		enemy_ai_controllers.append(ai)
+	roster_changed.emit()
 
 
 func _get_active_chains(beat_index: int) -> Array[Dictionary]:
@@ -160,8 +191,13 @@ func _consume_command_skip(command: CardCommand) -> bool:
 
 
 func _on_damage_requested(target: Node, amount: int, _command: CardCommand) -> void:
-	if is_instance_valid(target) and amount > 0:
-		pending_damage[target] = int(pending_damage.get(target, 0)) + amount
+	if not is_instance_valid(target) or amount <= 0:
+		return
+	var final_amount := amount
+	if ability_system != null:
+		final_amount = ability_system.modify_incoming_damage(target, amount, _command)
+	if final_amount > 0:
+		pending_damage[target] = int(pending_damage.get(target, 0)) + final_amount
 
 
 func _apply_pending_damage() -> void:
@@ -202,6 +238,8 @@ func _is_alive(combatant: Node) -> bool:
 
 
 func _finish_round() -> void:
+	if ability_system != null:
+		ability_system.end_round()
 	for controller in player_planning_controllers:
 		controller.clear_resolved_planning()
 		controller.set_planning_locked(false)

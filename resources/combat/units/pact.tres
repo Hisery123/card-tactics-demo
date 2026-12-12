@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_dj3jf"]
+[ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_burst.tres" id="2_a1rh6"]
+[ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_bolt.tres" id="3_e3qwy"]
+[ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_volley.tres" id="4_gvmn7"]
+[ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_farcast.tres" id="5_30kls"]
+[ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_shield.tres" id="6_nl76q"]
+[ext_resource type="Resource" path="res://resources/combat/cards/pact/pact_split.tres" id="7_hvfdy"]
+[ext_resource type="Script" path="res://scripts/combat/kits/pact_kit.gd" id="8_ccvsb"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_mage.png" id="9_0jev4"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_soxt0"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_mage_visual_3d.tscn" id="11_ltesy"]
+
+[resource]
+script = ExtResource("10_soxt0")
+unit_id = &"pact"
+display_name = "魔契弩手"
+summary = "命中攒魔能，满格时一次齐射倾泻，随后停供一轮。"
+is_player_class = true
+max_health = 60
+attack_damage = 6
+attack_range = 525.0
+move_speed = 245.0
+kit_script = ExtResource("8_ccvsb")
+cards = Array[ExtResource("1_dj3jf")]([ExtResource("2_a1rh6"), ExtResource("3_e3qwy"), ExtResource("4_gvmn7"), ExtResource("5_30kls"), ExtResource("6_nl76q"), ExtResource("7_hvfdy")])
+passives = Array[Dictionary]([{
+"name": "魔能",
+"text": "初始 2 格，上限 3。非停供轮首次非齐射专属攻击命中补 1 格。"
+}, {
+"name": "停供",
+"text": "齐射后的下一轮不能补格，也不能齐射，其他牌仍可用。"
+}])
+kit_params = {
+"charge_max": 3.0,
+"charge_start": 2.0
+}
+visual_scene = ExtResource("11_ltesy")
+portrait = ExtResource("9_0jev4")
+tint = Color(0.78039217, 0.49019608, 1, 1)

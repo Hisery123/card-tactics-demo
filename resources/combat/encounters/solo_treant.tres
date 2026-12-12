@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="1_olyc2"]
+[ext_resource type="Resource" path="res://resources/combat/units/treant.tres" id="2_jtvv3"]
+[ext_resource type="Script" path="res://scripts/combat/encounter_definition.gd" id="3_qvuc0"]
+
+[resource]
+script = ExtResource("3_qvuc0")
+encounter_id = &"solo_treant"
+display_name = "树妖 ×1"
+summary = "单体对练：投矛距离与树苗。"
+enemies = Array[ExtResource("1_olyc2")]([ExtResource("2_jtvv3")])

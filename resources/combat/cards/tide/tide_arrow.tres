@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_87tqw"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_3a8ex"]
+
+[resource]
+script = ExtResource("2_3a8ex")
+card_id = "tide_arrow"
+display_name = "潮汐箭"
+description = "直线 9 米，10 点伤害。被强化时弹道宽度由 0.6 米增至 1 米。"
+icon = ExtResource("1_87tqw")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 10
+range_distance = 900.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "projectile",
+"empowered_width": 100.0
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

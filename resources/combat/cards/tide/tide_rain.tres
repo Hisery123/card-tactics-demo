@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_volley.svg" id="1_7ef2t"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_78wyn"]
+
+[resource]
+script = ExtResource("2_78wyn")
+card_id = "tide_rain"
+display_name = "雨幕齐射"
+description = "长 5 米、55° 扇形内所有敌人各受 4 点伤害。只有最近的敌人享受强化。"
+icon = ExtResource("1_7ef2t")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 4
+range_distance = 500.0
+ability_params = {
+"angle": 55.0,
+"archetype": "area",
+"shape": "cone",
+"windup": 0.25
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

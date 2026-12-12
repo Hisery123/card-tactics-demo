@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/ai/brains/raider_brain.gd" id="1_0pijw"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_m6srp"]
+[ext_resource type="Resource" path="res://resources/combat/cards/raider/raider_forms.tres" id="3_7k3od"]
+[ext_resource type="Resource" path="res://resources/combat/cards/raider/raider_rope.tres" id="4_ycxnp"]
+[ext_resource type="Resource" path="res://resources/combat/cards/raider/raider_charge.tres" id="5_6jj6v"]
+[ext_resource type="Script" path="res://scripts/combat/kits/raider_kit.gd" id="6_sa16l"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/enemy_melee.png" id="7_sk8rn"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="8_f1aiy"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/enemy_melee_visual_3d.tscn" id="9_c18pd"]
+
+[resource]
+script = ExtResource("8_f1aiy")
+unit_id = &"raider"
+display_name = "强盗劫掠者"
+summary = "按固定节奏出招的近战强盗。"
+max_health = 42
+attack_range = 175.0
+move_distance = 250.0
+move_speed = 245.0
+kit_script = ExtResource("6_sa16l")
+brain_script = ExtResource("1_0pijw")
+cards = Array[ExtResource("2_m6srp")]([ExtResource("3_7k3od"), ExtResource("4_ycxnp"), ExtResource("5_6jj6v")])
+passives = Array[Dictionary]([{
+"name": "残忍",
+"text": "劫掠三式命中最佳区时附带流血 1 × 2。"
+}])
+kit_params = {
+"bleed_damage": 1.0,
+"bleed_ticks": 2.0
+}
+visual_scene = ExtResource("9_c18pd")
+portrait = ExtResource("7_sk8rn")

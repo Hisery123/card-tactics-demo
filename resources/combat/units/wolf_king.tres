@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/ai/brains/wolf_king_brain.gd" id="1_6bqtc"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_o6uaw"]
+[ext_resource type="Resource" path="res://resources/combat/cards/wolf_king/king_summon.tres" id="3_rokx1"]
+[ext_resource type="Resource" path="res://resources/combat/cards/wolf_king/king_rend.tres" id="4_fqer2"]
+[ext_resource type="Resource" path="res://resources/combat/cards/wolf_king/king_hunt.tres" id="5_cp6oa"]
+[ext_resource type="Resource" path="res://resources/combat/units/wolf.tres" id="6_fifru"]
+[ext_resource type="Script" path="res://scripts/combat/kits/wolf_king_kit.gd" id="7_wi5hf"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/unit_melee.svg" id="8_buqpc"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="9_i4flw"]
+[ext_resource type="PackedScene" path="res://scenes/characters/placeholders/wolf_king_visual_3d.tscn" id="10_ynpu5"]
+
+[resource]
+script = ExtResource("9_i4flw")
+unit_id = &"wolf_king"
+display_name = "狼王"
+summary = "号令狼群的头狼。"
+max_health = 36
+attack_range = 175.0
+move_distance = 270.0
+move_speed = 260.0
+kit_script = ExtResource("7_wi5hf")
+brain_script = ExtResource("1_6bqtc")
+cards = Array[ExtResource("2_o6uaw")]([ExtResource("3_rokx1"), ExtResource("4_fqer2"), ExtResource("5_cp6oa")])
+passives = Array[Dictionary]([{
+"name": "野性之心",
+"text": "4 米内的狼群拍末各回复 1 点，行进速度 +8%（不提高移动上限，同类光环取最高）。"
+}])
+kit_params = {
+"aura_heal": 1.0,
+"aura_radius": 400.0,
+"aura_speed_percent": 8.0,
+"wolf_definition": ExtResource("6_fifru")
+}
+visual_scene = ExtResource("10_ynpu5")
+portrait = ExtResource("8_buqpc")
+tint = Color(0.8509804, 0.8235294, 0.7529412, 1)

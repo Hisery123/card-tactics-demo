@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_skill.svg" id="1_ig7sa"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_y5q84"]
+
+[resource]
+script = ExtResource("2_y5q84")
+card_id = "pact_farcast"
+display_name = "远距魔咒"
+description = "本拍下一次齐射取消两翼，中央射程 +2 米、伤害 +4。"
+icon = ExtResource("1_ig7sa")
+category = 4
+effect_type = 7
+action_timing = 1
+ability_params = {
+"archetype": "support",
+"farcast": true
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

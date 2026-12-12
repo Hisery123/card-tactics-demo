@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_o2u2p"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_rut15"]
+
+[resource]
+script = ExtResource("2_rut15")
+card_id = "pact_split"
+display_name = "分裂射击"
+description = "向两个方向各射出 7 米直线，各 4 点伤害，可命中同一敌人两次。只补 1 格魔能。"
+icon = ExtResource("1_o2u2p")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 4
+range_distance = 700.0
+projectile_width = 60.0
+ability_params = {
+"aim": [{
+"hint": "选择第一发方向",
+"type": "direction"
+}, {
+"hint": "选择第二发方向",
+"origin": "caster",
+"type": "direction"
+}],
+"archetype": "projectile"
+}
+cast_vfx = &"cast_magic"
+impact_vfx = &"hit_magic"

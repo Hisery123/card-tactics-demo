@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="1_u0wq7"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_noy0c"]
+
+[resource]
+script = ExtResource("2_noy0c")
+card_id = "tide_step"
+display_name = "迅捷步"
+description = "移动 1 米。不耗潮力，也不强化射击。"
+icon = ExtResource("1_u0wq7")
+category = 0
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+move_distance = 100.0
+cooldown_rounds = 1
+ability_params = {
+"archetype": "move",
+"handler": "move",
+"moves_caster": true
+}
+projectile_vfx = &"arrow"

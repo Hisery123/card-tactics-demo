@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_cocoon.svg" id="1_ogxp8"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_q1ka6"]
+
+[resource]
+script = ExtResource("2_q1ka6")
+card_id = "weaver_web"
+display_name = "蛛网术"
+description = "在 6 米内钉下一枚钉，钉点 0.7 米内的敌人受 2 点伤害。"
+icon = ExtResource("1_ogxp8")
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+damage = 2
+range_distance = 600.0
+ability_params = {
+"archetype": "control",
+"offensive": true,
+"radius": 70.0,
+"shape": "point_circle"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

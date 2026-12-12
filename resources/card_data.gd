@@ -30,7 +30,9 @@ enum EffectType {
 	SHIELD,
 	HEAL,
 	CUSTOM,
-	TELEPORT
+	TELEPORT,
+	# 职业 / 敌人专属能力：由 AbilitySystem 交给所属单位的 UnitKit 结算。
+	ABILITY
 }
 
 
@@ -153,6 +155,16 @@ enum ControlEffect {
 # 当前原型仅支持持续到本Action Beat结束的移动速度倍率。
 # 1.0表示不施加Slow；完整Status系统未来再接管该字段。
 @export_range(0.01, 1.0, 0.01) var slow_move_multiplier: float = 1.0
+
+
+@export_category("能力牌 (ABILITY)")
+
+# 使用后接下来多少个完整轮次不可再用（“休 N”）。0 表示无冷却。
+@export_range(0, 9, 1) var cooldown_rounds: int = 0
+
+# 能力牌的全部可调数值与形状参数（卡牌单位）。由 UnitKit 读取，
+# 预览与结算共用同一份数据。键名见 docs/COMBAT_ABILITY_SYSTEM.md。
+@export var ability_params: Dictionary = {}
 
 
 @export_category("特殊效果")

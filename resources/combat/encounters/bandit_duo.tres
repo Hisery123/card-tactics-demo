@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="1_uy8ty"]
+[ext_resource type="Resource" path="res://resources/combat/units/raider.tres" id="2_2a0ny"]
+[ext_resource type="Resource" path="res://resources/combat/units/archer.tres" id="3_htqpi"]
+[ext_resource type="Script" path="res://scripts/combat/encounter_definition.gd" id="4_3d8nk"]
+
+[resource]
+script = ExtResource("4_3d8nk")
+encounter_id = &"bandit_duo"
+display_name = "双强盗"
+summary = "劫掠者牵制，弓箭手蓄暗箭。"
+enemies = Array[ExtResource("1_uy8ty")]([ExtResource("2_2a0ny"), ExtResource("3_htqpi")])

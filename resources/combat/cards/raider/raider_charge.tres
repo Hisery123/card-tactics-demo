@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="1_m5n03"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_lfqpi"]
+
+[resource]
+script = ExtResource("2_lfqpi")
+card_id = "raider_charge"
+display_name = "冲锋"
+description = "冲锋至多 2.2 米。"
+icon = ExtResource("1_m5n03")
+category = 0
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+move_distance = 220.0
+projectile_speed = 500.0
+cooldown_rounds = 2
+ability_params = {
+"archetype": "move",
+"handler": "move",
+"moves_caster": true
+}
+projectile_vfx = &"arrow"

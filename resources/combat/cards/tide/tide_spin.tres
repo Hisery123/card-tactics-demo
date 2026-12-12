@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_u46bu"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_qavoh"]
+
+[resource]
+script = ExtResource("2_qavoh")
+card_id = "tide_spin"
+display_name = "回旋射击"
+description = "选择 5 米内一点，朝它移动至多 2 米，然后沿预定方向射出 7 米直线，10 点伤害。"
+icon = ExtResource("1_u46bu")
+category = 1
+targeting_type = 1
+effect_type = 7
+cast_target_policy = 2
+damage = 10
+range_distance = 700.0
+move_distance = 200.0
+projectile_width = 60.0
+cooldown_rounds = 1
+ability_params = {
+"aim": [{
+"hint": "选择移动落点",
+"range": 500.0,
+"type": "position"
+}, {
+"hint": "选择射击方向",
+"origin": "predicted",
+"type": "direction"
+}],
+"archetype": "projectile"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

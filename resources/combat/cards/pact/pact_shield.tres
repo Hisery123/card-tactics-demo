@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_shield.svg" id="1_bicts"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_jbp0q"]
+
+[resource]
+script = ExtResource("2_jbp0q")
+card_id = "pact_shield"
+display_name = "反应护盾"
+description = "指定 90° 朝向。本拍首个来自该方向的直射伤害 -6。"
+icon = ExtResource("1_bicts")
+category = 3
+targeting_type = 3
+effect_type = 7
+action_timing = 1
+cast_target_policy = 1
+range_distance = 160.0
+cooldown_rounds = 1
+ability_params = {
+"angle": 90.0,
+"archetype": "defense",
+"reduction": 6.0
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

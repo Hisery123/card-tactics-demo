@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="1_23fuk"]
+[ext_resource type="Resource" path="res://resources/combat/units/raider.tres" id="2_73e0c"]
+[ext_resource type="Resource" path="res://resources/combat/units/archer.tres" id="3_5fkr5"]
+[ext_resource type="Resource" path="res://resources/combat/units/treant.tres" id="4_67qi2"]
+[ext_resource type="Script" path="res://scripts/combat/encounter_definition.gd" id="5_3i37b"]
+
+[resource]
+script = ExtResource("5_3i37b")
+encounter_id = &"forest_mixed"
+display_name = "森林混编"
+summary = "劫掠者、弓箭手与树妖混编。"
+enemies = Array[ExtResource("1_23fuk")]([ExtResource("2_73e0c"), ExtResource("3_5fkr5"), ExtResource("4_67qi2")])

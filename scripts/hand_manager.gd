@@ -151,3 +151,9 @@ func set_card_enabled(card_data: CardData, enabled: bool) -> void:
 	for card_view in card_views:
 		if is_instance_valid(card_view) and card_view.card_data == card_data:
 			card_view.disabled = not enabled
+
+
+func set_card_note(card_data: CardData, note: String, blocked: bool = false) -> void:
+	for card_view in card_views:
+		if is_instance_valid(card_view) and card_view.card_data == card_data:
+			card_view.set_note(note, blocked)

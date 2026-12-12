@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_qou8l"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_kbvt5"]
+
+[resource]
+script = ExtResource("2_kbvt5")
+card_id = "stalker_snipe"
+display_name = "暗袭箭"
+description = "直线 6 米，4 点伤害。不消耗退标。"
+icon = ExtResource("1_qou8l")
+category = 1
+targeting_type = 3
+effect_type = 7
+action_timing = 1
+cast_target_policy = 1
+damage = 4
+range_distance = 600.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "projectile",
+"handler": "shot",
+"shape": "line"
+}
+cast_vfx = &"cast_arrow"
+projectile_vfx = &"arrow"

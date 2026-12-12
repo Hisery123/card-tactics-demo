@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_arcane_shot.svg" id="1_ya00v"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_erm6d"]
+
+[resource]
+script = ExtResource("2_erm6d")
+card_id = "pact_burst"
+display_name = "魔能爆"
+description = "直线 9 米，10 点伤害。魔能满格时再 +2。"
+icon = ExtResource("1_ya00v")
+category = 1
+targeting_type = 3
+effect_type = 7
+cast_target_policy = 1
+damage = 10
+range_distance = 900.0
+projectile_width = 60.0
+ability_params = {
+"archetype": "projectile",
+"full_bonus": 2.0,
+"shape": "line"
+}
+cast_vfx = &"cast_magic"
+impact_vfx = &"hit_magic"

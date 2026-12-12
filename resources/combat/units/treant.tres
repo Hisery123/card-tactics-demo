@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/ai/brains/treant_brain.gd" id="1_j2jot"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ltf6g"]
+[ext_resource type="Resource" path="res://resources/combat/cards/treant/treant_spear.tres" id="3_wp1pv"]
+[ext_resource type="Resource" path="res://resources/combat/cards/treant/treant_sapling.tres" id="4_hiapw"]
+[ext_resource type="Resource" path="res://resources/combat/cards/treant/treant_root.tres" id="5_dnin6"]
+[ext_resource type="Script" path="res://scripts/combat/kits/treant_kit.gd" id="6_pku40"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/unit_controller.svg" id="7_nqp8v"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="8_yr8t6"]
+[ext_resource type="PackedScene" path="res://scenes/characters/placeholders/treant_visual_3d.tscn" id="9_ih1lr"]
+
+[resource]
+script = ExtResource("8_yr8t6")
+unit_id = &"treant"
+display_name = "树妖"
+summary = "扎根远投的树妖，贴身时长矛无力。"
+max_health = 32
+attack_damage = 4
+attack_range = 475.0
+move_distance = 250.0
+move_speed = 245.0
+kit_script = ExtResource("6_pku40")
+brain_script = ExtResource("1_j2jot")
+cards = Array[ExtResource("2_ltf6g")]([ExtResource("3_wp1pv"), ExtResource("4_hiapw"), ExtResource("5_dnin6")])
+passives = Array[Dictionary]([{
+"name": "自然亲和",
+"text": "3.5 米内至少有一枚未激活的自有树苗时，拍末回复 1 点（不叠加）。"
+}])
+kit_params = {
+"affinity_heal": 1.0,
+"affinity_radius": 350.0
+}
+visual_scene = ExtResource("9_ih1lr")
+portrait = ExtResource("7_nqp8v")
+tint = Color(0.49803922, 0.68235296, 0.3529412, 1)

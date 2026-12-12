@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="1_4u888"]
+[ext_resource type="Resource" path="res://resources/combat/units/wolf_king.tres" id="2_c567b"]
+[ext_resource type="Resource" path="res://resources/combat/units/wolf.tres" id="3_j1ysv"]
+[ext_resource type="Script" path="res://scripts/combat/encounter_definition.gd" id="4_dw1ml"]
+
+[resource]
+script = ExtResource("4_dw1ml")
+encounter_id = &"wolf_pack"
+display_name = "狼群"
+summary = "狼王带两只野狼。"
+enemies = Array[ExtResource("1_4u888")]([ExtResource("2_c567b"), ExtResource("3_j1ysv"), ExtResource("3_j1ysv")])

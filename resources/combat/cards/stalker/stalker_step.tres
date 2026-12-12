@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/ui/icons/card_move.svg" id="1_sqnbt"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_x5554"]
+
+[resource]
+script = ExtResource("2_x5554")
+card_id = "stalker_step"
+display_name = "迷踪步"
+description = "移动 1–3 米，在起点留下退标（至下轮末），并记录本拍切向。"
+icon = ExtResource("1_sqnbt")
+category = 0
+targeting_type = 1
+effect_type = 7
+action_timing = 1
+cast_target_policy = 2
+move_distance = 300.0
+cooldown_rounds = 1
+ability_params = {
+"archetype": "move",
+"min_move": 100.0,
+"moves_caster": true
+}
+projectile_vfx = &"arrow"

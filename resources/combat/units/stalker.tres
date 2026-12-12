@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CombatantDefinition" format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_s7w7g"]
+[ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_step.tres" id="2_3xo38"]
+[ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_ambush.tres" id="3_snoyt"]
+[ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_return.tres" id="4_tstqd"]
+[ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_evade.tres" id="5_6sxrn"]
+[ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_snipe.tres" id="6_hx2pk"]
+[ext_resource type="Resource" path="res://resources/combat/cards/stalker/stalker_echo.tres" id="7_41egc"]
+[ext_resource type="Script" path="res://scripts/combat/kits/stalker_kit.gd" id="8_3akki"]
+[ext_resource type="Texture2D" path="res://art/ui/portraits/hero_bard.png" id="9_tk46n"]
+[ext_resource type="Script" path="res://scripts/combat/combatant_definition.gd" id="10_j0wlr"]
+[ext_resource type="PackedScene" path="res://scenes/characters/variants/hero_bard_visual_3d.tscn" id="11_y25nx"]
+
+[resource]
+script = ExtResource("10_j0wlr")
+unit_id = &"stalker"
+display_name = "幽域追猎者"
+summary = "侧移留下退标，从侧面打出伏击，或沿退标回射。"
+is_player_class = true
+max_health = 58
+attack_damage = 6
+attack_range = 450.0
+move_speed = 255.0
+kit_script = ExtResource("8_3akki")
+cards = Array[ExtResource("1_s7w7g")]([ExtResource("2_3xo38"), ExtResource("3_snoyt"), ExtResource("4_tstqd"), ExtResource("5_6sxrn"), ExtResource("6_hx2pk"), ExtResource("7_41egc")])
+passives = Array[Dictionary]([{
+"name": "退标",
+"text": "迷踪步在起点留下退标，存至下轮末。伏击突袭、暗影归途、回影箭都会消耗它。"
+}, {
+"name": "切向",
+"text": "迷踪步的移动方向只在本拍有效：射击方向与它夹角 60°–120° 且命中距离不超过 4 米时，伏击突袭造成 22 点。"
+}])
+visual_scene = ExtResource("11_y25nx")
+portrait = ExtResource("9_tk46n")
+tint = Color(0.6156863, 0.48235294, 1, 1)
